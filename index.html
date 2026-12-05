@@ -159,8 +159,8 @@
     #home {
       min-height: 100vh;
       background: url('assets/Banners/hero banner.jpg') center center / cover no-repeat, var(--bg);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: calc(var(--nav-h) + 28px) 24px 84px;
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start;
+      text-align: left; padding: calc(var(--nav-h) + clamp(16px, 5vh, 64px)) 24px 84px clamp(24px, 6vw, 110px);
       position: relative; overflow: hidden;
     }
     #home::before {
@@ -170,11 +170,6 @@
         radial-gradient(ellipse 55% 60% at -8% 0%, rgba(6,182,212,0.10) 0%, transparent 60%),
         radial-gradient(ellipse 45% 55% at 108% 0%, rgba(8,51,68,0.07) 0%, transparent 58%),
         radial-gradient(ellipse 80% 35% at 50% 108%, rgba(14,116,144,0.05) 0%, transparent 60%);
-    }
-    #home::after {
-      content: '';
-      position: absolute; inset: 0; pointer-events: none; z-index: 1;
-      background: radial-gradient(ellipse 72% 82% at 50% 46%, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.86) 32%, rgba(255,255,255,0.55) 58%, rgba(255,255,255,0.15) 80%, transparent 96%);
     }
 
     /* Botanical decorations */
@@ -186,13 +181,17 @@
     @keyframes floatA { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-13px);} }
     @keyframes floatB { 0%,100%{transform:scaleX(-1) translateY(0);} 50%{transform:scaleX(-1) translateY(-10px);} }
 
-    .hero-content { position: relative; z-index: 2; max-width: 860px; }
+    /* The banner photo has its own foliage; the line-art leaves would sit on top of the text */
+    #home .botanical { display: none; }
+
+    /* Text sits in the open sky on the left of the banner; the globe fills the right */
+    .hero-content { position: relative; z-index: 2; width: min(50vw, 640px); }
 
     /* UIT logo — the source file is a square with wide white margins,
        so crop to the artwork and multiply-blend its white background away */
     .hero-logo {
-      display: block; margin: 0 auto 14px;
-      width: clamp(200px, 26vw, 300px); aspect-ratio: 2.25 / 1;
+      display: block; margin: 0 0 10px;
+      width: clamp(150px, min(17vw, 26vh), 250px); aspect-ratio: 2.25 / 1;
       object-fit: cover; object-position: 50% 40%;
       mix-blend-mode: multiply;
       opacity: 0; animation: fadeUp 0.9s 0.1s var(--ease-out-expo) forwards;
@@ -201,7 +200,7 @@
     .hero-badge {
       display: inline-flex; align-items: center; gap: 10px;
       background: rgba(236,254,255,0.85); border: 1px solid var(--green-pale);
-      border-radius: 30px; padding: 8px 20px; margin-bottom: 22px;
+      border-radius: 30px; padding: 8px 20px; margin-bottom: clamp(12px, 2.4vh, 22px);
       font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
       color: var(--green-mid); backdrop-filter: blur(4px);
       opacity: 0; animation: fadeUp 0.9s 0.2s var(--ease-out-expo) forwards;
@@ -210,29 +209,29 @@
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.8rem, 8vw, 6rem);
+      font-size: clamp(2.8rem, min(8vw, 11vh), 6rem);
       font-weight: 300; line-height: 0.95; color: var(--text-dark); letter-spacing: -0.01em;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       opacity: 0; animation: fadeUp 1s 0.35s var(--ease-out-expo) forwards;
     }
     .hero-title em { font-style: italic; color: var(--green-mid); font-weight: 400; }
 
     .hero-fullname {
       font-family: var(--font-display); font-size: clamp(0.95rem, 1.7vw, 1.2rem);
-      font-weight: 500; color: var(--text-mid); max-width: 680px; margin: 0 auto 10px; line-height: 1.4;
+      font-weight: 500; color: var(--text-mid); max-width: 680px; margin: 0 0 10px; line-height: 1.4;
       opacity: 0; animation: fadeUp 1s 0.45s var(--ease-out-expo) forwards;
     }
 
     .hero-tagline {
       font-family: var(--font-display); font-size: clamp(1rem, 2vw, 1.35rem);
-      font-weight: 300; font-style: italic; color: var(--text-soft); margin-bottom: 34px;
+      font-weight: 300; font-style: italic; color: var(--text-soft); margin-bottom: clamp(14px, 2.6vh, 26px);
       opacity: 0; animation: fadeUp 1s 0.5s var(--ease-out-expo) forwards;
     }
 
     .hero-meta {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start;
       gap: 8px 22px; font-size: 0.78rem; color: var(--text-soft);
-      letter-spacing: 0.03em; margin-bottom: 44px;
+      letter-spacing: 0.03em; margin-bottom: clamp(18px, 3.4vh, 34px);
       opacity: 0; animation: fadeUp 1s 0.62s var(--ease-out-expo) forwards;
     }
     .hero-meta-sep { color: var(--green-pale); }
@@ -240,9 +239,13 @@
     .hero-meta-item svg { color: var(--green-mid); flex-shrink: 0; }
 
     .hero-actions {
-      display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+      display: flex; gap: 14px; justify-content: flex-start; flex-wrap: wrap;
       opacity: 0; animation: fadeUp 1s 0.76s var(--ease-out-expo) forwards;
     }
+    /* Frosted backing so the outline button and scroll cue stay legible over the photo */
+    #home .btn-outline { background: rgba(255,255,255,0.72); backdrop-filter: blur(6px); }
+    #home .scroll-arrow { background: rgba(255,255,255,0.85); }
+    #home .scroll-indicator span { color: #fff; opacity: 0.95; text-shadow: 0 1px 4px rgba(0,0,0,0.45); }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
     .scroll-indicator {
@@ -707,6 +710,8 @@
     @media (max-width: 768px) {
       #about, #call-for-authors, #speakers, #venue, #axes, #programme, #inscription { padding-left: 20px; padding-right: 20px; }
       #speakers { padding-top: 52px; padding-bottom: 52px; }
+      #home { background-position: 12% center; padding-right: 20px; }
+      .hero-content { width: 100%; }
       footer { padding: 56px 20px 36px; }
       #committee { padding-left: 0; padding-right: 0; }
       .committee-header { padding: 0 20px 8px; }
