@@ -187,15 +187,20 @@
     /* Text sits in the open sky on the left of the banner; the globe fills the right */
     .hero-content { position: relative; z-index: 2; width: min(50vw, 640px); }
 
-    /* UIT logo — the source file is a square with wide white margins,
-       so crop to the artwork and multiply-blend its white background away */
-    .hero-logo {
-      display: block; margin: 0 0 10px;
-      width: clamp(150px, min(17vw, 26vh), 250px); aspect-ratio: 2.25 / 1;
-      object-fit: cover; object-position: 50% 40%;
-      mix-blend-mode: multiply;
-      opacity: 0; animation: fadeUp 0.9s 0.1s var(--ease-out-expo) forwards;
+    /* UIT + Lab RN2D logos side by side, same height.
+       Both sources have white backgrounds, multiply-blended away over the photo.
+       The UIT file is a square with wide white margins, so it is cropped to its artwork. */
+    .hero-logos {
+      --logo-h: clamp(64px, min(7.6vw, 11.5vh), 110px);
+      display: flex; align-items: center; gap: clamp(12px, 1.4vw, 20px); margin: 0 0 12px;
     }
+    /* The fade runs on each logo, not the row: an animated opacity on the row would isolate it
+       and the multiply blend would no longer reach the photo, leaving white boxes. */
+    .hero-logo, .hero-logos-sep { opacity: 0; animation: fadeUp 0.9s 0.1s var(--ease-out-expo) forwards; }
+    .hero-logo { display: block; height: var(--logo-h); mix-blend-mode: multiply; }
+    .hero-logo-uit { aspect-ratio: 2.25 / 1; object-fit: cover; object-position: 50% 40%; }
+    .hero-logo-lab { aspect-ratio: 1; object-fit: contain; }
+    .hero-logos-sep { width: 1px; height: calc(var(--logo-h) * 0.7); background: var(--green-pale); }
 
     .hero-badge {
       display: inline-flex; align-items: center; gap: 10px;
@@ -236,6 +241,7 @@
     }
     .hero-meta-sep { color: var(--green-pale); }
     .hero-meta-item { display: flex; align-items: center; gap: 6px; }
+    .hero-meta-format { flex-basis: 100%; }
     .hero-meta-item svg { color: var(--green-mid); flex-shrink: 0; }
 
     .hero-actions {
@@ -397,6 +403,7 @@
     .programme-inner .section-label { justify-content: center; }
     .programme-card { margin-top: 30px; background: var(--bg); border: 1.5px solid var(--teal-pale); border-radius: 20px; padding: 46px 36px; }
     .programme-note { font-size: 0.92rem; line-height: 1.75; color: var(--text-mid); max-width: 560px; margin: 0 auto 28px; }
+    .programme-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
     /* ══════════════════════════════════
        SPEAKERS
@@ -506,9 +513,9 @@
     .honor-name { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; color: var(--text-dark); line-height: 1.3; }
 
     .honor-role { font-size: 0.74rem; color: var(--text-soft); line-height: 1.45; margin-top: 6px; }
-    .honor-card.chair-card { width: 250px; border-top: 3px solid var(--gold-light); }
+    .honor-card.chair-card { width: 232px; border-top: 3px solid var(--gold-light); }
     .honor-card.chair-card .honor-avatar { width: 84px; height: 84px; }
-    .chair-tag { display: inline-block; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--earth); background: var(--gold-pale); border-radius: 20px; padding: 4px 11px; margin-bottom: 12px; }
+    .chair-tag { display: inline-block; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.16em; line-height: 1.5; text-transform: uppercase; color: var(--earth); background: var(--gold-pale); border-radius: 20px; padding: 4px 11px; margin-bottom: 12px; }
 
     /* Paged committee slider: arrows on the sides, each click swaps a full screen of people */
     .committee-slider { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 0 48px; position: relative; z-index: 1; }
@@ -574,10 +581,10 @@
     .tip-full { display: block; font-family: var(--font-display); font-size: 1.02rem; font-weight: 500; line-height: 1.3; }
 
     /* ── CTA STRIP ── */
-    .cta-strip { background: linear-gradient(90deg, var(--green-deep), var(--green-mid)); padding: 36px 48px; }
-    .cta-strip-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
-    .cta-strip-title { font-family: var(--font-display); font-size: 1.55rem; font-weight: 300; color: var(--white); margin-bottom: 5px; }
-    .cta-strip-sub { font-size: 0.8rem; color: rgba(255,255,255,0.55); }
+    .cta-strip { background: linear-gradient(90deg, var(--green-deep), var(--green-mid)); padding: 18px 48px; }
+    .cta-strip-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 18px; }
+    .cta-strip-inner::before, .cta-strip-inner::after { content: ''; flex: 1; max-width: 120px; height: 1px; background: rgba(255,255,255,0.25); }
+    .cta-strip-motto { font-family: var(--font-display); font-style: italic; font-size: 1.05rem; font-weight: 300; color: rgba(255,255,255,0.85); text-align: center; }
 
     /* ── SPONSORS ── */
     #sponsors { background: var(--bg); padding: 48px 48px; }
@@ -643,7 +650,10 @@
     .social-link { width: 38px; height: 38px; background: var(--white); border: 1px solid var(--green-pale); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-soft); transition: background 0.2s, border-color 0.2s, color 0.2s; }
     .social-link:hover { background: var(--green-mid); border-color: var(--green-mid); color: var(--white); }
     .footer-contact-row { display: flex; align-items: center; gap: 22px; }
-    .footer-logo { width: 150px; flex-shrink: 0; aspect-ratio: 2.25 / 1; object-fit: cover; object-position: 50% 40%; mix-blend-mode: multiply; }
+    .footer-logos { display: flex; flex-direction: column; align-items: center; gap: 12px; flex-shrink: 0; width: 150px; }
+    .footer-logo { display: block; mix-blend-mode: multiply; }
+    .footer-logo-uit { width: 150px; aspect-ratio: 2.25 / 1; object-fit: cover; object-position: 50% 40%; }
+    .footer-logo-lab { width: 86px; aspect-ratio: 1; object-fit: contain; }
     .footer-contact-list { padding-left: 22px; border-left: 1px solid var(--green-pale); min-width: 0; }
     .footer-contact-item .mail-chip { margin-top: 4px; }
     .footer-phone { display: block; font-size: 0.78rem; color: var(--green-deep); margin-top: 8px; }
@@ -712,6 +722,7 @@
       #speakers { padding-top: 52px; padding-bottom: 52px; }
       #home { background-position: 12% center; padding-right: 20px; }
       .hero-content { width: 100%; }
+      .hero-meta-sep { display: none; }
       footer { padding: 56px 20px 36px; }
       #committee { padding-left: 0; padding-right: 0; }
       .committee-header { padding: 0 20px 8px; }
@@ -724,7 +735,7 @@
       .footer-top { grid-template-columns: 1fr; gap: 28px; }
       .footer-contact-row { flex-direction: column; align-items: flex-start; gap: 14px; }
       .footer-contact-list { padding-left: 0; border-left: none; }
-      .cta-strip { padding: 28px 20px; }
+      .cta-strip { padding: 16px 20px; }
       #sponsors { padding: 36px 20px; }
       .announcement-banner { padding: 10px 42px 10px 18px; }
       .axes-stage { flex-wrap: wrap; justify-content: center; gap: 18px; }
@@ -815,7 +826,11 @@
   </svg>
 
   <div class="hero-content">
-    <img class="hero-logo" src="assets/uit_logo.webp" alt="Université Ibn Tofaïl">
+    <div class="hero-logos">
+      <img class="hero-logo hero-logo-uit" src="assets/Logos/uit_logo.webp" alt="Université Ibn Tofaïl">
+      <span class="hero-logos-sep" aria-hidden="true"></span>
+      <img class="hero-logo hero-logo-lab" src="assets/Logos/Lab_RN2D.webp" alt="Laboratoire RN2D — Ressources Naturelles &amp; Développement Durable">
+    </div>
     <div class="hero-badge">
       <span id="hero-badge-text">Université Ibn Tofail · Faculté des Sciences</span>
     </div>
@@ -830,7 +845,11 @@
       <span class="hero-meta-sep">·</span>
       <span class="hero-meta-item">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <span id="hero-venue">Amphi Rouge, Kénitra</span>
+        <span id="hero-venue">Théâtre Universitaire, Kénitra</span>
+      </span>
+      <span class="hero-meta-item hero-meta-format">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span id="hero-format">Congrès hybride · Présentiel &amp; En ligne</span>
       </span>
     </div>
     <div class="hero-actions">
@@ -880,7 +899,6 @@
       <p class="about-text reveal stagger-2" id="about-p1">
         Le Congrès International sur le Nexus AgroBiosciences, Énergie et Environnement (ICNAEE’27) est une plateforme scientifique internationale et transdisciplinaire dédiée aux échanges de connaissances et à l'avancement de la recherche au service du développement durable. Il fédère des expertises pluridisciplinaires autour de champs scientifiques complémentaires et vise à renforcer les collaborations interdisciplinaires, à encourager les partenariats académiques et socio-économiques, et à promouvoir le développement de solutions innovantes et durables face aux grands défis contemporains, notamment la sécurité alimentaire, la valorisation durable des ressources naturelles, la préservation de la biodiversité, la transition énergétique et la résilience des écosystèmes.
       </p>
-      <a href="#call-for-authors" class="btn btn-outline reveal stagger-3">Soumettre votre résumé</a>
     </div>
     <div>
       <div class="countdown-block reveal-right stagger-1">
@@ -986,11 +1004,17 @@
     <div class="section-label reveal">Déroulement</div>
     <h2 class="section-title reveal stagger-1">Programme</h2>
     <div class="programme-card reveal stagger-2">
-      <p class="programme-note" id="programme-note">Le programme de l'ICNAEE 2027 réunit sessions parallèles, conférences plénières et ateliers organisés autour des 4 axes du congrès.</p>
-      <a href="assets/Programme-ICNAEE-2027.pdf" class="btn btn-primary" id="programme-btn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12-4-4m4 4 4-4M3 21h18"/></svg>
-        Télécharger le programme (PDF)
-      </a>
+      <p class="programme-note" id="programme-note">Télécharger l'affiche du congrès</p>
+      <div class="programme-actions" id="programme-actions">
+        <a href="assets/flyer_fr.pdf" class="btn btn-primary" download>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12-4-4m4 4 4-4M3 21h18"/></svg>
+          Affiche (FR)
+        </a>
+        <a href="assets/flyer_en.pdf" class="btn btn-outline" download>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12-4-4m4 4 4-4M3 21h18"/></svg>
+          Affiche (EN)
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -1007,17 +1031,10 @@
   </div>
 </section>
 
-<!-- ══ CTA STRIP ══ -->
-<div class="cta-strip">
+<!-- ══ BAND — thin dark break between the light sections ══ -->
+<div class="cta-strip" id="band" aria-hidden="true">
   <div class="cta-strip-inner">
-    <div>
-      <div class="cta-strip-title">Prêt à partager vos travaux de recherche ?</div>
-      <div class="cta-strip-sub">Résumés acceptés en français et en anglais · 250–300 mots</div>
-    </div>
-    <a href="mailto:icnaee27@uit.ac.ma" class="btn btn-outline-white" id="cta-strip-btn">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      Soumettre un résumé
-    </a>
+    <span class="cta-strip-motto">Ensemble pour des ressources durables et un avenir résilient</span>
   </div>
 </div>
 
@@ -1028,11 +1045,11 @@
     <h2 class="section-title reveal stagger-1">Comités</h2>
   </div>
 
-  <div class="committee-group-label reveal">Président du congrès</div>
-  <div class="honor-grid" id="chair-grid"></div>
-
   <div class="committee-group-label reveal">Comité d'honneur</div>
   <div class="honor-grid" id="honor-grid"></div>
+
+  <div class="committee-group-label reveal">Présidence du congrès</div>
+  <div class="honor-grid" id="chair-grid"></div>
 
   <div class="committee-group-label reveal">Comité scientifique</div>
   <div class="committee-slider">
@@ -1084,24 +1101,24 @@
     <div>
       <div class="section-label reveal">Lieu</div>
       <h2 class="section-title reveal stagger-1"><em>Lieu</em> du congrès</h2>
-      <p class="venue-description reveal stagger-2">L'Amphi Rouge est le grand amphithéâtre de la Faculté des Sciences de l'Université Ibn Tofail, à Kénitra. Il peut accueillir plus de 500 personnes et dispose d'équipements audiovisuels complets.</p>
+      <p class="venue-description reveal stagger-2">Le congrès se tient au Théâtre Universitaire, sur le campus de l'Université Ibn Tofail à Kénitra. Il se déroule en format hybride : les participants peuvent y assister sur place ou suivre les travaux en ligne.</p>
       <div class="venue-address reveal stagger-3">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <div><strong style="display:block;color:var(--text-dark);margin-bottom:2px">Amphi Rouge</strong>Université Ibn Tofail, Faculté des Sciences<br>Campus Universitaire, 14000 Kénitra, Maroc</div>
+        <div><strong style="display:block;color:var(--text-dark);margin-bottom:2px">Théâtre Universitaire</strong>Université Ibn Tofail<br>Campus Universitaire, 14000 Kénitra, Maroc</div>
       </div>
       <div class="venue-directions reveal stagger-4">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         <span>Kénitra est accessible en train depuis Rabat en environ 30 minutes, et depuis Casablanca en moins de 90 minutes.</span>
       </div>
       <div class="venue-facts reveal stagger-5">
-        <div class="venue-fact"><div class="venue-fact-label">Capacité</div><div class="venue-fact-val">500+ places</div></div>
-        <div class="venue-fact"><div class="venue-fact-label">Équipements</div><div class="venue-fact-val">AV complet + WiFi</div></div>
+        <div class="venue-fact"><div class="venue-fact-label">Format</div><div class="venue-fact-val">Hybride : sur place &amp; en ligne</div></div>
+        <div class="venue-fact"><div class="venue-fact-label">Accès</div><div class="venue-fact-val">Campus Ibn Tofail, Kénitra</div></div>
         <div class="venue-fact"><div class="venue-fact-label">Depuis Rabat</div><div class="venue-fact-val">~30 min en train</div></div>
         <div class="venue-fact"><div class="venue-fact-label">Depuis Casablanca</div><div class="venue-fact-val">&lt;90 min en train</div></div>
       </div>
     </div>
     <div class="map-container reveal-right stagger-2">
-      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d366.0!2d-6.5867885!3d34.2452255!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda759005960b10b%3A0x2f02767833045149!2sAmphi%20rouge!5e1!3m2!1sen!2sma!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <iframe title="Carte — Théâtre Universitaire, Université Ibn Tofail, Kénitra" src="https://maps.google.com/maps?q=34.24853018266202,-6.586889487040337&amp;t=k&amp;z=18&amp;hl=fr&amp;output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </div>
 </section>
@@ -1118,7 +1135,10 @@
       <div>
         <div class="footer-col-title">Contact</div>
         <div class="footer-contact-row">
-          <img class="footer-logo" src="assets/uit_logo.webp" alt="Université Ibn Tofaïl">
+          <div class="footer-logos">
+            <img class="footer-logo footer-logo-uit" src="assets/Logos/uit_logo.webp" alt="Université Ibn Tofaïl">
+            <img class="footer-logo footer-logo-lab" src="assets/Logos/Lab_RN2D.webp" alt="Laboratoire RN2D" loading="lazy">
+          </div>
           <div class="footer-contact-list">
             <div class="footer-contact-item"><div class="name">Secrétariat du congrès</div>
           <div class="mail-chip" data-mail-chip>
@@ -1285,6 +1305,7 @@
       if (cdf) cdf.textContent = ev.displayDates + ' · ' + (ev.city || '');
     }
     if (ev.venue && ev.city) document.getElementById('hero-venue').textContent = ev.venue + ', ' + ev.city.split(',')[0];
+    if (ev.format) document.getElementById('hero-format').textContent = ev.format;
     if (ev.tagline) {
       const ft = document.getElementById('footer-tagline');
       if (ft) ft.textContent = '« ' + ev.tagline + ' »';
@@ -1382,7 +1403,7 @@
 
   /* ── Submission email / guidelines / template ── */
   const email = (cfg.submission && cfg.submission.email) || cfg.contactEmail || 'icnaee27@uit.ac.ma';
-  ['submit-btn','cta-strip-btn'].forEach(id => { const el = document.getElementById(id); if (el) el.href = 'mailto:' + email; });
+  ['submit-btn'].forEach(id => { const el = document.getElementById(id); if (el) el.href = 'mailto:' + email; });
   if (cfg.submission && cfg.submission.guidelines && cfg.submission.guidelines.length) {
     const ul = document.getElementById('guidelines-list');
     if (ul) { ul.innerHTML = ''; cfg.submission.guidelines.forEach(g => { const li = document.createElement('li'); li.textContent = g; ul.appendChild(li); }); }
@@ -1402,8 +1423,19 @@
       const n = document.getElementById('programme-note');
       if (n) n.textContent = cfg.programme.statusNote;
     }
-    const btn = document.getElementById('programme-btn');
-    if (btn && cfg.programme.pdfUrl) btn.href = cfg.programme.pdfUrl;
+    const acts = document.getElementById('programme-actions');
+    const files = cfg.programme.flyers || [];
+    if (acts && files.length) {
+      const icon = acts.querySelector('svg').outerHTML;
+      acts.innerHTML = '';
+      files.forEach((f, i) => {
+        const a = document.createElement('a');
+        a.className = 'btn ' + (i === 0 ? 'btn-primary' : 'btn-outline');
+        a.href = f.url; a.setAttribute('download', '');
+        a.innerHTML = icon + ' ' + f.label;
+        acts.appendChild(a);
+      });
+    }
   }
 
   /* ── Inscription ── */
@@ -1565,13 +1597,13 @@
       (affil ? '<div style="margin-top:8px">' + affilHTML(affil) + '</div>' : '');
     return div;
   }
-  const chair = cfg.committee && cfg.committee.chair;
-  const chairGrid = document.getElementById('chair-grid');
-  if (chair) chairGrid.appendChild(honorCard(chair, 0, 'chair-card', 'General Chair'));
-  else { chairGrid.previousElementSibling.remove(); chairGrid.remove(); }
   const honor = (cfg.committee && cfg.committee.honor) || [];
   const honorGrid = document.getElementById('honor-grid');
-  honor.forEach((m, i) => honorGrid.appendChild(honorCard(m, i + 1)));
+  honor.forEach((m, i) => honorGrid.appendChild(honorCard(m, i)));
+  const chairs = (cfg.committee && cfg.committee.chairs) || [];
+  const chairGrid = document.getElementById('chair-grid');
+  if (chairs.length) chairs.forEach((m, i) => chairGrid.appendChild(honorCard(m, i + 1, 'chair-card', m.tag)));
+  else { chairGrid.previousElementSibling.remove(); chairGrid.remove(); }
 
   /* ── Committee: scientific & organizing — paged sliders.
         Each arrow click moves by one full "page" (every card currently visible),

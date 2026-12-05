@@ -21,3 +21,6 @@ ICNAE/
 Thumbs.db
 desktop.ini
 .vscode/
+
+# Office lock files
+~$*
