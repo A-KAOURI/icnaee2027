@@ -1,0 +1,23 @@
+# Dev tooling (Puppeteer screenshots / debugging)
+node_modules/
+package.json
+package-lock.json
+debug.mjs
+screenshot*.mjs
+screenshots/
+
+# Claude / project context
+.claude/
+CLAUDE.md
+Context/
+
+# Working documents (not part of the site)
+ICNAE/
+/INTERVENANTS POSSIBLES.docx
+/people_list.xlsx
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

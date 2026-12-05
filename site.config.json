@@ -1,0 +1,400 @@
+{
+  "_help": "Modifiez ce fichier pour mettre à jour le contenu du site. Aucune connaissance HTML requise.",
+  "event": {
+    "name": "ICNAEE 2027",
+    "fullNameFr": "Congrès International sur le Nexus AgroBiosciences, Énergie et Environnement",
+    "fullNameEn": "International Congress on the Nexus between AgroBiosciences, Energy, and Environment",
+    "tagline": "Gestion intégrée et durable des ressources naturelles",
+    "displayDates": "7 et 8 avril 2027",
+    "startDate": "2027-04-07",
+    "institution": "Université Ibn Tofail",
+    "faculty": "Faculté des Sciences",
+    "venue": "Amphi Rouge",
+    "city": "Kénitra, Maroc",
+    "shortName": "ICNAEE'27",
+    "generalChair": "Pr. Atmane Rochdi — Directeur du Laboratoire RN2D"
+  },
+  "about": {
+    "description": "Le Congrès International sur le Nexus AgroBiosciences, Énergie et Environnement (ICNAEE’27) est une plateforme scientifique internationale et transdisciplinaire dédiée aux échanges de connaissances et à l'avancement de la recherche au service du développement durable. Il fédère des expertises pluridisciplinaires autour de champs scientifiques complémentaires et vise à renforcer les collaborations interdisciplinaires, à encourager les partenariats académiques et socio-économiques, et à promouvoir le développement de solutions innovantes et durables face aux grands défis contemporains, notamment la sécurité alimentaire, la valorisation durable des ressources naturelles, la préservation de la biodiversité, la transition énergétique et la résilience des écosystèmes."
+  },
+  "_phaseHelp": "Définissez 'phase' sur l'une des valeurs suivantes : pre-submission | submission-open | under-review | registration | live | concluded",
+  "phase": "pre-submission",
+  "phases": {
+    "pre-submission": {
+      "countdownLabel": "Ouverture des soumissions dans",
+      "countdownTarget": "submissionOpen"
+    },
+    "submission-open": {
+      "countdownLabel": "Date limite de soumission dans",
+      "countdownTarget": "submissionDeadline"
+    },
+    "under-review": {
+      "countdownLabel": "Le congrès débute dans",
+      "countdownTarget": "congress"
+    },
+    "registration": {
+      "countdownLabel": "Le congrès débute dans",
+      "countdownTarget": "congress"
+    },
+    "live": {
+      "badgeText": "Événement en cours",
+      "message": "Le congrès a lieu en ce moment !",
+      "subMessage": "Bienvenue à l'ICNAEE 2027."
+    },
+    "concluded": {
+      "badgeText": "Événement terminé",
+      "message": "Merci à tous les participants.",
+      "subMessage": "Rendez-vous à la prochaine édition."
+    }
+  },
+  "_bannerHelp": "Définissez visible sur true/false pour afficher ou masquer la bannière d'annonce.",
+  "banner": {
+    "visible": false,
+    "message": "Soumettez votre résumé dès maintenant pour l'ICNAEE 2027.",
+    "linkText": "En savoir plus",
+    "linkUrl": "#inscription"
+  },
+  "_datesHelp": "Dates provisoires calées sur le congrès des 7 et 8 avril 2027 — à mettre à jour ici dès que le comité les confirme.",
+  "dates": {
+    "submissionOpen": {
+      "label": "Ouverture des soumissions",
+      "date": "1er décembre 2026",
+      "isoDate": "2026-12-01"
+    },
+    "submissionDeadline": {
+      "label": "Date limite de soumission",
+      "date": "15 janvier 2027",
+      "isoDate": "2027-01-15"
+    },
+    "notificationDate": {
+      "label": "Notification d'acceptation",
+      "date": "15 février 2027",
+      "isoDate": "2027-02-15"
+    },
+    "registrationDeadline": {
+      "label": "Date limite d'inscription",
+      "date": "15 mars 2027",
+      "isoDate": "2027-03-15"
+    },
+    "congress": {
+      "label": "Dates du congrès",
+      "date": "7–8 avril 2027",
+      "isoDate": "2027-04-07"
+    }
+  },
+  "stats": [
+    {
+      "value": "4",
+      "label": "Axes thématiques"
+    },
+    {
+      "value": "2",
+      "label": "Jours de congrès"
+    },
+    {
+      "value": "71",
+      "label": "Membres du comité scientifique"
+    },
+    {
+      "value": "23",
+      "label": "Membres du comité d'organisation"
+    }
+  ],
+  "objectives": [
+    {
+      "title": "Stimuler les synergies du Nexus",
+      "text": "Promouvoir une approche systémique en analysant les interactions et les compromis entre la performance des agrosystèmes, le déploiement des énergies propres et la préservation environnementale."
+    },
+    {
+      "title": "Innover pour la santé et la nutrition",
+      "text": "Valoriser la biodiversité et les substances naturelles (phytochimie, biotechnologies) pour concevoir des solutions thérapeutiques et nutritionnelles durables, tout en garantissant la sécurité sanitaire des aliments."
+    },
+    {
+      "title": "Impulser l'économie circulaire et décarbonée",
+      "text": "Encourager les technologies vertes liées aux bioénergies (biomasse, méthanisation), à l'agrivoltaïsme et à la transformation des déchets agro-industriels en intrants à haute valeur ajoutée."
+    },
+    {
+      "title": "Sécuriser les géo-ressources et gérer les risques",
+      "text": "Mobiliser les géosciences et l'hydrogéologie pour assurer une gestion quantitative et qualitative des ressources en eau et du sous-sol, et renforcer la résilience des territoires face aux aléas naturels (sécheresses, séismes, érosion)."
+    }
+  ],
+  "_axesHelp": "4 axes thématiques du congrès, affichés dans un carrousel avec effet de retournement (texte seul).",
+  "axes": [
+    {
+      "number": "01",
+      "titleFr": "AgroBiosciences, Biodiversité & Gestion Durable des Agrosystèmes",
+      "titleEn": "AgroBiosciences, Biodiversity & Sustainable Agrosystems Management",
+      "description": "Ce pôle explore les mécanismes biologiques, physiologiques et écologiques permettant d'adapter la production agricole et de préserver les écosystèmes face aux changements globaux, avec un focus sur les spécificités des milieux vulnérables ou méditerranéens (ex. écosystèmes marocains).",
+      "themes": [
+        "AgroPhysiologie & Écophysiologie : adaptation des plantes et des cultures aux stress abiotiques (sécheresse, salinité, stress thermiques).",
+        "AgroBiotechnologies & Amélioration : cultures in vitro, biotechnologies vertes et édition génomique pour la résilience végétale.",
+        "Écologie des sols & Microbiomes : pédologie, biodiversité édaphique, interactions sol-plante-atmosphère et cycles biogéochimiques (C, N, P).",
+        "Gestion des Écosystèmes & Agroécologie : solutions fondées sur la nature, services écosystémiques et conservation de la biodiversité."
+      ],
+      "accent": "verdant"
+    },
+    {
+      "number": "02",
+      "titleFr": "Santé, Nutrition, Sécurité Sanitaire & Valorisation des Substances Naturelles",
+      "titleEn": "Health, Nutrition, Food Safety & Natural Substances Valorization",
+      "description": "Cet axe incarne le volet « Santé » du congrès. Il fait le pont entre la qualité de la ressource biologique, sa caractérisation biochimique et ses impacts sur la santé humaine et animale.",
+      "themes": [
+        "Qualité & Sécurité Sanitaire des Aliments : food safety, traçabilité, détection des contaminants (pesticides, mycotoxines, métaux lourds).",
+        "Nutrition Humaine & Santé Publique : ethno-nutrition, aliments fonctionnels, nutrithérapie et prévention des pathologies chroniques.",
+        "Phytochimie & Bioactivité : extraction, caractérisation et biologie moléculaire des métabolites secondaires et principes actifs.",
+        "Ethnobotanique & Ethnopharmacologie : valorisation des savoirs traditionnels et recherche de nouvelles molécules thérapeutiques issues de la biodiversité."
+      ],
+      "accent": "rose"
+    },
+    {
+      "number": "03",
+      "titleFr": "Bioénergies, Valorisation Agro-Industrielle & Économie Circulaire",
+      "titleEn": "Bioenergies, Agro-Industrial Valorization & Circular Economy",
+      "description": "Ce pôle technologique et appliqué répond au défi de l'Énergie et de la transition verte en transformant les externalités négatives (déchets, coproduits) en opportunités énergétiques et économiques.",
+      "themes": [
+        "Bioénergies & Transition Énergétique : valorisation de la biomasse, méthanisation, biocarburants de nouvelle génération et agrivoltaïsme.",
+        "Économie Circulaire & Éco-conception : transformation des déchets et coproduits agricoles en intrants à haute valeur ajoutée.",
+        "Biotechnologies Industrielles & Matériaux biosourcés : procédés d'extraction verts, bio-emballages et chimie verte.",
+        "Évaluation Environnementale : analyse du cycle de vie (ACV), empreinte carbone et efficacité énergétique des chaînes de valeur alimentaires."
+      ],
+      "accent": "gold"
+    },
+    {
+      "number": "04",
+      "titleFr": "Géosciences, Géo-ressources & Gestion des Risques Environnementaux",
+      "titleEn": "Geosciences, Geo-resources & Environmental Risks Management",
+      "description": "Le socle physique du Nexus : cet axe est dédié à l'étude des ressources du sous-sol, de la dynamique de l'eau souterraine et de la résilience des territoires face aux risques géologiques et climatiques.",
+      "themes": [
+        "Géologie Fondamentale & Appliquée : cartographie, dynamique des bassins sédimentaires et géo-ressources minérales essentielles (phosphates, potasse).",
+        "Hydrogéologie & Gestion des Nappes : circulation des eaux souterraines, recharge des aquifères et vulnérabilité des ressources hydriques.",
+        "GéoSciences de l'Environnement : évaluation des impacts environnementaux des activités anthropiques sur les sols et les sous-sols.",
+        "Gestion des Risques Naturels & Aménagement : résilience face aux aléas géologiques et climatiques (séismes, érosion, inondations, glissements de terrain)."
+      ],
+      "accent": "teal"
+    }
+  ],
+  "_peopleHelp": "Les 'id' correspondent à la colonne ID de people_list.xlsx (numérotation continue sur toutes les feuilles).",
+  "_speakersHelp": "Ajoutez 'photo' avec un chemin comme 'assets/ma-photo.jpg' pour afficher une vraie photo à la place des initiales. Laissez vide ('') pour revenir aux initiales.",
+  "speakers": [
+    {
+      "id": 2,
+      "name": "Pr. Aziz Aziz",
+      "title": "Conférencier invité",
+      "affiliation": "URCA, France",
+      "talk": "Harnessing Beneficial Bacteria and Functional Traits for Enhanced Plant Immunity",
+      "color": ["#1a9644", "#0d5c2e"],
+      "photo": "assets/Profile_avatar.png"
+    },
+    {
+      "id": 3,
+      "name": "Pr. Noamane Taarji",
+      "title": "Conférencier invité",
+      "affiliation": "UM6P Benguerir",
+      "talk": "Development of novel encapsulation systems for agricultural applications and evaluation of their wetting behavior on biological interfaces",
+      "color": ["#0891b2", "#083344"],
+      "photo": "assets/Profile_avatar.png"
+    },
+    {
+      "id": 4,
+      "name": "Pr. Moez Amri",
+      "title": "Conférencier invité",
+      "affiliation": "UM6P Benguerir",
+      "talk": "Legume crops: The neglected champions and cornerstone for food and nutritional security in Morocco",
+      "color": ["#d97706", "#92400e"],
+      "photo": "assets/Profile_avatar.png"
+    },
+    {
+      "id": 5,
+      "name": "Pr. Aicha Benmohammadi",
+      "title": "Conférencier invité",
+      "affiliation": "FS Kénitra",
+      "talk": "Titre de la conférence à venir",
+      "color": ["#9d1d4f", "#6d28d9"],
+      "photo": "assets/Profile_avatar.png"
+    },
+    {
+      "id": 6,
+      "name": "Pr. Abdelaziz Mridekh",
+      "title": "Conférencier invité",
+      "affiliation": "FS Kénitra",
+      "talk": "Le Nexus Eau-Énergie-Sécurité alimentaire et IA",
+      "color": ["#0e7490", "#059669"],
+      "photo": "assets/Profile_avatar.png"
+    }
+  ],
+  "_affiliationsHelp": "Glossaire des sigles. Chaque membre indique 'affil' avec l'un de ces sigles : le sigle s'affiche sous le nom et l'intitulé complet apparaît au survol. Un texte absent du glossaire s'affiche tel quel, sans info-bulle.",
+  "affiliations": {
+    "FS Kénitra": "Faculté des Sciences, Université Ibn Tofail, Kénitra",
+    "ESEF Kénitra": "École Supérieure d'Éducation et de Formation, Université Ibn Tofail, Kénitra",
+    "EST Kénitra": "École Supérieure de Technologie, Université Ibn Tofail, Kénitra",
+    "ENSA Kénitra": "École Nationale des Sciences Appliquées, Université Ibn Tofail, Kénitra",
+    "DRA Kénitra": "Direction Régionale de l'Agriculture, Kénitra",
+    "URCA, France": "Université de Reims-Champagne-Ardenne, RIBP, INRAE UMR 1488, Reims, France",
+    "UNIVPM, Italie": "Università Politecnica delle Marche, Ancona, Italie",
+    "UQTR, Canada": "Université du Québec à Trois-Rivières, Canada",
+    "UM6P Benguerir": "Université Mohammed VI Polytechnique, Benguerir",
+    "UCD El Jadida": "Université Chouaïb Doukkali, El Jadida",
+    "CRMEF Rabat": "Centre Régional des Métiers de l'Éducation et de la Formation, Rabat",
+    "ISSS Settat": "Institut Supérieur des Sciences de la Santé, Université Hassan Ier, Settat",
+    "ESEF Berrechid": "École Supérieure d'Éducation et de Formation de Berrechid, Université Hassan Ier, Settat",
+    "ENA Meknès": "École Nationale d'Agriculture de Meknès",
+    "FP Larache": "Faculté Polydisciplinaire de Larache, Université Abdelmalek Essaâdi",
+    "FSDM Fès": "Faculté des Sciences Dhar El Mahraz, Université Sidi Mohamed Ben Abdellah, Fès",
+    "UCA Marrakech": "Université Cadi Ayyad, Marrakech",
+    "FSSM Marrakech": "Faculté des Sciences Semlalia, Université Cadi Ayyad, Marrakech",
+    "FS Tétouan": "Faculté des Sciences de Tétouan, Université Abdelmalek Essaâdi",
+    "IS Rabat": "Institut Scientifique, Université Mohammed V de Rabat",
+    "FSBM Casablanca": "Faculté des Sciences Ben M'Sik, Université Hassan II de Casablanca",
+    "ESEF Agadir": "École Supérieure d'Éducation et de Formation, Université Ibn Zohr, Agadir",
+    "ONCA TTA": "Office National du Conseil Agricole, Région Tanger-Tétouan-Al Hoceïma",
+    "ENFI Salé": "École Nationale Forestière d'Ingénieurs, Salé",
+    "ANDZOA": "Agence Nationale pour le Développement des Zones Oasiennes et de l'Arganier",
+    "ONSSA Bouznika": "Office National de Sécurité Sanitaire des Produits Alimentaires, Bouznika",
+    "INRA Rabat": "Institut National de la Recherche Agronomique, Centre Régional de Rabat",
+    "INRA Tanger": "Institut National de la Recherche Agronomique, Centre Régional de Tanger",
+    "INRA Meknès": "Institut National de la Recherche Agronomique, Centre Régional de Meknès",
+    "INRA Marrakech": "Institut National de la Recherche Agronomique, Centre Régional de Marrakech",
+    "HCP": "Haut-Commissariat au Plan",
+    "CNESTEN": "Centre National de l'Énergie, des Sciences et des Techniques Nucléaires"
+  },
+  "_committeeHelp": "Président du congrès (chair), comité d'honneur, puis comité scientifique et comité d'organisation (carrousels à boutons). Chaque membre : { \"id\": n, \"name\": \"Nom\", \"affil\": \"Sigle\", \"role\": \"Fonction\", \"photo\": \"assets/photo.jpg\" } ; 'affil', 'role' et 'photo' sont facultatifs.",
+  "committee": {
+    "chair": {
+      "name": "Pr. Atmane Rochdi",
+      "role": "Directeur du Laboratoire RN2D",
+      "affil": "FS Kénitra",
+      "photo": "assets/Profile_avatar.png"
+    },
+    "honor": [
+      { "id": 1, "name": "Pr. Mohamed Ebn Touhami", "role": "Président de l'Université Ibn Tofail", "photo": "assets/Profile_avatar.png" }
+    ],
+    "scientific": [
+      { "id": 7, "name": "Pr. Atmane Rochdi", "affil": "FS Kénitra" },
+      { "id": 8, "name": "Pr. Houda El Yacoubi", "affil": "FS Kénitra" },
+      { "id": 9, "name": "Pr. Lalla Aicha Lrhorfi", "affil": "FS Kénitra" },
+      { "id": 10, "name": "Pr. Jamila Riyahi", "affil": "FS Kénitra" },
+      { "id": 11, "name": "Pr. Elmahjoub Aouane", "affil": "FS Kénitra" },
+      { "id": 12, "name": "Pr. Raifa Bakali", "affil": "FS Kénitra" },
+      { "id": 13, "name": "Pr. Driss Belghyti", "affil": "FS Kénitra" },
+      { "id": 14, "name": "Pr. Oumaima Benharbit", "affil": "FS Kénitra" },
+      { "id": 15, "name": "Pr. Aicha Benmohammadi", "affil": "FS Kénitra" },
+      { "id": 16, "name": "Pr. Jamal Chao", "affil": "FS Kénitra" },
+      { "id": 17, "name": "Pr. Hassan Echerfaoui", "affil": "FS Kénitra" },
+      { "id": 18, "name": "Pr. Khadija El Kharrim", "affil": "FS Kénitra" },
+      { "id": 19, "name": "Pr. Bouabid El Mansouri", "affil": "FS Kénitra" },
+      { "id": 20, "name": "Pr. Omar Elrhouat", "affil": "ESEF Kénitra" },
+      { "id": 21, "name": "Pr. Lamia Er-Raoui", "affil": "FS Kénitra" },
+      { "id": 22, "name": "Pr. Zineb Guessous", "affil": "FS Kénitra" },
+      { "id": 23, "name": "Pr. Souad Haida", "affil": "FS Kénitra" },
+      { "id": 24, "name": "Pr. Oussama Hassani", "affil": "FS Kénitra" },
+      { "id": 25, "name": "Pr. Driss Hmouni", "affil": "FS Kénitra" },
+      { "id": 26, "name": "Pr. Souad Khal-Layoun", "affil": "FS Kénitra" },
+      { "id": 27, "name": "Pr. Malika Kili", "affil": "FS Kénitra" },
+      { "id": 28, "name": "Pr. Naoual Leqraa", "affil": "FS Kénitra" },
+      { "id": 29, "name": "Pr. Abdelaziz Mridekh", "affil": "FS Kénitra" },
+      { "id": 30, "name": "Pr. Mohammed Ouhssine", "affil": "FS Kénitra" },
+      { "id": 31, "name": "Pr. Najoua Sekkat", "affil": "FS Kénitra" },
+      { "id": 32, "name": "Pr. Youness Taboz", "affil": "FS Kénitra" },
+      { "id": 33, "name": "Pr. Abdellah Zineeddine", "affil": "FS Kénitra" },
+      { "id": 34, "name": "Pr. Omar Akhouayri", "affil": "FS Kénitra" },
+      { "id": 35, "name": "Pr. Najia Saidi", "affil": "FS Kénitra" },
+      { "id": 36, "name": "Pr. Mohammed Zarid", "affil": "FS Kénitra" },
+      { "id": 37, "name": "Pr. Salaheddine Samri", "affil": "EST Kénitra" },
+      { "id": 38, "name": "Pr. Anis Moumen", "affil": "ENSA Kénitra" },
+      { "id": 39, "name": "Dr. Mohammed Abourouh", "affil": "FS Kénitra" },
+      { "id": 40, "name": "Pr. Gianfranco Romanazzi", "affil": "UNIVPM, Italie" },
+      { "id": 41, "name": "Pr. Thi Thanh Ha Pham", "affil": "UQTR, Canada" },
+      { "id": 42, "name": "Pr. Simon Barnabé", "affil": "UQTR, Canada" },
+      { "id": 43, "name": "Pr. Ahmedou Mohamed Vadel Salihi", "affil": "Mauritanie" },
+      { "id": 44, "name": "Pr. Abdelghani Aboukhalaf", "affil": "UCD El Jadida" },
+      { "id": 45, "name": "Pr. Fadma El Abdellaoui", "affil": "CRMEF Rabat" },
+      { "id": 46, "name": "Pr. Mohammed Haimed", "affil": "CRMEF Rabat" },
+      { "id": 47, "name": "Pr. Latifa Mechhoury", "affil": "ISSS Settat" },
+      { "id": 48, "name": "Pr. Milouda Chebabe", "affil": "ISSS Settat" },
+      { "id": 49, "name": "Pr. Ghizlane Echchegadda", "affil": "ENA Meknès" },
+      { "id": 50, "name": "Pr. Younes Hmimsa", "affil": "FP Larache" },
+      { "id": 51, "name": "Pr. Salama El Fatehi", "affil": "FP Larache" },
+      { "id": 52, "name": "Pr. Zineb Benziane Ouaritini", "affil": "FSDM Fès" },
+      { "id": 53, "name": "Pr. Ghoulam Cherki", "affil": "UCA Marrakech" },
+      { "id": 54, "name": "Pr. Tomader Errabii", "affil": "FS Tétouan" },
+      { "id": 55, "name": "Pr. Ouafae Benkhnigue", "affil": "IS Rabat" },
+      { "id": 56, "name": "Pr. Noureddine Chaachouay", "affil": "ESEF Berrechid" },
+      { "id": 57, "name": "Pr. Chamsdoha Gadhi", "affil": "FSSM Marrakech" },
+      { "id": 58, "name": "Pr. Karima Samir", "affil": "FSBM Casablanca" },
+      { "id": 59, "name": "Pr. Hanan El Aou-Ouad", "affil": "FSBM Casablanca" },
+      { "id": 60, "name": "Pr. Ahmed Hajib", "affil": "ESEF Agadir" },
+      { "id": 61, "name": "Dr. Ouafa Abba", "affil": "ONCA TTA" },
+      { "id": 62, "name": "Dr. Hasnae Choukri", "affil": "UM6P Benguerir" },
+      { "id": 63, "name": "Dr. Achraf Mabrouk", "affil": "ENFI Salé" },
+      { "id": 64, "name": "Dr. Mohammed Bachar", "affil": "ANDZOA" },
+      { "id": 65, "name": "Dr. Sara Attaoui", "affil": "DRA Kénitra" },
+      { "id": 66, "name": "Dr. Touriya Sagouti", "affil": "ONSSA Bouznika" },
+      { "id": 67, "name": "Dr. Ahlam Hamim", "affil": "INRA Tanger" },
+      { "id": 68, "name": "Dr. Meftah Kadmiri", "affil": "UM6P Benguerir" },
+      { "id": 69, "name": "Dr. Amal Hmimou", "affil": "HCP" },
+      { "id": 70, "name": "Dr. Khaoula Habbadi", "affil": "INRA Meknès" },
+      { "id": 71, "name": "Dr. Reda Meziani", "affil": "INRA Rabat" },
+      { "id": 72, "name": "Dr. Matike Ganoudi", "affil": "INRA Rabat" },
+      { "id": 73, "name": "Dr. Hasnaa Harrak", "affil": "INRA Marrakech" },
+      { "id": 74, "name": "Dr. Noureddine Amenzou", "affil": "CNESTEN" },
+      { "id": 75, "name": "Dr. Ismail Hilal", "affil": "CNESTEN" },
+      { "id": 76, "name": "Dr. Nourreddine Essafi", "affil": "Ingénieur agronome" },
+      { "id": 77, "name": "Abdelkrim Oukhchi", "affil": "Ingénieur agronome" }
+    ],
+    "organizing": [
+      { "id": 78, "name": "Pr. Atmane Rochdi", "affil": "FS Kénitra" },
+      { "id": 79, "name": "Pr. Houda El Yacoubi", "affil": "FS Kénitra" },
+      { "id": 80, "name": "Pr. Lalla Aicha Lrhorfi", "affil": "FS Kénitra" },
+      { "id": 81, "name": "Pr. Abdelaziz Mridekh", "affil": "FS Kénitra" },
+      { "id": 82, "name": "Pr. Jamila Riyahi", "affil": "FS Kénitra" },
+      { "id": 83, "name": "Asmaa Elyamani", "affil": "FS Kénitra" },
+      { "id": 84, "name": "Dr. Hasnae Choukri", "affil": "UM6P Benguerir" },
+      { "id": 85, "name": "Dr. Fatine Mouhssine", "affil": "FS Kénitra" },
+      { "id": 86, "name": "Dr. Imane Ouallal", "affil": "FS Kénitra" },
+      { "id": 87, "name": "Dr. Sara Echcheddadi", "affil": "FS Kénitra" },
+      { "id": 88, "name": "Dr. Moussa Ouhaddach", "affil": "FS Kénitra" },
+      { "id": 89, "name": "Dr. Nicerine Ourgha", "affil": "FS Kénitra" },
+      { "id": 90, "name": "Dr. Marouane Aouji", "affil": "FS Kénitra" },
+      { "id": 91, "name": "Anas Fellaki", "affil": "FS Kénitra" },
+      { "id": 92, "name": "Nouzha Baki Senhaji", "affil": "FS Kénitra" },
+      { "id": 93, "name": "Youssra Sassi", "affil": "FS Kénitra" },
+      { "id": 94, "name": "Islam Benhssine", "affil": "FS Kénitra" },
+      { "id": 95, "name": "Imane Laherach", "affil": "FS Kénitra" },
+      { "id": 96, "name": "Yasmine Bouzidi Drissi", "affil": "FS Kénitra" },
+      { "id": 97, "name": "Sara Quiosseh", "affil": "FS Kénitra" },
+      { "id": 98, "name": "Hafsa Habchi", "affil": "FS Kénitra" },
+      { "id": 99, "name": "Fatima Zahra Qotbi", "affil": "FS Kénitra" },
+      { "id": 100, "name": "Sara Khouidi", "affil": "FS Kénitra" }
+    ]
+  },
+  "sponsors": [
+    "Université Ibn Tofail",
+    "INRA Maroc",
+    "Institut Agronomique et Vétérinaire Hassan II",
+    "INRAE France",
+    "Université Mohammed VI Polytechnique"
+  ],
+  "programme": {
+    "statusNote": "Le programme de l'ICNAEE 2027 réunit sessions parallèles, conférences plénières et ateliers organisés autour des 4 axes du congrès.",
+    "available": true,
+    "pdfUrl": "assets/Programme-ICNAEE-2027.pdf"
+  },
+  "registration": {
+    "pageUrl": "inscription.html",
+    "statusNote": "Retrouvez les tarifs, les moyens de paiement et toutes les modalités pour participer à l'ICNAEE 2027."
+  },
+  "contactEmail": "icnaee27@uit.ac.ma",
+  "_contactPhonesHelp": "Numéros de téléphone du secrétariat, ex. [\"+212 6 00 00 00 00\"]. Laissez la liste vide pour masquer la ligne.",
+  "contactPhones": [],
+  "submission": {
+    "email": "icnaee27@uit.ac.ma",
+    "guidelines": [
+      "Résumé de 250 à 300 mots, en français ou en anglais",
+      "Structure : Contexte / Méthodes / Résultats / Conclusion",
+      "Présentation orale ou poster",
+      "Travaux originaux et non publiés uniquement"
+    ],
+    "templateAvailable": true,
+    "templateUrl": "assets/Modele-Resume-ICNAEE-2027.docx"
+  }
+}
