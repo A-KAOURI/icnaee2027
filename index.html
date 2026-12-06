@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ICNAEE 2027 — Université Ibn Tofail</title>
+  <title>ICNAEE’27 — Université Ibn Tofail</title>
   <script>
     /* Pick the language before first paint (URL ?lang= wins, then the saved choice, else English).
        For a non-French page the body stays hidden until its text is swapped in. */
@@ -180,10 +180,7 @@
     ══════════════════════════════════ */
     #home {
       min-height: 100vh;
-      /* The globe sits on the right of the photo, so anchor it right and start it under the nav bar:
-         its height fills the section below the nav, and never gets narrower than the viewport
-         (1.793 = the photo's width / height). Any crop falls on the empty sky to the left. */
-      background: url('assets/Banners/hero banner.jpg') right 0 top var(--nav-h) / auto max(calc(100% - var(--nav-h)), calc(100vw / 1.793)) no-repeat, var(--bg);
+      background: url('assets/Banners/hero banner.jpg') center center / cover no-repeat, var(--bg);
       display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start;
       text-align: left; padding: calc(var(--nav-h) + clamp(16px, 5vh, 64px)) 24px 84px clamp(24px, 6vw, 110px);
       position: relative; overflow: hidden;
@@ -403,8 +400,8 @@
     .timeline-wrapper { position: relative; }
     .timeline-label { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); margin-bottom: 28px; display: flex; align-items: center; gap: 10px; }
     .timeline-label::after { content: ''; flex: 1; height: 1px; background: var(--teal-pale); }
-    .timeline { display: grid; grid-template-columns: repeat(5,1fr); gap: 0; position: relative; }
-    .timeline::before { content: ''; position: absolute; top: 22px; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, var(--teal-pale), var(--teal), var(--teal-pale)); }
+    .timeline { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; position: relative; }
+    .timeline::before { content: ''; position: absolute; top: 22px; left: 12.5%; right: 12.5%; height: 2px; background: linear-gradient(90deg, var(--teal-pale), var(--teal), var(--teal-pale)); }
     .timeline-item { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 8px; position: relative; }
     .timeline-dot { width: 44px; height: 44px; background: var(--bg); border: 2.5px solid var(--teal); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.66rem; font-weight: 700; color: var(--teal); margin-bottom: 14px; position: relative; z-index: 1; transition: background 0.2s, color 0.2s; }
     .timeline-item:hover .timeline-dot { background: var(--teal); color: var(--white); }
@@ -723,7 +720,7 @@
     @media (max-width: 768px) {
       #about, #call-for-authors, #speakers, #venue, #axes, #programme, #inscription { padding-left: 20px; padding-right: 20px; }
       #speakers { padding-top: 52px; padding-bottom: 52px; }
-      #home { background-size: cover; background-position: 12% center; padding-right: 20px; }
+      #home { background-position: 12% center; padding-right: 20px; }
       .hero-content { width: 100%; }
       .hero-meta-sep { display: none; }
       footer { padding: 56px 20px 36px; }
@@ -760,7 +757,7 @@
 
 <!-- NAV -->
 <nav id="main-nav">
-  <a href="#home" class="nav-logo">ICNAEE <em>2027</em></a>
+  <a href="#home" class="nav-logo">ICNAEE<em>’27</em></a>
   <ul class="nav-links">
     <li><a href="#home"             data-section="home" data-i18n="nav.home">Accueil</a></li>
     <li><a href="#about"            data-section="about" data-i18n="nav.about">À propos</a></li>
@@ -833,7 +830,7 @@
       <span class="hero-logos-sep" aria-hidden="true"></span>
       <img class="hero-logo hero-logo-uit" src="assets/Logos/uit_logo.webp" alt="Université Ibn Tofaïl" data-i18n-attr="alt:logo.uit">
     </div>
-    <h1 class="hero-title">ICNAEE <em>2027</em></h1>
+    <h1 class="hero-title">ICNAEE<em>’27</em></h1>
     <p class="hero-fullname" id="hero-fullname">Congrès International sur le Nexus AgroBiosciences, Énergie et Environnement</p>
     <p class="hero-tagline" id="hero-tagline">« Gestion intégrée et durable des ressources naturelles »</p>
     <div class="hero-meta">
@@ -894,14 +891,14 @@
   <div class="about-inner">
     <div>
       <div class="section-label reveal" data-i18n="about.label">À propos de l'événement</div>
-      <h2 class="section-title reveal stagger-1" data-i18n-html="about.title">À propos de l'<em>ICNAEE 2027</em></h2>
+      <h2 class="section-title reveal stagger-1" data-i18n-html="about.title">À propos de l'<em>ICNAEE’27</em></h2>
       <p class="about-text reveal stagger-2" id="about-p1">
         Le Congrès International sur le Nexus AgroBiosciences, Énergie et Environnement (ICNAEE’27) est une plateforme scientifique internationale et transdisciplinaire dédiée aux échanges de connaissances et à l'avancement de la recherche au service du développement durable. Il fédère des expertises pluridisciplinaires autour de champs scientifiques complémentaires et vise à renforcer les collaborations interdisciplinaires, à encourager les partenariats académiques et socio-économiques, et à promouvoir le développement de solutions innovantes et durables face aux grands défis contemporains, notamment la sécurité alimentaire, la valorisation durable des ressources naturelles, la préservation de la biodiversité, la transition énergétique et la résilience des écosystèmes.
       </p>
     </div>
     <div>
       <div class="countdown-block reveal-right stagger-1">
-        <div class="countdown-label" id="cd-label">Ouverture des soumissions dans</div>
+        <div class="countdown-label" id="cd-label" data-i18n="cd.label">Le congrès débute dans</div>
         <div class="countdown-grid" id="cd-grid">
           <div class="countdown-unit"><span class="countdown-num" id="cd-days">—</span><span class="countdown-unit-label" data-i18n="cd.days">Jours</span></div>
           <div class="countdown-unit"><span class="countdown-num" id="cd-hours">—</span><span class="countdown-unit-label" data-i18n="cd.hours">Heures</span></div>
@@ -910,7 +907,7 @@
         </div>
         <div class="phase-card" id="cd-phase-card">
           <div class="phase-badge" id="cd-phase-badge">Statut</div>
-          <div class="phase-msg" id="cd-phase-msg">ICNAEE 2027</div>
+          <div class="phase-msg" id="cd-phase-msg">ICNAEE’27</div>
           <div class="phase-sub" id="cd-phase-sub"></div>
         </div>
         <div class="countdown-footer">
@@ -923,7 +920,7 @@
 
   <div class="objectives-section">
     <div class="objectives-label reveal" data-i18n="obj.label">Objectifs scientifiques</div>
-    <p class="objectives-intro reveal stagger-1" id="objectives-intro" data-i18n="obj.intro">Le programme scientifique de l'ICNAEE 2027 s'articule autour des objectifs fondamentaux suivants :</p>
+    <p class="objectives-intro reveal stagger-1" id="objectives-intro" data-i18n="obj.intro">Le programme scientifique de l'ICNAEE’27 s'articule autour des objectifs fondamentaux suivants :</p>
     <div class="objectives-grid" id="objectives-grid"></div>
   </div>
 </section>
@@ -987,11 +984,10 @@
     <div class="timeline-wrapper">
       <div class="timeline-label reveal" data-i18n="cfa.dates">Dates clés</div>
       <div class="timeline">
-        <div class="timeline-item reveal stagger-1"><div class="timeline-dot">01</div><div><div class="timeline-date" id="tdate-0">1er décembre 2026</div><div class="timeline-event" id="tevent-0">Ouverture des soumissions</div></div></div>
-        <div class="timeline-item reveal stagger-2"><div class="timeline-dot">02</div><div><div class="timeline-date" id="tdate-1">15 janvier 2027</div><div class="timeline-event" id="tevent-1">Date limite de soumission</div></div></div>
-        <div class="timeline-item reveal stagger-3"><div class="timeline-dot">03</div><div><div class="timeline-date" id="tdate-2">15 février 2027</div><div class="timeline-event" id="tevent-2">Notification d'acceptation</div></div></div>
-        <div class="timeline-item reveal stagger-4"><div class="timeline-dot">04</div><div><div class="timeline-date" id="tdate-3">15 mars 2027</div><div class="timeline-event" id="tevent-3">Date limite d'inscription</div></div></div>
-        <div class="timeline-item reveal stagger-5"><div class="timeline-dot">★</div><div><div class="timeline-date" id="tdate-4">7–8 avril 2027</div><div class="timeline-event" id="tevent-4">Dates du congrès</div></div></div>
+        <div class="timeline-item reveal stagger-1"><div class="timeline-dot">01</div><div><div class="timeline-date" id="tdate-0">1er mars 2027</div><div class="timeline-event" id="tevent-0">Date limite de soumission</div></div></div>
+        <div class="timeline-item reveal stagger-2"><div class="timeline-dot">02</div><div><div class="timeline-date" id="tdate-1">12 mars 2027</div><div class="timeline-event" id="tevent-1">Notification d'acceptation</div></div></div>
+        <div class="timeline-item reveal stagger-3"><div class="timeline-dot">03</div><div><div class="timeline-date" id="tdate-2">Jusqu'au 26 mars 2027</div><div class="timeline-event" id="tevent-2">Inscription à tarif réduit</div></div></div>
+        <div class="timeline-item reveal stagger-4"><div class="timeline-dot">★</div><div><div class="timeline-date" id="tdate-3">7–8 avril 2027</div><div class="timeline-event" id="tevent-3">Dates du congrès</div></div></div>
       </div>
     </div>
   </div>
@@ -1084,7 +1080,7 @@
     <div class="section-label reveal" style="justify-content:center" data-i18n="ins.label">Participer</div>
     <h2 class="section-title reveal stagger-1" data-i18n="ins.title">Inscription</h2>
     <p class="inscription-note reveal stagger-2" id="inscription-note">
-      Retrouvez les tarifs, les moyens de paiement et toutes les modalités pour participer à l'ICNAEE 2027 sur notre page d'inscription.
+      Retrouvez les tarifs, les moyens de paiement et toutes les modalités pour participer à l'ICNAEE’27 sur notre page d'inscription.
     </p>
     <a href="inscription.html" class="btn btn-primary reveal stagger-3" id="inscription-btn">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -1126,7 +1122,7 @@
   <div class="footer-inner">
     <div class="footer-top">
       <div>
-        <div class="footer-brand-title">ICNAEE <em>2027</em></div>
+        <div class="footer-brand-title">ICNAEE<em>’27</em></div>
         <div class="footer-tagline" id="footer-tagline">« Gestion intégrée et durable des ressources naturelles »</div>
         <div class="footer-address" data-i18n-html="footer.address">Université Ibn Tofail, Faculté des Sciences<br>Campus Universitaire, 14000 Kénitra, Maroc</div>
       </div>
@@ -1159,7 +1155,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <div class="footer-copy" data-i18n="footer.copy">© ICNAEE 2027 — Université Ibn Tofail</div>
+      <div class="footer-copy" data-i18n="footer.copy">© ICNAEE’27 — Université Ibn Tofail</div>
       <div class="footer-links"><a href="#" data-i18n="footer.privacy">Politique de confidentialité</a><a href="#" data-i18n="footer.terms">Conditions d'utilisation</a><a href="mailto:icnaee27@uit.ac.ma" data-i18n="footer.contactLink">Contact</a></div>
     </div>
   </div>
@@ -1168,13 +1164,6 @@
 <script>
 (async function () {
   'use strict';
-
-  const PHASE_PAST_DEFAULTS = {
-    'pre-submission':  { badge: 'Soumissions ouvertes', message: 'Les soumissions de résumés sont désormais ouvertes.', sub: 'Consultez la section Appel à communications.' },
-    'submission-open': { badge: 'Soumissions closes',   message: 'La période de soumission est terminée.',             sub: 'Les notifications seront envoyées prochainement.' },
-    'under-review':    { badge: 'En cours d’évaluation', message: 'Les soumissions sont en cours d’évaluation.', sub: 'Notifications à venir.' },
-    'registration':    { badge: 'Inscriptions closes',  message: 'La période d’inscription est terminée.',          sub: 'Le congrès débute bientôt.' },
-  };
 
   const AXE_ACCENTS = {
     verdant: { accent: 'var(--verdant)', bg: 'var(--verdant-wash)' },
@@ -1353,35 +1342,20 @@
     document.getElementById('cd-phase-sub').textContent   = sub;
   }
 
-  /* ── Event phase → countdown block ── */
-  const phase = cfg.phase || 'pre-submission';
-  const phaseConfig = (cfg.phases || {})[phase] || {};
-
-  if (phase === 'concluded' || phase === 'live') {
-    showPhaseCard(
-      phaseConfig.badgeText  || (phase === 'live' ? 'Événement en cours' : 'Événement terminé'),
-      phaseConfig.message    || (phase === 'live' ? 'Cela se passe maintenant !' : 'Merci à tous les participants.'),
-      phaseConfig.subMessage || (phase === 'live' ? 'Bienvenue à tous.' : 'Rendez-vous à la prochaine édition.')
-    );
-  } else {
-    const targetKey    = phaseConfig.countdownTarget;
-    const targetDObj   = targetKey && dates[targetKey];
-    const targetDate   = targetDObj && targetDObj.isoDate
-      ? new Date(targetDObj.isoDate + 'T09:00:00')
-      : new Date((dates.congress && dates.congress.isoDate ? dates.congress.isoDate : '2027-04-07') + 'T09:00:00');
-
-    if (phaseConfig.countdownLabel)
-      document.getElementById('cd-label').textContent = phaseConfig.countdownLabel;
+  /* ── Countdown to the opening of the congress (first day, 9:00 Kénitra time = UTC+1) ── */
+  {
+    const phases = cfg.phases || {};
+    const startIso = (dates.congress && dates.congress.isoDate) || '2027-04-07';
+    const start = new Date(startIso + 'T09:00:00+01:00');
+    const end   = new Date(start.getTime() + 2 * 86400000);   // two congress days
+    const live = phases.live || {}, done = phases.concluded || {};
 
     function tick() {
-      const diff = targetDate - new Date();
+      const now = new Date(), diff = start - now;
       if (diff <= 0) {
-        const past = PHASE_PAST_DEFAULTS[phase] || {};
-        showPhaseCard(
-          phaseConfig.pastBadge   || past.badge   || 'Mise à jour du statut',
-          phaseConfig.pastMessage || past.message || 'Cette échéance est passée.',
-          phaseConfig.pastSub     || past.sub     || ''
-        );
+        clearInterval(timer);
+        if (now < end) showPhaseCard(live.badgeText || 'Événement en cours', live.message || 'Le congrès a lieu en ce moment !', live.subMessage || '');
+        else           showPhaseCard(done.badgeText || 'Événement terminé', done.message || 'Merci à tous les participants.', done.subMessage || '');
         return;
       }
       document.getElementById('cd-days').textContent  = String(Math.floor(diff / 86400000)).padStart(2, '0');
@@ -1389,12 +1363,12 @@
       document.getElementById('cd-mins').textContent  = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
       document.getElementById('cd-secs').textContent  = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
     }
+    const timer = setInterval(tick, 1000);
     tick();
-    setInterval(tick, 1000);
   }
 
   /* ── Timeline dates ── */
-  const dateKeys = ['submissionOpen','submissionDeadline','notificationDate','registrationDeadline','congress'];
+  const dateKeys = ['submissionDeadline','notificationDate','registrationDeadline','congress'];
   dateKeys.forEach((key, i) => {
     const d = dates[key]; if (!d) return;
     const de = document.getElementById('tdate-' + i);

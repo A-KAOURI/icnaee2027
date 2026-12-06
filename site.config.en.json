@@ -1,7 +1,7 @@
 {
   "_help": "English version of the site content. Edit this file to update the English text; site.config.json holds the French version with the same structure.",
   "event": {
-    "name": "ICNAEE 2027",
+    "name": "ICNAEE’27",
     "fullName": "International Congress on the Nexus between AgroBiosciences, Energy and Environment",
     "tagline": "Integrated and sustainable natural resources management",
     "displayDates": "April 7–8, 2027",
@@ -10,7 +10,7 @@
     "faculty": "Faculty of Sciences",
     "venue": "University Theatre",
     "city": "Kenitra, Morocco",
-    "shortName": "ICNAEE'27",
+    "shortName": "ICNAEE’27",
     "format": "Hybrid congress · On-site & Online",
     "venueCoords": [
       34.24853018266202,
@@ -18,7 +18,7 @@
     ]
   },
   "about": {
-    "description": "The International Congress on the Nexus between AgroBiosciences, Energy and Environment (ICNAEE'27) is an international, transdisciplinary scientific platform dedicated to the exchange of knowledge and the advancement of research in support of sustainable development. It brings together multidisciplinary expertise across complementary scientific fields, and aims to strengthen interdisciplinary collaboration, foster academic and socio-economic partnerships, and promote the development of innovative, sustainable solutions to major contemporary challenges, including food security, sustainable valorization of natural resources, biodiversity conservation, the energy transition, and ecosystem resilience."
+    "description": "The International Congress on the Nexus between AgroBiosciences, Energy and Environment (ICNAEE’27) is an international, transdisciplinary scientific platform dedicated to the exchange of knowledge and the advancement of research in support of sustainable development. It brings together multidisciplinary expertise across complementary scientific fields, and aims to strengthen interdisciplinary collaboration, foster academic and socio-economic partnerships, and promote the development of innovative, sustainable solutions to major contemporary challenges, including food security, sustainable valorization of natural resources, biodiversity conservation, the energy transition, and ecosystem resilience."
   },
   "_phaseHelp": "Set 'phase' to one of: pre-submission | submission-open | under-review | registration | live | concluded",
   "phase": "submission-open",
@@ -54,7 +54,7 @@
     "live": {
       "badgeText": "Event in progress",
       "message": "The congress is under way!",
-      "subMessage": "Welcome to ICNAEE 2027."
+      "subMessage": "Welcome to ICNAEE’27."
     },
     "concluded": {
       "badgeText": "Event concluded",
@@ -65,17 +65,12 @@
   "_bannerHelp": "Set visible to true/false to show or hide the announcement banner.",
   "banner": {
     "visible": false,
-    "message": "Submit your abstract now for ICNAEE 2027.",
+    "message": "Submit your abstract now for ICNAEE’27.",
     "linkText": "Learn more",
     "linkUrl": "#inscription"
   },
-  "_datesHelp": "Dates taken from the official flyer. The submission opening date (December 1, 2026) is still provisional.",
+  "_datesHelp": "Dates taken from the official flyer.",
   "dates": {
-    "submissionOpen": {
-      "label": "Abstract submission opens",
-      "date": "December 1, 2026",
-      "isoDate": "2026-12-01"
-    },
     "submissionDeadline": {
       "label": "Abstract submission deadline",
       "date": "March 1, 2027",
@@ -764,7 +759,7 @@
   },
   "registration": {
     "pageUrl": "inscription.html",
-    "statusNote": "Find the fees, payment methods and everything you need to take part in ICNAEE 2027."
+    "statusNote": "Find the fees, payment methods and everything you need to take part in ICNAEE’27."
   },
   "contactEmail": "icnaee27@uit.ac.ma",
   "_contactPhonesHelp": "Secretariat phone numbers, e.g. [\"+212 6 00 00 00 00\"]. Leave the list empty to hide the line.",
@@ -785,7 +780,7 @@
   "_lang": "en",
   "ui": {
     "about.label": "About the event",
-    "about.title": "About <em>ICNAEE 2027</em>",
+    "about.title": "About <em>ICNAEE’27</em>",
     "axes.axe": "Track",
     "axes.label": "Topics",
     "axes.next": "Next track",
@@ -794,6 +789,7 @@
     "axes.title": "Topics &amp; <em>tracks</em>",
     "band.motto": "Together for sustainable resources and a resilient future",
     "banner.close": "Close",
+    "cd.label": "The congress starts in",
     "cd.days": "Days",
     "cd.hours": "Hours",
     "cd.mins": "Minutes",
@@ -820,7 +816,7 @@
     "footer.address": "Ibn Tofail University, Faculty of Sciences<br>University Campus, 14000 Kenitra, Morocco",
     "footer.contact": "Contact",
     "footer.contactLink": "Contact",
-    "footer.copy": "© ICNAEE 2027 — Ibn Tofail University",
+    "footer.copy": "© ICNAEE’27 — Ibn Tofail University",
     "footer.follow": "Follow us",
     "footer.privacy": "Privacy policy",
     "footer.secretariat": "Congress secretariat",
@@ -849,9 +845,9 @@
     "nav.programme": "Programme",
     "nav.speakers": "Speakers",
     "nav.venue": "Venue",
-    "obj.intro": "The ICNAEE 2027 scientific programme is built around the following core objectives:",
+    "obj.intro": "The ICNAEE’27 scientific programme is built around the following core objectives:",
     "obj.label": "Scientific objectives",
-    "page.title": "ICNAEE 2027 — Ibn Tofail University",
+    "page.title": "ICNAEE’27 — Ibn Tofail University",
     "prog.label": "Schedule",
     "prog.title": "Programme",
     "quote.close": "”",
@@ -860,30 +856,34 @@
     "reg.back": "Back to home",
     "reg.bank": "Bank",
     "reg.beneficiary": "Beneficiary",
-    "reg.beneficiaryVal": "ICNAEE 2027 — Ibn Tofail University",
+    "reg.beneficiaryVal": "ICNAEE’27 — Ibn Tofail University",
     "reg.cash": "Cash",
     "reg.cashVal": "Accepted on site on the day",
-    "reg.cat1": "PhD students",
-    "reg.cat2": "Faculty & researchers",
-    "reg.cat3": "Online participants",
+    "reg.cat1": "Academics",
+    "reg.cat2": "Moroccan PhD students",
+    "reg.cat3": "Professionals or international participants",
+    "reg.cat4": "Accompanying persons",
+    "reg.early": "Early registration",
+    "reg.late": "Late registration",
+    "reg.online": "Online",
+    "reg.onlineNone": "On-site only",
+    "reg.tiersNote": "<strong>Early registration</strong>: until March 26, 2027 · <strong>Late registration</strong>: from March 27, 2027 · <strong>Online participation</strong>: 100 MAD less than the early fee.",
     "reg.copied": "Copied",
     "reg.copy": "Copy",
     "reg.copyAria": "Copy e-mail address",
-    "reg.deadline": "Deadline",
-    "reg.deadlineVal": "March 15, 2027",
+    "reg.deadline": "Early fee",
+    "reg.deadlineVal": "Until March 26, 2027",
     "reg.eyebrow": "Take part",
     "reg.failed": "Failed",
-    "reg.h1": "Registration <em>ICNAEE 2027</em>",
+    "reg.h1": "Registration <em>ICNAEE’27</em>",
     "reg.how": "How to register",
     "reg.incCoffee": "Coffee breaks and lunches",
-    "reg.incCoffeeGala": "Coffee breaks, lunches and gala dinner",
-    "reg.incOnline": "Online access to all sessions",
     "reg.incProceedings": "Congress proceedings",
     "reg.incSessions": "Access to sessions and workshops",
     "reg.intro": "Choose your registration category, pay your participation fees and join the scientific community of the Nexus between AgroBiosciences, Energy and Environment on April 7–8, 2027 in Kenitra.",
     "reg.mailBtn": "Register by e-mail",
-    "reg.mailto": "mailto:icnaee27@uit.ac.ma?subject=ICNAEE%202027%20Registration",
-    "reg.pageTitle": "Registration — ICNAEE 2027",
+    "reg.mailto": "mailto:icnaee27@uit.ac.ma?subject=ICNAEE%E2%80%9927%20Registration",
+    "reg.pageTitle": "Registration — ICNAEE’27",
     "reg.pay": "Payment methods",
     "reg.ready": "Ready to register?",
     "reg.send": "Send us your name, affiliation, registration category and proof of payment.",
