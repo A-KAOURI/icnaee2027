@@ -96,7 +96,8 @@
     }
     .nav-logo em { font-style: italic; color: var(--gold-light); }
     .i18n-pending body { visibility: hidden; }
-    .lang-switch { display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0; padding: 3px 4px 3px 9px; border-radius: 30px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); color: rgba(255,255,255,0.85); }
+    .nav-links { margin-left: auto; }
+    .lang-switch { margin-left: 16px; display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0; padding: 3px 4px 3px 9px; border-radius: 30px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); color: rgba(255,255,255,0.85); }
     .lang-switch .lang-icon { margin-right: 4px; flex-shrink: 0; }
     .lang-switch button { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; color: rgba(255,255,255,0.72); padding: 4px 8px; border-radius: 20px; transition: background 0.2s, color 0.2s; }
     .lang-switch button:hover { color: #fff; }
@@ -709,6 +710,7 @@
     @media (max-width: 1180px) {
       .nav-links { display: none; }
       .nav-hamburger { display: flex; }
+      .lang-switch { margin-left: auto; margin-right: 10px; }
     }
     @media (max-width: 1024px) {
       .speakers-grid { --cols: 3; }
@@ -776,11 +778,6 @@
 <!-- NAV -->
 <nav id="main-nav">
   <a href="#home" class="nav-logo">ICNAEE <em>2027</em></a>
-  <div class="lang-switch" role="group" aria-label="Langue / Language">
-    <svg class="lang-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
-    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
-    <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
-  </div>
   <ul class="nav-links">
     <li><a href="#home"             data-section="home" data-i18n="nav.home">Accueil</a></li>
     <li><a href="#about"            data-section="about" data-i18n="nav.about">À propos</a></li>
@@ -792,6 +789,11 @@
     <li><a href="#inscription"      data-section="inscription" data-i18n="nav.inscription">Inscription</a></li>
     <li><a href="#venue"            data-section="venue" data-i18n="nav.venue">Lieu</a></li>
   </ul>
+  <div class="lang-switch" role="group" aria-label="Langue / Language">
+    <svg class="lang-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
+  </div>
   <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
 </nav>
 
