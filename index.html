@@ -180,7 +180,10 @@
     ══════════════════════════════════ */
     #home {
       min-height: 100vh;
-      background: url('assets/Banners/hero banner.jpg') center center / cover no-repeat, var(--bg);
+      /* The globe sits on the right of the photo, so anchor it right and start it under the nav bar:
+         its height fills the section below the nav, and never gets narrower than the viewport
+         (1.793 = the photo's width / height). Any crop falls on the empty sky to the left. */
+      background: url('assets/Banners/hero banner.jpg') right 0 top var(--nav-h) / auto max(calc(100% - var(--nav-h)), calc(100vw / 1.793)) no-repeat, var(--bg);
       display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start;
       text-align: left; padding: calc(var(--nav-h) + clamp(16px, 5vh, 64px)) 24px 84px clamp(24px, 6vw, 110px);
       position: relative; overflow: hidden;
@@ -435,7 +438,28 @@
       box-shadow: 0 2px 14px rgba(8,51,68,0.09);
       border: 1px solid var(--green-pale);
     }
-    .speaker-card-top { height: 76px; margin-bottom: -38px; border-radius: 18px 18px 0 0; }
+    .speaker-card-top { height: 76px; margin-bottom: -38px; border-radius: 18px 18px 0 0; position: relative; overflow: hidden; }
+    /* Aurora streaks inside the coloured header: long, near-vertical bands of light
+       in lighter shades of the card's own colour, sliding sideways like the old section aurora. */
+    .speaker-card-top::before, .speaker-card-top::after {
+      content: ''; position: absolute; inset: -12px; pointer-events: none;
+      background-image: repeating-linear-gradient(100deg,
+        transparent 0%, var(--streak-a) 4%, transparent 8%, transparent 11%,
+        var(--streak-b) 14%, transparent 18%, transparent 20%,
+        var(--streak-c) 23%, transparent 27%, transparent 33%);
+      background-size: 300% 100%; background-position: 50% 50%;
+      filter: blur(5px); mix-blend-mode: screen;
+      animation: streakSlide 60s linear infinite;
+      will-change: background-position;
+    }
+    .speaker-card-top::after {
+      background-size: 200% 100%; opacity: 0.75; filter: blur(9px);
+      animation-duration: 90s; animation-direction: reverse;
+    }
+    .speaker-card:nth-child(2) .speaker-card-top::before, .speaker-card:nth-child(2) .speaker-card-top::after { animation-delay: -20s; }
+    .speaker-card:nth-child(3) .speaker-card-top::before, .speaker-card:nth-child(3) .speaker-card-top::after { animation-delay: -40s; }
+    .speaker-card:nth-child(4) .speaker-card-top::before, .speaker-card:nth-child(4) .speaker-card-top::after { animation-delay: -12s; }
+    @keyframes streakSlide { from { background-position: 50% 50%; } to { background-position: 350% 50%; } }
     .speaker-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(8,51,68,0.18); background: var(--green-wash); }
     .speaker-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--teal), var(--green-mid)); transform: scaleX(0); transform-origin: left; transition: transform 0.32s var(--ease-out-expo); }
     .speaker-card:hover::after { transform: scaleX(1); }
@@ -455,13 +479,8 @@
     .speaker-talk { font-family: var(--font-display); font-style: italic; font-size: 0.83rem; color: var(--verdant); line-height: 1.45; border-top: 1px solid var(--green-pale); padding-top: 12px; }
 
     /* ══════════════════════════════════
-       COMMITTEE — aurora light
+       COMMITTEE
     ══════════════════════════════════ */
-    @keyframes aurora {
-      from { background-position: 50% 50%, 50% 50%; }
-      to   { background-position: 350% 50%, 350% 50%; }
-    }
-
     #committee {
       background: #f0f9ff;
       padding: 80px 0 64px; overflow: hidden; position: relative;
@@ -474,36 +493,6 @@
         radial-gradient(ellipse 55% 65% at 96% 88%, rgba(14,116,144,0.08)   0%, transparent 65%),
         radial-gradient(ellipse 48% 48% at 58% 28%, rgba(165,243,252,0.12)  0%, transparent 60%),
         radial-gradient(ellipse 38% 42% at 18% 82%, rgba(165,243,252,0.10)  0%, transparent 55%);
-    }
-
-    .aurora-layer {
-      position: absolute;
-      inset: -10px;
-      pointer-events: none;
-      opacity: 0.55;
-      background-image:
-        repeating-linear-gradient(100deg, #ffffff 0%, #ffffff 7%, transparent 10%, transparent 12%, #ffffff 16%),
-        repeating-linear-gradient(100deg, #0891b2 10%, #818cf8 15%, #06b6d4 20%, #c084fc 25%, #0e7490 30%);
-      background-size: 300%, 200%;
-      background-position: 50% 50%, 50% 50%;
-      filter: blur(10px) invert(1);
-      animation: aurora 60s linear infinite;
-      mask-image: radial-gradient(ellipse at 90% 0%, black 10%, transparent 68%);
-      -webkit-mask-image: radial-gradient(ellipse at 90% 0%, black 10%, transparent 68%);
-      will-change: background-position;
-    }
-    .aurora-layer::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        repeating-linear-gradient(100deg, #ffffff 0%, #ffffff 7%, transparent 10%, transparent 12%, #ffffff 16%),
-        repeating-linear-gradient(100deg, #0891b2 10%, #818cf8 15%, #06b6d4 20%, #c084fc 25%, #0e7490 30%);
-      background-size: 200%, 100%;
-      background-position: 50% 50%, 50% 50%;
-      background-attachment: fixed;
-      animation: aurora 60s linear infinite;
-      mix-blend-mode: difference;
     }
 
     .committee-header { text-align: center; padding: 0 48px 8px; position: relative; z-index: 1; }
@@ -666,7 +655,7 @@
     .footer-logos { display: flex; flex-direction: column; align-items: center; gap: 12px; flex-shrink: 0; width: 150px; }
     .footer-logo { display: block; mix-blend-mode: multiply; }
     .footer-logo-uit { width: 150px; aspect-ratio: 2.25 / 1; object-fit: cover; object-position: 50% 40%; }
-    .footer-logo-um6p { width: 96px; height: auto; }
+    .footer-logo-um6p { width: 104px; height: auto; }
     .footer-contact-list { padding-left: 22px; border-left: 1px solid var(--green-pale); min-width: 0; }
     .footer-contact-item .mail-chip { margin-top: 4px; }
     .footer-phone { display: block; font-size: 0.78rem; color: var(--green-deep); margin-top: 8px; }
@@ -734,7 +723,7 @@
     @media (max-width: 768px) {
       #about, #call-for-authors, #speakers, #venue, #axes, #programme, #inscription { padding-left: 20px; padding-right: 20px; }
       #speakers { padding-top: 52px; padding-bottom: 52px; }
-      #home { background-position: 12% center; padding-right: 20px; }
+      #home { background-size: cover; background-position: 12% center; padding-right: 20px; }
       .hero-content { width: 100%; }
       .hero-meta-sep { display: none; }
       footer { padding: 56px 20px 36px; }
@@ -754,12 +743,6 @@
       .announcement-banner { padding: 10px 42px 10px 18px; }
       .axes-stage { flex-wrap: wrap; justify-content: center; gap: 18px; }
       .axes-flipcard { flex: 0 0 100%; order: -1; }
-      /* Freeze aurora — keep the gradient visible but stop the animation */
-      .aurora-layer,
-      .aurora-layer::after {
-        animation: none;
-        background-position: 180% 50%, 180% 50%;
-      }
     }
     @media (max-width: 600px) {
       .speakers-grid { --cols: 1; max-width: 420px; margin: 0 auto; }
@@ -769,7 +752,7 @@
       .hero-actions .btn { justify-content: center; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .aurora-layer, .aurora-layer::after { animation: none; }
+      .speaker-card-top::before, .speaker-card-top::after { animation: none; }
     }
   </style>
 </head>
@@ -1037,7 +1020,6 @@
 
 <!-- ══ SPEAKERS ══ -->
 <section id="speakers">
-  <div class="aurora-layer" aria-hidden="true" style="opacity:0.18"></div>
   <div class="speakers-inner">
     <div class="speakers-header">
       <div class="section-label reveal" data-i18n="spk.label">Intervenants</div>
@@ -1134,7 +1116,7 @@
       </div>
     </div>
     <div class="map-container reveal-right stagger-2">
-      <iframe title="Carte — Théâtre Universitaire, Université Ibn Tofail, Kénitra" data-i18n-attr="title:venue.mapTitle" src="https://maps.google.com/maps?q=34.24853018266202,-6.586889487040337&amp;ll=34.24796,-6.58603&amp;t=k&amp;z=18&amp;hl=fr&amp;output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <iframe title="Carte — Théâtre Universitaire, Université Ibn Tofail, Kénitra" data-i18n-attr="title:venue.mapTitle" src="https://maps.google.com/maps?q=34.24853018266202,-6.586889487040337&amp;ll=34.24776,-6.58603&amp;t=k&amp;z=18&amp;hl=fr&amp;output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </div>
 </section>
@@ -1153,7 +1135,7 @@
         <div class="footer-contact-row">
           <div class="footer-logos">
             <img class="footer-logo footer-logo-uit" src="assets/Logos/uit_logo.webp" alt="Université Ibn Tofaïl" data-i18n-attr="alt:logo.uit">
-            <img class="footer-logo footer-logo-um6p" src="assets/Logos/um6p.png" alt="Université Mohammed VI Polytechnique (UM6P)" data-i18n-attr="alt:logo.um6p" loading="lazy">
+            <img class="footer-logo footer-logo-um6p" src="assets/Logos/um6p.svg" alt="Université Mohammed VI Polytechnique (UM6P)" data-i18n-attr="alt:logo.um6p" loading="lazy">
           </div>
           <div class="footer-contact-list">
             <div class="footer-contact-item"><div class="name" data-i18n="footer.secretariat">Secrétariat du congrès</div>
@@ -1549,6 +1531,11 @@
   (cfg.speakers || []).forEach((s, i) => {
     const c1 = Array.isArray(s.color) ? s.color[0] : '#0891b2';
     const c2 = Array.isArray(s.color) ? (s.color[1] || s.color[0]) : '#083344';
+    /* lights = the card's first colour mixed toward white */
+    const glow = (hex, mix, alpha) => {
+      const n = parseInt(hex.slice(1), 16), ch = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v + (255 - v) * mix));
+      return `rgba(${ch.join(',')},${alpha})`;
+    };
     const initials = s.initials || initialsOf(s.name);
     const avatarInner = s.photo
       ? `<img src="${s.photo}" alt="${s.name}">`
@@ -1557,7 +1544,7 @@
     const card = document.createElement('div');
     card.className = 'speaker-card reveal stagger-' + (i + 1);
     card.innerHTML =
-      `<div class="speaker-card-top" style="background:linear-gradient(135deg,${c1},${c2})"></div>` +
+      `<div class="speaker-card-top" style="background:linear-gradient(135deg,${c1},${c2});--streak-a:${glow(c1, 0.55, 0.6)};--streak-b:${glow(c1, 0.3, 0.5)};--streak-c:${glow(c2, 0.65, 0.5)}"></div>` +
       `<div style="padding:0 20px 0">` +
         `<div class="speaker-avatar" style="background:${avatarBg}">${avatarInner}</div>` +
         `<div class="speaker-name">${s.name}</div>` +

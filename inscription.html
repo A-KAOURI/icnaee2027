@@ -76,7 +76,7 @@
     .price-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(8,51,68,0.14); }
     .price-card.featured { border-color: var(--teal); background: var(--teal-wash); }
     .price-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; }
-    .price-amount { font-family: var(--font-display); font-size: 2.4rem; font-weight: 500; color: var(--text-dark); line-height: 1; margin-bottom: 4px; }
+    .price-amount { font-family: var(--font-display); font-size: 2.4rem; font-weight: 500; color: var(--text-dark); line-height: 1; margin-bottom: 20px; }
     .price-amount span { font-size: 1rem; font-weight: 400; color: var(--text-soft); }
     .price-note { font-size: 0.78rem; color: var(--text-soft); margin-bottom: 20px; }
     .price-includes { list-style: none; display: flex; flex-direction: column; gap: 9px; }
@@ -143,9 +143,8 @@
     <div class="pricing-grid">
       <section>
         <div class="price-card">
-          <div class="price-label" data-i18n="reg.cat1">Doctorants &amp; étudiants</div>
-          <div class="price-amount">800 <span>MAD</span></div>
-          <div class="price-note" data-i18n="reg.intl1">100 € pour les participants internationaux</div>
+          <div class="price-label" data-i18n="reg.cat1">Doctorants</div>
+          <div class="price-amount">500 <span>MAD</span></div>
           <ul class="price-includes">
             <li data-i18n="reg.incSessions">Accès aux sessions et ateliers</li>
             <li data-i18n="reg.incProceedings">Actes du congrès</li>
@@ -156,8 +155,7 @@
       <section>
         <div class="price-card featured">
           <div class="price-label" data-i18n="reg.cat2">Enseignants-chercheurs</div>
-          <div class="price-amount">1500 <span>MAD</span></div>
-          <div class="price-note" data-i18n="reg.intl2">180 € pour les participants internationaux</div>
+          <div class="price-amount">1000 <span>MAD</span></div>
           <ul class="price-includes">
             <li data-i18n="reg.incSessions">Accès aux sessions et ateliers</li>
             <li data-i18n="reg.incProceedings">Actes du congrès</li>
@@ -167,12 +165,11 @@
       </section>
       <section>
         <div class="price-card">
-          <div class="price-label" data-i18n="reg.cat3">Accompagnants</div>
-          <div class="price-amount">500 <span>MAD</span></div>
-          <div class="price-note" data-i18n="reg.intl3">60 € pour les participants internationaux</div>
+          <div class="price-label" data-i18n="reg.cat3">Participants en ligne</div>
+          <div class="price-amount">400 <span>MAD</span></div>
           <ul class="price-includes">
-            <li data-i18n="reg.incCoffee">Pauses-café et déjeuners</li>
-            <li data-i18n="reg.incGala">Dîner de gala</li>
+            <li data-i18n="reg.incOnline">Accès en ligne à toutes les sessions</li>
+            <li data-i18n="reg.incProceedings">Actes du congrès</li>
           </ul>
         </div>
       </section>
