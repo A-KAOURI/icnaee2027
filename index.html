@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ICNAEE 2027 — Université Ibn Tofail</title>
   <script>
-    /* Pick the language before first paint (URL ?lang= wins, then the saved choice).
+    /* Pick the language before first paint (URL ?lang= wins, then the saved choice, else English).
        For a non-French page the body stays hidden until its text is swapped in. */
     (function () {
       var ok = { fr: 1, en: 1 }, p = new URLSearchParams(location.search).get('lang'), s = null;
       try { s = localStorage.getItem('icnaee-lang'); } catch (e) {}
-      var l = ok[p] ? p : (ok[s] ? s : 'fr');
+      var l = ok[p] ? p : (ok[s] ? s : 'en');
       document.documentElement.lang = l;
       if (l !== 'fr') {
         document.documentElement.classList.add('i18n-pending');
@@ -778,8 +778,8 @@
   <a href="#home" class="nav-logo">ICNAEE <em>2027</em></a>
   <div class="lang-switch" role="group" aria-label="Langue / Language">
     <svg class="lang-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
-    <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
     <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
   </div>
   <ul class="nav-links">
     <li><a href="#home"             data-section="home" data-i18n="nav.home">Accueil</a></li>
@@ -1221,7 +1221,7 @@
   function memberAffil(m) { return (typeof m === 'object' && m.affil) ? m.affil : ''; }
   function escAttr(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
 
-  /* ── Language: chosen in <head> (URL ?lang= → saved choice → French) ── */
+  /* ── Language: chosen in <head> (URL ?lang= → saved choice → English) ── */
   const LANG = document.documentElement.lang === 'en' ? 'en' : 'fr';
   const CONFIG_FILES = { fr: './site.config.json', en: './site.config.en.json' };
   try { localStorage.setItem('icnaee-lang', LANG); } catch (e) {}
