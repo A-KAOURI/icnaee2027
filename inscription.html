@@ -4,6 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Inscription — ICNAEE 2027</title>
+  <script>
+    /* Same language choice as the home page: URL ?lang= wins, then the saved choice. */
+    (function () {
+      var ok = { fr: 1, en: 1 }, p = new URLSearchParams(location.search).get('lang'), s = null;
+      try { s = localStorage.getItem('icnaee-lang'); } catch (e) {}
+      var l = ok[p] ? p : (ok[s] ? s : 'fr');
+      document.documentElement.lang = l;
+      if (l !== 'fr') {
+        document.documentElement.classList.add('i18n-pending');
+        setTimeout(function () { document.documentElement.classList.remove('i18n-pending'); }, 2500);
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
@@ -35,6 +48,14 @@
       letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255,255,255,0.85); transition: color 0.2s;
     }
     .back-link:hover { color: #fff; }
+    .i18n-pending body { visibility: hidden; }
+    .top-left { display: flex; align-items: center; gap: 18px; }
+    .lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px 4px 3px 9px; border-radius: 30px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); color: rgba(255,255,255,0.85); }
+    .lang-switch .lang-icon { margin-right: 4px; flex-shrink: 0; }
+    .lang-switch button { font: inherit; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; color: rgba(255,255,255,0.72); background: none; border: none; cursor: pointer; padding: 4px 8px; border-radius: 20px; transition: background 0.2s, color 0.2s; }
+    .lang-switch button:hover { color: #fff; }
+    .lang-switch button[aria-pressed="true"] { background: #fff; color: var(--green-deep); }
+    .lang-switch button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
 
     .hero {
       background: linear-gradient(145deg, var(--green-deep) 0%, var(--green-mid) 100%);
@@ -100,53 +121,60 @@
 </head>
 <body>
   <div class="top-bar">
-    <div class="logo">ICNAEE <em>2027</em></div>
+    <div class="top-left">
+      <div class="lang-switch" role="group" aria-label="Langue / Language">
+        <svg class="lang-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+        <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      </div>
+      <div class="logo">ICNAEE <em>2027</em></div>
+    </div>
     <a href="index.html" class="back-link">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-      Retour à l'accueil
+      <span data-i18n="reg.back">Retour à l'accueil</span>
     </a>
   </div>
 
   <div class="hero">
-    <div class="eyebrow">Participer</div>
-    <h1>Inscription <em>ICNAEE 2027</em></h1>
-    <p>Choisissez votre catégorie d'inscription, réglez vos frais de participation et rejoignez la communauté scientifique du Nexus AgroBiosciences, Énergie et Environnement les 7 et 8 avril 2027 à Kénitra.</p>
+    <div class="eyebrow" data-i18n="reg.eyebrow">Participer</div>
+    <h1 data-i18n-html="reg.h1">Inscription <em>ICNAEE 2027</em></h1>
+    <p data-i18n="reg.intro">Choisissez votre catégorie d'inscription, réglez vos frais de participation et rejoignez la communauté scientifique du Nexus AgroBiosciences, Énergie et Environnement les 7 et 8 avril 2027 à Kénitra.</p>
   </div>
 
   <main>
     <div class="pricing-grid">
       <section>
         <div class="price-card">
-          <div class="price-label">Doctorants &amp; étudiants</div>
+          <div class="price-label" data-i18n="reg.cat1">Doctorants &amp; étudiants</div>
           <div class="price-amount">800 <span>MAD</span></div>
-          <div class="price-note">100 € pour les participants internationaux</div>
+          <div class="price-note" data-i18n="reg.intl1">100 € pour les participants internationaux</div>
           <ul class="price-includes">
-            <li>Accès aux sessions et ateliers</li>
-            <li>Actes du congrès</li>
-            <li>Pauses-café et déjeuners</li>
+            <li data-i18n="reg.incSessions">Accès aux sessions et ateliers</li>
+            <li data-i18n="reg.incProceedings">Actes du congrès</li>
+            <li data-i18n="reg.incCoffee">Pauses-café et déjeuners</li>
           </ul>
         </div>
       </section>
       <section>
         <div class="price-card featured">
-          <div class="price-label">Enseignants-chercheurs</div>
+          <div class="price-label" data-i18n="reg.cat2">Enseignants-chercheurs</div>
           <div class="price-amount">1500 <span>MAD</span></div>
-          <div class="price-note">180 € pour les participants internationaux</div>
+          <div class="price-note" data-i18n="reg.intl2">180 € pour les participants internationaux</div>
           <ul class="price-includes">
-            <li>Accès aux sessions et ateliers</li>
-            <li>Actes du congrès</li>
-            <li>Pauses-café, déjeuners et dîner de gala</li>
+            <li data-i18n="reg.incSessions">Accès aux sessions et ateliers</li>
+            <li data-i18n="reg.incProceedings">Actes du congrès</li>
+            <li data-i18n="reg.incCoffeeGala">Pauses-café, déjeuners et dîner de gala</li>
           </ul>
         </div>
       </section>
       <section>
         <div class="price-card">
-          <div class="price-label">Accompagnants</div>
+          <div class="price-label" data-i18n="reg.cat3">Accompagnants</div>
           <div class="price-amount">500 <span>MAD</span></div>
-          <div class="price-note">60 € pour les participants internationaux</div>
+          <div class="price-note" data-i18n="reg.intl3">60 € pour les participants internationaux</div>
           <ul class="price-includes">
-            <li>Pauses-café et déjeuners</li>
-            <li>Dîner de gala</li>
+            <li data-i18n="reg.incCoffee">Pauses-café et déjeuners</li>
+            <li data-i18n="reg.incGala">Dîner de gala</li>
           </ul>
         </div>
       </section>
@@ -154,50 +182,76 @@
 
     <div class="payment-section">
       <div class="info-card">
-        <h3>Moyens de paiement</h3>
-        <div class="info-row"><span class="k">Bénéficiaire</span><span class="v">ICNAEE 2027 — Université Ibn Tofail</span></div>
-        <div class="info-row"><span class="k">Banque</span><span class="v">Banque Centrale Populaire, Kénitra</span></div>
+        <h3 data-i18n="reg.pay">Moyens de paiement</h3>
+        <div class="info-row"><span class="k" data-i18n="reg.beneficiary">Bénéficiaire</span><span class="v" data-i18n="reg.beneficiaryVal">ICNAEE 2027 — Université Ibn Tofail</span></div>
+        <div class="info-row"><span class="k" data-i18n="reg.bank">Banque</span><span class="v">Banque Centrale Populaire, Kénitra</span></div>
         <div class="info-row"><span class="k">RIB</span><span class="v">230 780 0000000000012345 67</span></div>
         <div class="info-row"><span class="k">IBAN</span><span class="v">MA64 2307 8000 0000 0000 1234 567</span></div>
-        <div class="info-row"><span class="k">Espèces</span><span class="v">Accepté sur place le jour J</span></div>
+        <div class="info-row"><span class="k" data-i18n="reg.cash">Espèces</span><span class="v" data-i18n="reg.cashVal">Accepté sur place le jour J</span></div>
       </div>
       <div class="info-card">
-        <h3>Comment s'inscrire</h3>
-        <div class="info-row"><span class="k">1. Résumé</span><span class="v">Soumettre votre résumé</span></div>
-        <div class="info-row"><span class="k">2. Règlement</span><span class="v">Virement ou espèces</span></div>
-        <div class="info-row"><span class="k">3. Confirmation</span><span class="v">Envoi du justificatif par e-mail</span></div>
-        <div class="info-row"><span class="k">Date limite</span><span class="v">15 mars 2027</span></div>
+        <h3 data-i18n="reg.how">Comment s'inscrire</h3>
+        <div class="info-row"><span class="k" data-i18n="reg.step1">1. Résumé</span><span class="v" data-i18n="reg.step1v">Soumettre votre résumé</span></div>
+        <div class="info-row"><span class="k" data-i18n="reg.step2">2. Règlement</span><span class="v" data-i18n="reg.step2v">Virement ou espèces</span></div>
+        <div class="info-row"><span class="k" data-i18n="reg.step3">3. Confirmation</span><span class="v" data-i18n="reg.step3v">Envoi du justificatif par e-mail</span></div>
+        <div class="info-row"><span class="k" data-i18n="reg.deadline">Date limite</span><span class="v" data-i18n="reg.deadlineVal">15 mars 2027</span></div>
       </div>
     </div>
 
     <div class="cta-band">
-      <h3>Prêt à vous inscrire ?</h3>
-      <p>Envoyez-nous votre nom, affiliation, catégorie d'inscription et justificatif de paiement.</p>
-      <a href="mailto:icnaee27@uit.ac.ma?subject=Inscription%20ICNAEE%202027" class="btn">
+      <h3 data-i18n="reg.ready">Prêt à vous inscrire ?</h3>
+      <p data-i18n="reg.send">Envoyez-nous votre nom, affiliation, catégorie d'inscription et justificatif de paiement.</p>
+      <a href="mailto:icnaee27@uit.ac.ma?subject=Inscription%20ICNAEE%202027" class="btn" data-i18n-attr="href:reg.mailto">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        S'inscrire par e-mail
+        <span data-i18n="reg.mailBtn">S'inscrire par e-mail</span>
       </a>
       <div>
         <div class="copy-line">
-          <span>Adresse : <strong>icnaee27@uit.ac.ma</strong></span>
-          <button type="button" class="copy-btn" id="copy-mail" aria-label="Copier l'adresse e-mail">
+          <span data-i18n-html="reg.addr">Adresse : <strong>icnaee27@uit.ac.ma</strong></span>
+          <button type="button" class="copy-btn" id="copy-mail" aria-label="Copier l'adresse e-mail" data-i18n-attr="aria-label:reg.copyAria">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span>Copier</span>
+            <span data-i18n="reg.copy">Copier</span>
           </button>
         </div>
       </div>
     </div>
   </main>
   <script>
-    (function () {
+    (async function () {
+      var LANG = document.documentElement.lang === 'en' ? 'en' : 'fr';
+      try { localStorage.setItem('icnaee-lang', LANG); } catch (e) {}
+      document.querySelectorAll('.lang-switch [data-lang]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.lang === LANG));
+        b.addEventListener('click', function () {
+          var l = b.dataset.lang;
+          if (l === LANG) return;
+          try { localStorage.setItem('icnaee-lang', l); } catch (e) {}
+          var u = new URL(location.href); u.searchParams.set('lang', l); location.href = u.toString();
+        });
+      });
+      var UI = {};
+      try {
+        var r = await fetch(LANG === 'en' ? './site.config.en.json' : './site.config.json');
+        if (r.ok) UI = (await r.json()).ui || {};
+      } catch (e) {}
+      var tr = function (k, fb) { return UI[k] != null ? UI[k] : fb; };
+      document.querySelectorAll('[data-i18n]').forEach(function (el) { var v = UI[el.dataset.i18n]; if (v != null) el.textContent = v; });
+      document.querySelectorAll('[data-i18n-html]').forEach(function (el) { var v = UI[el.dataset.i18nHtml]; if (v != null) el.innerHTML = v; });
+      document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
+        el.dataset.i18nAttr.split(';').forEach(function (p) { var a = p.split(':'); if (UI[a[1]] != null) el.setAttribute(a[0], UI[a[1]]); });
+      });
+      if (UI['reg.pageTitle']) document.title = UI['reg.pageTitle'];
+      document.querySelectorAll('a.back-link').forEach(function (a) { a.href = 'index.html?lang=' + LANG; });
+      document.documentElement.classList.remove('i18n-pending');
+
       var btn = document.getElementById('copy-mail');
       var label = btn.querySelector('span');
       var mail = 'icnaee27@uit.ac.ma';
       btn.addEventListener('click', function () {
         function done(ok) {
-          label.textContent = ok ? 'Copiée' : 'Échec';
+          label.textContent = ok ? tr('reg.copied', 'Copiée') : tr('reg.failed', 'Échec');
           btn.classList.toggle('copied', ok);
-          setTimeout(function () { label.textContent = 'Copier'; btn.classList.remove('copied'); }, 1800);
+          setTimeout(function () { label.textContent = tr('reg.copy', 'Copier'); btn.classList.remove('copied'); }, 1800);
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(mail).then(function () { done(true); }, fallback);

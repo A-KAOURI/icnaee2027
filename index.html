@@ -4,6 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ICNAEE 2027 — Université Ibn Tofail</title>
+  <script>
+    /* Pick the language before first paint (URL ?lang= wins, then the saved choice).
+       For a non-French page the body stays hidden until its text is swapped in. */
+    (function () {
+      var ok = { fr: 1, en: 1 }, p = new URLSearchParams(location.search).get('lang'), s = null;
+      try { s = localStorage.getItem('icnaee-lang'); } catch (e) {}
+      var l = ok[p] ? p : (ok[s] ? s : 'fr');
+      document.documentElement.lang = l;
+      if (l !== 'fr') {
+        document.documentElement.classList.add('i18n-pending');
+        setTimeout(function () { document.documentElement.classList.remove('i18n-pending'); }, 2500);
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
@@ -81,6 +95,14 @@
       color: var(--white); letter-spacing: 0.02em; white-space: nowrap;
     }
     .nav-logo em { font-style: italic; color: var(--gold-light); }
+    .i18n-pending body { visibility: hidden; }
+    .nav-left { display: flex; align-items: center; gap: 18px; min-width: 0; }
+    .lang-switch { display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0; padding: 3px 4px 3px 9px; border-radius: 30px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); color: rgba(255,255,255,0.85); }
+    .lang-switch .lang-icon { margin-right: 4px; flex-shrink: 0; }
+    .lang-switch button { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; color: rgba(255,255,255,0.72); padding: 4px 8px; border-radius: 20px; transition: background 0.2s, color 0.2s; }
+    .lang-switch button:hover { color: #fff; }
+    .lang-switch button[aria-pressed="true"] { background: #fff; color: var(--green-deep); }
+    .lang-switch button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
     .nav-links { display: flex; align-items: center; gap: 1px; list-style: none; }
     .nav-links a {
       font-size: 0.7rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
@@ -192,7 +214,7 @@
        The UIT file is a square with wide white margins, so it is cropped to its artwork. */
     .hero-logos {
       --logo-h: clamp(64px, min(7.6vw, 11.5vh), 110px);
-      display: flex; align-items: center; gap: clamp(12px, 1.4vw, 20px); margin: 0 0 12px;
+      display: flex; align-items: center; gap: clamp(12px, 1.4vw, 20px); margin: 0 0 clamp(16px, 3vh, 30px);
     }
     /* The fade runs on each logo, not the row: an animated opacity on the row would isolate it
        and the multiply blend would no longer reach the photo, leaving white boxes. */
@@ -202,15 +224,6 @@
     .hero-logo-lab { aspect-ratio: 1; object-fit: contain; }
     .hero-logos-sep { width: 1px; height: calc(var(--logo-h) * 0.7); background: var(--green-pale); }
 
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: rgba(236,254,255,0.85); border: 1px solid var(--green-pale);
-      border-radius: 30px; padding: 8px 20px; margin-bottom: clamp(12px, 2.4vh, 22px);
-      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--green-mid); backdrop-filter: blur(4px);
-      opacity: 0; animation: fadeUp 0.9s 0.2s var(--ease-out-expo) forwards;
-    }
-    .hero-badge::before { content: ''; display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--green-vivid); }
 
     .hero-title {
       font-family: var(--font-display);
@@ -653,7 +666,7 @@
     .footer-logos { display: flex; flex-direction: column; align-items: center; gap: 12px; flex-shrink: 0; width: 150px; }
     .footer-logo { display: block; mix-blend-mode: multiply; }
     .footer-logo-uit { width: 150px; aspect-ratio: 2.25 / 1; object-fit: cover; object-position: 50% 40%; }
-    .footer-logo-lab { width: 86px; aspect-ratio: 1; object-fit: contain; }
+    .footer-logo-um6p { width: 96px; height: auto; }
     .footer-contact-list { padding-left: 22px; border-left: 1px solid var(--green-pale); min-width: 0; }
     .footer-contact-item .mail-chip { margin-top: 4px; }
     .footer-phone { display: block; font-size: 0.78rem; color: var(--green-deep); margin-top: 8px; }
@@ -763,32 +776,39 @@
 
 <!-- NAV -->
 <nav id="main-nav">
-  <a href="#home" class="nav-logo">ICNAEE <em>2027</em></a>
+  <div class="nav-left">
+    <div class="lang-switch" role="group" aria-label="Langue / Language">
+      <svg class="lang-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+      <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    </div>
+    <a href="#home" class="nav-logo">ICNAEE <em>2027</em></a>
+  </div>
   <ul class="nav-links">
-    <li><a href="#home"             data-section="home">Accueil</a></li>
-    <li><a href="#about"            data-section="about">À propos</a></li>
-    <li><a href="#axes"             data-section="axes">Axes</a></li>
-    <li><a href="#call-for-authors" data-section="call-for-authors">Soumission</a></li>
-    <li><a href="#programme"        data-section="programme">Programme</a></li>
-    <li><a href="#speakers"         data-section="speakers">Conférenciers</a></li>
-    <li><a href="#committee"        data-section="committee">Comités</a></li>
-    <li><a href="#inscription"      data-section="inscription">Inscription</a></li>
-    <li><a href="#venue"            data-section="venue">Lieu</a></li>
+    <li><a href="#home"             data-section="home" data-i18n="nav.home">Accueil</a></li>
+    <li><a href="#about"            data-section="about" data-i18n="nav.about">À propos</a></li>
+    <li><a href="#axes"             data-section="axes" data-i18n="nav.axes">Axes</a></li>
+    <li><a href="#call-for-authors" data-section="call-for-authors" data-i18n="nav.cfa">Soumission</a></li>
+    <li><a href="#programme"        data-section="programme" data-i18n="nav.programme">Programme</a></li>
+    <li><a href="#speakers"         data-section="speakers" data-i18n="nav.speakers">Conférenciers</a></li>
+    <li><a href="#committee"        data-section="committee" data-i18n="nav.committee">Comités</a></li>
+    <li><a href="#inscription"      data-section="inscription" data-i18n="nav.inscription">Inscription</a></li>
+    <li><a href="#venue"            data-section="venue" data-i18n="nav.venue">Lieu</a></li>
   </ul>
   <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
 </nav>
 
 <nav class="nav-mobile" id="nav-mobile">
   <div class="nav-mobile-close" id="nav-mobile-close">✕</div>
-  <a href="#home">Accueil</a>
-  <a href="#about">À propos</a>
-  <a href="#axes">Axes thématiques</a>
-  <a href="#call-for-authors">Soumission</a>
-  <a href="#programme">Programme</a>
-  <a href="#speakers">Conférenciers</a>
-  <a href="#committee">Comités</a>
-  <a href="#inscription">Inscription</a>
-  <a href="#venue">Lieu</a>
+  <a href="#home" data-i18n="nav.home">Accueil</a>
+  <a href="#about" data-i18n="nav.about">À propos</a>
+  <a href="#axes" data-i18n="nav.axesLong">Axes thématiques</a>
+  <a href="#call-for-authors" data-i18n="nav.cfa">Soumission</a>
+  <a href="#programme" data-i18n="nav.programme">Programme</a>
+  <a href="#speakers" data-i18n="nav.speakers">Conférenciers</a>
+  <a href="#committee" data-i18n="nav.committee">Comités</a>
+  <a href="#inscription" data-i18n="nav.inscription">Inscription</a>
+  <a href="#venue" data-i18n="nav.venue">Lieu</a>
 </nav>
 
 <!-- ══ HERO ══ -->
@@ -827,12 +847,9 @@
 
   <div class="hero-content">
     <div class="hero-logos">
-      <img class="hero-logo hero-logo-uit" src="assets/Logos/uit_logo.webp" alt="Université Ibn Tofaïl">
+      <img class="hero-logo hero-logo-lab" src="assets/Logos/Lab_RN2D.webp" alt="Laboratoire RN2D — Ressources Naturelles &amp; Développement Durable" data-i18n-attr="alt:logo.lab">
       <span class="hero-logos-sep" aria-hidden="true"></span>
-      <img class="hero-logo hero-logo-lab" src="assets/Logos/Lab_RN2D.webp" alt="Laboratoire RN2D — Ressources Naturelles &amp; Développement Durable">
-    </div>
-    <div class="hero-badge">
-      <span id="hero-badge-text">Université Ibn Tofail · Faculté des Sciences</span>
+      <img class="hero-logo hero-logo-uit" src="assets/Logos/uit_logo.webp" alt="Université Ibn Tofaïl" data-i18n-attr="alt:logo.uit">
     </div>
     <h1 class="hero-title">ICNAEE <em>2027</em></h1>
     <p class="hero-fullname" id="hero-fullname">Congrès International sur le Nexus AgroBiosciences, Énergie et Environnement</p>
@@ -855,17 +872,17 @@
     <div class="hero-actions">
       <a href="#call-for-authors" class="btn btn-primary">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-        Soumettre un résumé
+        <span data-i18n="hero.submit">Soumettre un résumé</span>
       </a>
       <a href="#about" class="btn btn-outline">
-        En savoir plus
+        <span data-i18n="hero.more">En savoir plus</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </a>
     </div>
   </div>
 
   <div class="scroll-indicator">
-    <span>Défiler</span>
+    <span data-i18n="hero.scroll">Défiler</span>
     <div class="scroll-arrow">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
     </div>
@@ -881,7 +898,7 @@
       En savoir plus →
     </a>
   </div>
-  <button class="announcement-close" id="banner-close" aria-label="Fermer">✕</button>
+  <button class="announcement-close" id="banner-close" aria-label="Fermer" data-i18n-attr="aria-label:banner.close">✕</button>
 </div>
 
 <!-- ══ ABOUT ══ -->
@@ -894,8 +911,8 @@
   </div>
   <div class="about-inner">
     <div>
-      <div class="section-label reveal">À propos de l'événement</div>
-      <h2 class="section-title reveal stagger-1">À propos de l'<em>ICNAEE 2027</em></h2>
+      <div class="section-label reveal" data-i18n="about.label">À propos de l'événement</div>
+      <h2 class="section-title reveal stagger-1" data-i18n-html="about.title">À propos de l'<em>ICNAEE 2027</em></h2>
       <p class="about-text reveal stagger-2" id="about-p1">
         Le Congrès International sur le Nexus AgroBiosciences, Énergie et Environnement (ICNAEE’27) est une plateforme scientifique internationale et transdisciplinaire dédiée aux échanges de connaissances et à l'avancement de la recherche au service du développement durable. Il fédère des expertises pluridisciplinaires autour de champs scientifiques complémentaires et vise à renforcer les collaborations interdisciplinaires, à encourager les partenariats académiques et socio-économiques, et à promouvoir le développement de solutions innovantes et durables face aux grands défis contemporains, notamment la sécurité alimentaire, la valorisation durable des ressources naturelles, la préservation de la biodiversité, la transition énergétique et la résilience des écosystèmes.
       </p>
@@ -904,10 +921,10 @@
       <div class="countdown-block reveal-right stagger-1">
         <div class="countdown-label" id="cd-label">Ouverture des soumissions dans</div>
         <div class="countdown-grid" id="cd-grid">
-          <div class="countdown-unit"><span class="countdown-num" id="cd-days">—</span><span class="countdown-unit-label">Jours</span></div>
-          <div class="countdown-unit"><span class="countdown-num" id="cd-hours">—</span><span class="countdown-unit-label">Heures</span></div>
-          <div class="countdown-unit"><span class="countdown-num" id="cd-mins">—</span><span class="countdown-unit-label">Minutes</span></div>
-          <div class="countdown-unit"><span class="countdown-num" id="cd-secs">—</span><span class="countdown-unit-label">Secondes</span></div>
+          <div class="countdown-unit"><span class="countdown-num" id="cd-days">—</span><span class="countdown-unit-label" data-i18n="cd.days">Jours</span></div>
+          <div class="countdown-unit"><span class="countdown-num" id="cd-hours">—</span><span class="countdown-unit-label" data-i18n="cd.hours">Heures</span></div>
+          <div class="countdown-unit"><span class="countdown-num" id="cd-mins">—</span><span class="countdown-unit-label" data-i18n="cd.mins">Minutes</span></div>
+          <div class="countdown-unit"><span class="countdown-num" id="cd-secs">—</span><span class="countdown-unit-label" data-i18n="cd.secs">Secondes</span></div>
         </div>
         <div class="phase-card" id="cd-phase-card">
           <div class="phase-badge" id="cd-phase-badge">Statut</div>
@@ -923,8 +940,8 @@
   </div>
 
   <div class="objectives-section">
-    <div class="objectives-label reveal">Objectifs scientifiques</div>
-    <p class="objectives-intro reveal stagger-1" id="objectives-intro">Le programme scientifique de l'ICNAEE 2027 s'articule autour des objectifs fondamentaux suivants :</p>
+    <div class="objectives-label reveal" data-i18n="obj.label">Objectifs scientifiques</div>
+    <p class="objectives-intro reveal stagger-1" id="objectives-intro" data-i18n="obj.intro">Le programme scientifique de l'ICNAEE 2027 s'articule autour des objectifs fondamentaux suivants :</p>
     <div class="objectives-grid" id="objectives-grid"></div>
   </div>
 </section>
@@ -932,14 +949,14 @@
 <!-- ══ AXES THÉMATIQUES ══ -->
 <section id="axes">
   <div class="axes-inner">
-    <div class="section-label reveal">Thématiques</div>
-    <h2 class="section-title reveal stagger-1">Axes <em>thématiques</em></h2>
+    <div class="section-label reveal" data-i18n="axes.label">Thématiques</div>
+    <h2 class="section-title reveal stagger-1" data-i18n-html="axes.title">Axes <em>thématiques</em></h2>
     <div class="axes-stage">
-      <button class="axes-nav axes-prev" id="axes-prev" aria-label="Axe précédent">
+      <button class="axes-nav axes-prev" id="axes-prev" aria-label="Axe précédent" data-i18n-attr="aria-label:axes.prev">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
       </button>
       <div class="axes-flipcard" id="axes-flipcard"></div>
-      <button class="axes-nav axes-next" id="axes-next" aria-label="Axe suivant">
+      <button class="axes-nav axes-next" id="axes-next" aria-label="Axe suivant" data-i18n-attr="aria-label:axes.next">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
       </button>
     </div>
@@ -952,9 +969,9 @@
   <div class="cfa-inner">
     <div class="cfa-header">
       <div>
-        <div class="section-label reveal">Soumissions</div>
-        <h2 class="section-title reveal stagger-1">Appel à <em>communications</em></h2>
-        <p class="cfa-intro reveal stagger-2">
+        <div class="section-label reveal" data-i18n="cfa.label">Soumissions</div>
+        <h2 class="section-title reveal stagger-1" data-i18n-html="cfa.title">Appel à <em>communications</em></h2>
+        <p class="cfa-intro reveal stagger-2" data-i18n="cfa.intro">
           Nous invitons chercheurs, universitaires et praticiens à soumettre leurs résumés pour une présentation orale ou par affiche. Partagez vos travaux avec une audience internationale au cœur de l'innovation agro-bio-énergétique.
         </p>
         <div class="deadline-pill reveal stagger-3" id="deadline-pill">
@@ -963,30 +980,30 @@
         </div>
         <a href="mailto:icnaee27@uit.ac.ma" class="btn btn-primary reveal stagger-3" id="submit-btn">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          Soumettre votre résumé
+          <span data-i18n="cfa.submit">Soumettre votre résumé</span>
         </a>
         <div class="cfa-contact reveal stagger-4">
-          <span class="cfa-contact-label">Contact</span>
+          <span class="cfa-contact-label" data-i18n="cfa.contact">Contact</span>
           <div class="mail-chip" data-mail-chip>
             <a class="mail-addr" href="mailto:icnaee27@uit.ac.ma">icnaee27@uit.ac.ma</a>
-            <button type="button" class="mail-btn" data-copy aria-label="Copier l'adresse e-mail" title="Copier l'adresse"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
-            <a class="mail-btn" data-mailto href="mailto:icnaee27@uit.ac.ma" aria-label="Écrire un e-mail" title="Écrire un e-mail"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+            <button type="button" class="mail-btn" data-copy aria-label="Copier l'adresse e-mail" title="Copier l'adresse" data-i18n-attr="aria-label:mail.copy;title:mail.copyShort"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+            <a class="mail-btn" data-mailto href="mailto:icnaee27@uit.ac.ma" aria-label="Écrire un e-mail" title="Écrire un e-mail" data-i18n-attr="aria-label:mail.write;title:mail.write"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
           </div>
         </div>
       </div>
       <div class="guidelines-box reveal-right">
-        <h4>Modalités de soumission</h4>
+        <h4 data-i18n="cfa.guidelines">Modalités de soumission</h4>
         <ul id="guidelines-list">
           <li>Résumé de 250 à 300 mots, en français ou en anglais</li>
           <li>Structure : Contexte / Méthodes / Résultats / Conclusion</li>
           <li>Présentation orale ou poster</li>
           <li>Travaux originaux et non publiés uniquement</li>
         </ul>
-        <a class="template-note" id="template-note" href="assets/Modele-Resume-ICNAEE-2027.docx">Télécharger le modèle de résumé/article</a>
+        <a class="template-note" id="template-note" data-i18n="cfa.template" href="assets/Modele-Resume-ICNAEE-2027.docx">Télécharger le modèle de résumé/article</a>
       </div>
     </div>
     <div class="timeline-wrapper">
-      <div class="timeline-label reveal">Dates clés</div>
+      <div class="timeline-label reveal" data-i18n="cfa.dates">Dates clés</div>
       <div class="timeline">
         <div class="timeline-item reveal stagger-1"><div class="timeline-dot">01</div><div><div class="timeline-date" id="tdate-0">1er décembre 2026</div><div class="timeline-event" id="tevent-0">Ouverture des soumissions</div></div></div>
         <div class="timeline-item reveal stagger-2"><div class="timeline-dot">02</div><div><div class="timeline-date" id="tdate-1">15 janvier 2027</div><div class="timeline-event" id="tevent-1">Date limite de soumission</div></div></div>
@@ -1001,8 +1018,8 @@
 <!-- ══ PROGRAMME ══ -->
 <section id="programme">
   <div class="programme-inner">
-    <div class="section-label reveal">Déroulement</div>
-    <h2 class="section-title reveal stagger-1">Programme</h2>
+    <div class="section-label reveal" data-i18n="prog.label">Déroulement</div>
+    <h2 class="section-title reveal stagger-1" data-i18n="prog.title">Programme</h2>
     <div class="programme-card reveal stagger-2">
       <p class="programme-note" id="programme-note">Télécharger l'affiche du congrès</p>
       <div class="programme-actions" id="programme-actions">
@@ -1024,8 +1041,8 @@
   <div class="aurora-layer" aria-hidden="true" style="opacity:0.18"></div>
   <div class="speakers-inner">
     <div class="speakers-header">
-      <div class="section-label reveal">Intervenants</div>
-      <h2 class="section-title reveal stagger-1"><em>Conférenciers</em></h2>
+      <div class="section-label reveal" data-i18n="spk.label">Intervenants</div>
+      <h2 class="section-title reveal stagger-1" data-i18n-html="spk.title"><em>Conférenciers</em></h2>
     </div>
     <div class="speakers-grid" id="speakers-grid"></div>
   </div>
@@ -1034,40 +1051,40 @@
 <!-- ══ BAND — thin dark break between the light sections ══ -->
 <div class="cta-strip" id="band" aria-hidden="true">
   <div class="cta-strip-inner">
-    <span class="cta-strip-motto">Ensemble pour des ressources durables et un avenir résilient</span>
+    <span class="cta-strip-motto" data-i18n="band.motto">Ensemble pour des ressources durables et un avenir résilient</span>
   </div>
 </div>
 
 <!-- ══ COMMITTEE ══ -->
 <section id="committee">
   <div class="committee-header">
-    <div class="section-label reveal">Organisation</div>
-    <h2 class="section-title reveal stagger-1">Comités</h2>
+    <div class="section-label reveal" data-i18n="com.label">Organisation</div>
+    <h2 class="section-title reveal stagger-1" data-i18n="com.title">Comités</h2>
   </div>
 
-  <div class="committee-group-label reveal">Comité d'honneur</div>
+  <div class="committee-group-label reveal" data-i18n="com.honor">Comité d'honneur</div>
   <div class="honor-grid" id="honor-grid"></div>
 
-  <div class="committee-group-label reveal">Présidence du congrès</div>
+  <div class="committee-group-label reveal" data-i18n="com.chairs">Présidence du congrès</div>
   <div class="honor-grid" id="chair-grid"></div>
 
-  <div class="committee-group-label reveal">Comité scientifique</div>
+  <div class="committee-group-label reveal" data-i18n="com.sci">Comité scientifique</div>
   <div class="committee-slider">
-    <button type="button" class="committee-nav" id="sci-prev" aria-label="Membres précédents — comité scientifique"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button type="button" class="committee-nav" id="sci-prev" aria-label="Membres précédents — comité scientifique" data-i18n-attr="aria-label:com.sciPrev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
     <div class="carousel-wrapper" id="sci-wrapper">
       <div class="carousel-track" id="sci-track"></div>
     </div>
-    <button type="button" class="committee-nav" id="sci-next" aria-label="Membres suivants — comité scientifique"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
+    <button type="button" class="committee-nav" id="sci-next" aria-label="Membres suivants — comité scientifique" data-i18n-attr="aria-label:com.sciNext"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
   </div>
   <div class="committee-pager" id="sci-pager" aria-live="polite"></div>
 
-  <div class="committee-group-label reveal">Comité d'organisation</div>
+  <div class="committee-group-label reveal" data-i18n="com.org">Comité d'organisation</div>
   <div class="committee-slider">
-    <button type="button" class="committee-nav" id="org-prev" aria-label="Membres précédents — comité d'organisation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button type="button" class="committee-nav" id="org-prev" aria-label="Membres précédents — comité d'organisation" data-i18n-attr="aria-label:com.orgPrev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
     <div class="carousel-wrapper" id="org-wrapper">
       <div class="carousel-track" id="org-track"></div>
     </div>
-    <button type="button" class="committee-nav" id="org-next" aria-label="Membres suivants — comité d'organisation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
+    <button type="button" class="committee-nav" id="org-next" aria-label="Membres suivants — comité d'organisation" data-i18n-attr="aria-label:com.orgNext"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
   </div>
   <div class="committee-pager" id="org-pager" aria-live="polite"></div>
 </section>
@@ -1075,7 +1092,7 @@
 <!-- ══ SPONSORS ══ -->
 <section id="sponsors">
   <div class="sponsors-inner">
-    <div class="section-label reveal" style="justify-content:center">Partenaires &amp; institutions</div>
+    <div class="section-label reveal" style="justify-content:center" data-i18n="sponsors.label">Partenaires &amp; institutions</div>
     <div class="sponsors-logos" id="sponsors-logos"></div>
   </div>
 </section>
@@ -1083,14 +1100,14 @@
 <!-- ══ INSCRIPTION ══ -->
 <section id="inscription">
   <div class="inscription-inner">
-    <div class="section-label reveal" style="justify-content:center">Participer</div>
-    <h2 class="section-title reveal stagger-1">Inscription</h2>
+    <div class="section-label reveal" style="justify-content:center" data-i18n="ins.label">Participer</div>
+    <h2 class="section-title reveal stagger-1" data-i18n="ins.title">Inscription</h2>
     <p class="inscription-note reveal stagger-2" id="inscription-note">
       Retrouvez les tarifs, les moyens de paiement et toutes les modalités pour participer à l'ICNAEE 2027 sur notre page d'inscription.
     </p>
     <a href="inscription.html" class="btn btn-primary reveal stagger-3" id="inscription-btn">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      Accéder à la page d'inscription
+      <span data-i18n="ins.btn">Accéder à la page d'inscription</span>
     </a>
   </div>
 </section>
@@ -1099,26 +1116,26 @@
 <section id="venue">
   <div class="venue-inner">
     <div>
-      <div class="section-label reveal">Lieu</div>
-      <h2 class="section-title reveal stagger-1"><em>Lieu</em> du congrès</h2>
-      <p class="venue-description reveal stagger-2">Le congrès se tient au Théâtre Universitaire, sur le campus de l'Université Ibn Tofail à Kénitra. Il se déroule en format hybride : les participants peuvent y assister sur place ou suivre les travaux en ligne.</p>
+      <div class="section-label reveal" data-i18n="venue.label">Lieu</div>
+      <h2 class="section-title reveal stagger-1" data-i18n-html="venue.title"><em>Lieu</em> du congrès</h2>
+      <p class="venue-description reveal stagger-2" data-i18n="venue.desc">Le congrès se tient au Théâtre Universitaire, sur le campus de l'Université Ibn Tofail à Kénitra. Il se déroule en format hybride : les participants peuvent y assister sur place ou suivre les travaux en ligne.</p>
       <div class="venue-address reveal stagger-3">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <div><strong style="display:block;color:var(--text-dark);margin-bottom:2px">Théâtre Universitaire</strong>Université Ibn Tofail<br>Campus Universitaire, 14000 Kénitra, Maroc</div>
+        <div data-i18n-html="venue.address"><strong style="display:block;color:var(--text-dark);margin-bottom:2px">Théâtre Universitaire</strong>Université Ibn Tofail<br>Campus Universitaire, 14000 Kénitra, Maroc</div>
       </div>
       <div class="venue-directions reveal stagger-4">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        <span>Kénitra est accessible en train depuis Rabat en environ 30 minutes, et depuis Casablanca en moins de 90 minutes.</span>
+        <span data-i18n="venue.directions">Kénitra est accessible en train depuis Rabat en environ 30 minutes, et depuis Casablanca en moins de 90 minutes.</span>
       </div>
       <div class="venue-facts reveal stagger-5">
-        <div class="venue-fact"><div class="venue-fact-label">Format</div><div class="venue-fact-val">Hybride : sur place &amp; en ligne</div></div>
-        <div class="venue-fact"><div class="venue-fact-label">Accès</div><div class="venue-fact-val">Campus Ibn Tofail, Kénitra</div></div>
-        <div class="venue-fact"><div class="venue-fact-label">Depuis Rabat</div><div class="venue-fact-val">~30 min en train</div></div>
-        <div class="venue-fact"><div class="venue-fact-label">Depuis Casablanca</div><div class="venue-fact-val">&lt;90 min en train</div></div>
+        <div class="venue-fact"><div class="venue-fact-label" data-i18n="venue.f1l">Format</div><div class="venue-fact-val" data-i18n="venue.f1v">Hybride : sur place &amp; en ligne</div></div>
+        <div class="venue-fact"><div class="venue-fact-label" data-i18n="venue.f2l">Accès</div><div class="venue-fact-val" data-i18n="venue.f2v">Campus Ibn Tofail, Kénitra</div></div>
+        <div class="venue-fact"><div class="venue-fact-label" data-i18n="venue.f3l">Depuis Rabat</div><div class="venue-fact-val" data-i18n="venue.f3v">~30 min en train</div></div>
+        <div class="venue-fact"><div class="venue-fact-label" data-i18n="venue.f4l">Depuis Casablanca</div><div class="venue-fact-val" data-i18n="venue.f4v">&lt;90 min en train</div></div>
       </div>
     </div>
     <div class="map-container reveal-right stagger-2">
-      <iframe title="Carte — Théâtre Universitaire, Université Ibn Tofail, Kénitra" src="https://maps.google.com/maps?q=34.24853018266202,-6.586889487040337&amp;t=k&amp;z=18&amp;hl=fr&amp;output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <iframe title="Carte — Théâtre Universitaire, Université Ibn Tofail, Kénitra" data-i18n-attr="title:venue.mapTitle" src="https://maps.google.com/maps?q=34.24853018266202,-6.586889487040337&amp;ll=34.24796,-6.58603&amp;t=k&amp;z=18&amp;hl=fr&amp;output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </div>
 </section>
@@ -1130,21 +1147,21 @@
       <div>
         <div class="footer-brand-title">ICNAEE <em>2027</em></div>
         <div class="footer-tagline" id="footer-tagline">« Gestion intégrée et durable des ressources naturelles »</div>
-        <div class="footer-address">Université Ibn Tofail, Faculté des Sciences<br>Campus Universitaire, 14000 Kénitra, Maroc</div>
+        <div class="footer-address" data-i18n-html="footer.address">Université Ibn Tofail, Faculté des Sciences<br>Campus Universitaire, 14000 Kénitra, Maroc</div>
       </div>
       <div>
-        <div class="footer-col-title">Contact</div>
+        <div class="footer-col-title" data-i18n="footer.contact">Contact</div>
         <div class="footer-contact-row">
           <div class="footer-logos">
-            <img class="footer-logo footer-logo-uit" src="assets/Logos/uit_logo.webp" alt="Université Ibn Tofaïl">
-            <img class="footer-logo footer-logo-lab" src="assets/Logos/Lab_RN2D.webp" alt="Laboratoire RN2D" loading="lazy">
+            <img class="footer-logo footer-logo-uit" src="assets/Logos/uit_logo.webp" alt="Université Ibn Tofaïl" data-i18n-attr="alt:logo.uit">
+            <img class="footer-logo footer-logo-um6p" src="assets/Logos/um6p.png" alt="Université Mohammed VI Polytechnique (UM6P)" data-i18n-attr="alt:logo.um6p" loading="lazy">
           </div>
           <div class="footer-contact-list">
-            <div class="footer-contact-item"><div class="name">Secrétariat du congrès</div>
+            <div class="footer-contact-item"><div class="name" data-i18n="footer.secretariat">Secrétariat du congrès</div>
           <div class="mail-chip" data-mail-chip>
             <a class="mail-addr" href="mailto:icnaee27@uit.ac.ma">icnaee27@uit.ac.ma</a>
-            <button type="button" class="mail-btn" data-copy aria-label="Copier l'adresse e-mail" title="Copier l'adresse"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
-            <a class="mail-btn" data-mailto href="mailto:icnaee27@uit.ac.ma" aria-label="Écrire un e-mail" title="Écrire un e-mail"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+            <button type="button" class="mail-btn" data-copy aria-label="Copier l'adresse e-mail" title="Copier l'adresse" data-i18n-attr="aria-label:mail.copy;title:mail.copyShort"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+            <a class="mail-btn" data-mailto href="mailto:icnaee27@uit.ac.ma" aria-label="Écrire un e-mail" title="Écrire un e-mail" data-i18n-attr="aria-label:mail.write;title:mail.write"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
           </div>
               <div id="footer-phones"></div>
             </div>
@@ -1152,7 +1169,7 @@
         </div>
       </div>
       <div>
-        <div class="footer-col-title">Suivez-nous</div>
+        <div class="footer-col-title" data-i18n="footer.follow">Suivez-nous</div>
         <div class="footer-social">
           <a href="#" class="social-link" aria-label="Twitter/X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
           <a href="#" class="social-link" aria-label="ResearchGate"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zM9.5 16.5h-2V9.5h2v7zm-1-8a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm9 8h-2v-3.5c0-1-.4-1.5-1-1.5s-1 .5-1 1.5V16.5h-2V9.5h2v.9c.4-.6 1-1 1.9-1 1.6 0 2.1 1.1 2.1 2.8V16.5z"/></svg></a>
@@ -1161,8 +1178,8 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <div class="footer-copy">© ICNAEE 2027 — Université Ibn Tofail</div>
-      <div class="footer-links"><a href="#">Politique de confidentialité</a><a href="#">Conditions d'utilisation</a><a href="mailto:icnaee27@uit.ac.ma">Contact</a></div>
+      <div class="footer-copy" data-i18n="footer.copy">© ICNAEE 2027 — Université Ibn Tofail</div>
+      <div class="footer-links"><a href="#" data-i18n="footer.privacy">Politique de confidentialité</a><a href="#" data-i18n="footer.terms">Conditions d'utilisation</a><a href="mailto:icnaee27@uit.ac.ma" data-i18n="footer.contactLink">Contact</a></div>
     </div>
   </div>
 </footer>
@@ -1207,11 +1224,44 @@
   function memberAffil(m) { return (typeof m === 'object' && m.affil) ? m.affil : ''; }
   function escAttr(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
 
+  /* ── Language: chosen in <head> (URL ?lang= → saved choice → French) ── */
+  const LANG = document.documentElement.lang === 'en' ? 'en' : 'fr';
+  const CONFIG_FILES = { fr: './site.config.json', en: './site.config.en.json' };
+  try { localStorage.setItem('icnaee-lang', LANG); } catch (e) {}
+  document.querySelectorAll('.lang-switch [data-lang]').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.dataset.lang === LANG));
+    b.addEventListener('click', () => {
+      const l = b.dataset.lang;
+      if (l === LANG) return;
+      try { localStorage.setItem('icnaee-lang', l); sessionStorage.setItem('icnaee-scroll', String(window.scrollY)); } catch (e) {}
+      const u = new URL(location.href);
+      u.searchParams.set('lang', l);
+      u.hash = '';
+      location.href = u.toString();
+    });
+  });
+
   let cfg = {};
   try {
-    const r = await fetch('./site.config.json');
+    const r = await fetch(CONFIG_FILES[LANG]);
     if (r.ok) cfg = await r.json();
   } catch (e) { /* fall back to whatever defaults are already in the markup */ }
+
+  /* ── Fixed page labels: each tagged element takes its text from cfg.ui ── */
+  const UI = cfg.ui || {};
+  const tr = (key, fallback) => (UI[key] != null ? UI[key] : fallback);
+  document.querySelectorAll('[data-i18n]').forEach(el => { const v = UI[el.dataset.i18n]; if (v != null) el.textContent = v; });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { const v = UI[el.dataset.i18nHtml]; if (v != null) el.innerHTML = v; });
+  document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+    el.dataset.i18nAttr.split(';').forEach(pair => {
+      const [attr, key] = pair.split(':');
+      if (UI[key] != null) el.setAttribute(attr, UI[key]);
+    });
+  });
+  if (UI['page.title']) document.title = UI['page.title'];
+  const mapFrame = document.querySelector('.map-container iframe');
+  if (mapFrame && LANG !== 'fr') mapFrame.src = mapFrame.src.replace(/([?&])hl=[a-z]+/, '$1hl=' + LANG);
+  const quote = text => tr('quote.open', '« ') + text + tr('quote.close', ' »');
 
   /* ── Affiliation abbreviations: chip + styled hover box ── */
   const AFFIL = cfg.affiliations || {};
@@ -1296,9 +1346,8 @@
   /* ── Hero / event identity ── */
   if (cfg.event) {
     const ev = cfg.event;
-    if (ev.institution && ev.faculty) document.getElementById('hero-badge-text').textContent = ev.institution + ' · ' + ev.faculty;
-    if (ev.fullNameFr) document.getElementById('hero-fullname').textContent = ev.fullNameFr;
-    if (ev.tagline) document.getElementById('hero-tagline').textContent = '« ' + ev.tagline + ' »';
+    if (ev.fullName) document.getElementById('hero-fullname').textContent = ev.fullName;
+    if (ev.tagline) document.getElementById('hero-tagline').textContent = quote(ev.tagline);
     if (ev.displayDates) {
       document.getElementById('hero-dates').textContent = ev.displayDates;
       const cdf = document.getElementById('cd-footer-dates');
@@ -1308,7 +1357,7 @@
     if (ev.format) document.getElementById('hero-format').textContent = ev.format;
     if (ev.tagline) {
       const ft = document.getElementById('footer-tagline');
-      if (ft) ft.textContent = '« ' + ev.tagline + ' »';
+      if (ft) ft.textContent = quote(ev.tagline);
     }
   }
 
@@ -1374,7 +1423,7 @@
   });
   if (dates.submissionDeadline) {
     const pill = document.getElementById('deadline-pill-text');
-    if (pill) pill.textContent = 'Date limite : ' + dates.submissionDeadline.date;
+    if (pill) pill.textContent = tr('cfa.deadlinePrefix', 'Date limite : ') + dates.submissionDeadline.date;
   }
 
   /* ── Stats ── */
@@ -1478,7 +1527,7 @@
         try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
         ta.remove();
       }
-      toast.textContent = ok ? 'Adresse copiée' : 'Copie impossible';
+      toast.textContent = ok ? tr('mail.copied', 'Adresse copiée') : tr('mail.copyFailed', 'Copie impossible');
       btn.classList.toggle('copied', ok);
       if (ok) btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>';
       toast.classList.add('show');
@@ -1514,7 +1563,7 @@
         `<div class="speaker-avatar" style="background:${avatarBg}">${avatarInner}</div>` +
         `<div class="speaker-name">${s.name}</div>` +
         `<div class="speaker-affil">${s.title || ''}<br>${affilHTML(s.affiliation)}</div>` +
-        `<div class="speaker-talk">« ${s.talk} »</div>` +
+        `<div class="speaker-talk">${quote(s.talk)}</div>` +
       `</div>`;
     grid.appendChild(card);
   });
@@ -1527,10 +1576,11 @@
   const axesSection = document.getElementById('axes');
   let currentAxe = 0;
 
+  /* "Heading : text" (French spacing) or "Heading: text" → bold heading */
   function themeToHTML(t) {
-    const idx = t.indexOf(' : ');
-    if (idx === -1) return `<li>${t}</li>`;
-    return `<li><strong>${t.slice(0, idx)}</strong> : ${t.slice(idx + 3)}</li>`;
+    const m = t.match(/^(.*?)(\s?:\s)(.*)$/);
+    if (!m) return `<li>${t}</li>`;
+    return `<li><strong>${m[1]}</strong>${m[2]}${m[3]}</li>`;
   }
 
   function renderAxe(i) {
@@ -1542,11 +1592,11 @@
     axesFlipcard.innerHTML =
       `<div class="axe-content">` +
         `<div class="axe-text">` +
-          `<div class="axe-number"><span class="axe-number-main">Axe ${a.number}</span><span class="axe-number-total">/${String(axes.length).padStart(2,'0')}</span></div>` +
-          `<h3 class="axe-title">${a.titleFr}</h3>` +
-          `<div class="axe-title-en">(${a.titleEn})</div>` +
+          `<div class="axe-number"><span class="axe-number-main">${tr('axes.axe', 'Axe')} ${a.number}</span><span class="axe-number-total">/${String(axes.length).padStart(2,'0')}</span></div>` +
+          `<h3 class="axe-title">${a.title}</h3>` +
+          (a.subtitle ? `<div class="axe-title-en">(${a.subtitle})</div>` : '') +
           `<p class="axe-desc">${a.description}</p>` +
-          `<div class="axe-themes-label">Thématiques clés</div>` +
+          `<div class="axe-themes-label">${tr('axes.themes', 'Thématiques clés')}</div>` +
           `<ul class="axe-themes">${a.themes.map(themeToHTML).join('')}</ul>` +
         `</div>` +
       `</div>`;
@@ -1712,6 +1762,17 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealIO.unobserve(e.target); } });
   }, { rootMargin: '-60px 0px -60px 0px' });
   document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealIO.observe(el));
+
+  /* ── After a language switch: return to the same spot, then show the page ── */
+  let savedY = null;
+  try { savedY = sessionStorage.getItem('icnaee-scroll'); sessionStorage.removeItem('icnaee-scroll'); } catch (e) {}
+  if (savedY !== null) {
+    const root = document.documentElement;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, parseFloat(savedY) || 0);
+    requestAnimationFrame(() => { root.style.scrollBehavior = ''; });
+  }
+  document.documentElement.classList.remove('i18n-pending');
 
 })();
 </script>

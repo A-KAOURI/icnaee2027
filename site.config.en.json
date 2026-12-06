@@ -1,0 +1,917 @@
+{
+  "_help": "English version of the site content. Edit this file to update the English text; site.config.json holds the French version with the same structure.",
+  "event": {
+    "name": "ICNAEE 2027",
+    "fullName": "International Congress on the Nexus between AgroBiosciences, Energy and Environment",
+    "tagline": "Integrated and sustainable natural resources management",
+    "displayDates": "April 7–8, 2027",
+    "startDate": "2027-04-07",
+    "institution": "Ibn Tofail University",
+    "faculty": "Faculty of Sciences",
+    "venue": "University Theatre",
+    "city": "Kenitra, Morocco",
+    "shortName": "ICNAEE'27",
+    "format": "Hybrid congress · On-site & Online",
+    "venueCoords": [
+      34.24853018266202,
+      -6.586889487040337
+    ]
+  },
+  "about": {
+    "description": "The International Congress on the Nexus between AgroBiosciences, Energy and Environment (ICNAEE'27) is an international, transdisciplinary scientific platform dedicated to the exchange of knowledge and the advancement of research in support of sustainable development. It brings together multidisciplinary expertise across complementary scientific fields, and aims to strengthen interdisciplinary collaboration, foster academic and socio-economic partnerships, and promote the development of innovative, sustainable solutions to major contemporary challenges, including food security, sustainable valorization of natural resources, biodiversity conservation, the energy transition, and ecosystem resilience."
+  },
+  "_phaseHelp": "Set 'phase' to one of: pre-submission | submission-open | under-review | registration | live | concluded",
+  "phase": "submission-open",
+  "phases": {
+    "pre-submission": {
+      "countdownLabel": "Abstract submission opens in",
+      "countdownTarget": "submissionOpen",
+      "pastBadge": "Submissions open",
+      "pastMessage": "Abstract submissions are now open.",
+      "pastSub": "See the Call for Abstracts section."
+    },
+    "submission-open": {
+      "countdownLabel": "Abstract submission deadline in",
+      "countdownTarget": "submissionDeadline",
+      "pastBadge": "Submissions closed",
+      "pastMessage": "The submission period has ended.",
+      "pastSub": "Notifications will be sent shortly."
+    },
+    "under-review": {
+      "countdownLabel": "The congress starts in",
+      "countdownTarget": "congress",
+      "pastBadge": "Under review",
+      "pastMessage": "Submissions are being reviewed.",
+      "pastSub": "Notifications coming soon."
+    },
+    "registration": {
+      "countdownLabel": "The congress starts in",
+      "countdownTarget": "congress",
+      "pastBadge": "Registration closed",
+      "pastMessage": "The registration period has ended.",
+      "pastSub": "The congress starts soon."
+    },
+    "live": {
+      "badgeText": "Event in progress",
+      "message": "The congress is under way!",
+      "subMessage": "Welcome to ICNAEE 2027."
+    },
+    "concluded": {
+      "badgeText": "Event concluded",
+      "message": "Thank you to all participants.",
+      "subMessage": "See you at the next edition."
+    }
+  },
+  "_bannerHelp": "Set visible to true/false to show or hide the announcement banner.",
+  "banner": {
+    "visible": false,
+    "message": "Submit your abstract now for ICNAEE 2027.",
+    "linkText": "Learn more",
+    "linkUrl": "#inscription"
+  },
+  "_datesHelp": "Dates taken from the official flyer. The submission opening date (December 1, 2026) is still provisional.",
+  "dates": {
+    "submissionOpen": {
+      "label": "Abstract submission opens",
+      "date": "December 1, 2026",
+      "isoDate": "2026-12-01"
+    },
+    "submissionDeadline": {
+      "label": "Abstract submission deadline",
+      "date": "March 1, 2027",
+      "isoDate": "2027-03-01"
+    },
+    "notificationDate": {
+      "label": "Acceptance notification",
+      "date": "March 12, 2027",
+      "isoDate": "2027-03-12"
+    },
+    "registrationDeadline": {
+      "label": "Early bird registration",
+      "date": "Until March 26, 2027",
+      "isoDate": "2027-03-26"
+    },
+    "congress": {
+      "label": "Congress dates",
+      "date": "April 7–8, 2027",
+      "isoDate": "2027-04-07"
+    }
+  },
+  "stats": [
+    {
+      "value": "4",
+      "label": "Thematic tracks"
+    },
+    {
+      "value": "2",
+      "label": "Congress days"
+    },
+    {
+      "value": "77",
+      "label": "Scientific committee members"
+    },
+    {
+      "value": "31",
+      "label": "Organizing committee members"
+    }
+  ],
+  "objectives": [
+    {
+      "title": "Foster Nexus synergies",
+      "text": "Promote a systems approach by analysing the interactions and trade-offs between agrosystem performance, clean energy deployment and environmental preservation."
+    },
+    {
+      "title": "Innovate for health and nutrition",
+      "text": "Valorize biodiversity and natural substances (phytochemistry, biotechnologies) to design sustainable therapeutic and nutritional solutions, while ensuring food safety."
+    },
+    {
+      "title": "Drive a circular, low-carbon economy",
+      "text": "Encourage green technologies related to bioenergy (biomass, anaerobic digestion), agrivoltaics and the conversion of agro-industrial waste into high-value inputs."
+    },
+    {
+      "title": "Secure geo-resources and manage risks",
+      "text": "Mobilize geosciences and hydrogeology to ensure the quantitative and qualitative management of water and subsurface resources, and strengthen the resilience of territories to natural hazards (droughts, earthquakes, erosion)."
+    }
+  ],
+  "_axesHelp": "The 4 thematic tracks, shown in a carousel. 'title' = displayed title, 'subtitle' = secondary line in brackets (leave empty to hide it).",
+  "axes": [
+    {
+      "number": "01",
+      "title": "AgroBiosciences, Sustainable Biodiversity & Agrosystem Management",
+      "subtitle": "",
+      "description": "This track explores the biological, physiological and ecological mechanisms that allow agricultural production to adapt and ecosystems to be preserved in the face of global change, with a focus on vulnerable or Mediterranean environments (e.g. Moroccan ecosystems).",
+      "themes": [
+        "Agrophysiology & Ecophysiology: adaptation of plants and crops to abiotic stresses (drought, salinity, heat stress).",
+        "Agro-biotechnologies & Breeding: in vitro culture, green biotechnologies and genome editing for plant resilience.",
+        "Soil Ecology & Microbiomes: pedology, soil biodiversity, soil–plant–atmosphere interactions and biogeochemical cycles (C, N, P).",
+        "Ecosystem Management & Agroecology: nature-based solutions, ecosystem services and biodiversity conservation."
+      ],
+      "accent": "verdant"
+    },
+    {
+      "number": "02",
+      "title": "Health, Nutrition, Food Safety & Valorization of Natural Substances",
+      "subtitle": "",
+      "description": "This track embodies the “Health” dimension of the congress. It bridges the quality of biological resources, their biochemical characterization and their impact on human and animal health.",
+      "themes": [
+        "Food Quality & Safety: food safety, traceability, detection of contaminants (pesticides, mycotoxins, heavy metals).",
+        "Human Nutrition & Public Health: ethno-nutrition, functional foods, nutritherapy and prevention of chronic diseases.",
+        "Phytochemistry & Bioactivity: extraction, characterization and molecular biology of secondary metabolites and active compounds.",
+        "Ethnobotany & Ethnopharmacology: valorization of traditional knowledge and search for new therapeutic molecules from biodiversity."
+      ],
+      "accent": "rose"
+    },
+    {
+      "number": "03",
+      "title": "Bioenergy, Agro-Industrial Valorization & Circular Economy",
+      "subtitle": "",
+      "description": "This applied, technology-driven track addresses the Energy challenge and the green transition by turning negative externalities (waste, by-products) into energy and economic opportunities.",
+      "themes": [
+        "Bioenergy & Energy Transition: biomass valorization, anaerobic digestion, next-generation biofuels and agrivoltaics.",
+        "Circular Economy & Eco-design: conversion of agricultural waste and by-products into high-value inputs.",
+        "Industrial Biotechnology & Bio-based Materials: green extraction processes, bio-packaging and green chemistry.",
+        "Environmental Assessment: life cycle assessment (LCA), carbon footprint and energy efficiency of food value chains."
+      ],
+      "accent": "gold"
+    },
+    {
+      "number": "04",
+      "title": "Geosciences, Georesources & Environmental Risk Management",
+      "subtitle": "",
+      "description": "The physical foundation of the Nexus: this track is dedicated to subsurface resources, groundwater dynamics and the resilience of territories to geological and climate risks.",
+      "themes": [
+        "Fundamental & Applied Geology: mapping, sedimentary basin dynamics and critical mineral georesources (phosphates, potash).",
+        "Hydrogeology & Aquifer Management: groundwater flow, aquifer recharge and vulnerability of water resources.",
+        "Environmental Geosciences: assessment of the environmental impacts of human activities on soils and the subsurface.",
+        "Natural Risk Management & Land-use Planning: resilience to geological and climate hazards (earthquakes, erosion, floods, landslides)."
+      ],
+      "accent": "teal"
+    }
+  ],
+  "_speakersHelp": "Same order as the flyer. Add 'photo' with a path such as 'assets/my-photo.jpg' to show a real photo instead of initials; leave it empty ('') to show initials.",
+  "speakers": [
+    {
+      "name": "Pr. Aziz Aziz",
+      "title": "Keynote speaker",
+      "affiliation": "URCA, France",
+      "talk": "Harnessing Beneficial Bacteria and Functional Traits for Enhanced Plant Immunity",
+      "color": [
+        "#1a9644",
+        "#0d5c2e"
+      ],
+      "photo": ""
+    },
+    {
+      "name": "Pr. Moez Amri",
+      "title": "Keynote speaker",
+      "affiliation": "UM6P Benguerir",
+      "talk": "Legume crops: The neglected champions and cornerstone for food and nutritional security in Morocco",
+      "color": [
+        "#d97706",
+        "#92400e"
+      ],
+      "photo": ""
+    },
+    {
+      "name": "Pr. Abdelaziz Mridekh",
+      "title": "Keynote speaker",
+      "affiliation": "FS Kénitra",
+      "talk": "Le Nexus Eau-Énergie-Sécurité alimentaire et IA",
+      "color": [
+        "#0e7490",
+        "#059669"
+      ],
+      "photo": ""
+    },
+    {
+      "name": "Pr. Noamane Taarji",
+      "title": "Keynote speaker",
+      "affiliation": "UM6P Benguerir",
+      "talk": "Development of novel encapsulation systems for agricultural applications and evaluation of their wetting behavior on biological interfaces",
+      "color": [
+        "#0891b2",
+        "#083344"
+      ],
+      "photo": ""
+    }
+  ],
+  "_affiliationsHelp": "Glossary of abbreviations. Each member's 'affil' uses one of these: the abbreviation is shown under the name and the full name appears on hover. Text that is not in the glossary is shown as is, with no tooltip.",
+  "affiliations": {
+    "FS Kénitra": "Faculty of Sciences, Ibn Tofail University, Kenitra",
+    "ESEF Kénitra": "Higher School of Education and Training, Ibn Tofail University, Kenitra",
+    "EST Kénitra": "Higher School of Technology, Ibn Tofail University, Kenitra",
+    "ENSA Kénitra": "National School of Applied Sciences, Ibn Tofail University, Kenitra",
+    "DRA Kénitra": "Regional Directorate of Agriculture, Kenitra",
+    "URCA, France": "University of Reims Champagne-Ardenne, RIBP, INRAE UMR 1488, Reims, France",
+    "UNIVPM, Italy": "Marche Polytechnic University, Ancona, Italy",
+    "UQTR, Canada": "University of Quebec at Trois-Rivières, Canada",
+    "UM6P Benguerir": "Mohammed VI Polytechnic University, Benguerir",
+    "UCD El Jadida": "Chouaib Doukkali University, El Jadida",
+    "CRMEF Rabat": "Regional Centre for Education and Training Professions, Rabat",
+    "ISSS Settat": "Higher Institute of Health Sciences, Hassan First University, Settat",
+    "ESEF Berrechid": "Higher School of Education and Training of Berrechid, Hassan First University, Settat",
+    "ENA Meknès": "National School of Agriculture of Meknes",
+    "FP Larache": "Multidisciplinary Faculty of Larache, Abdelmalek Essaâdi University",
+    "FSDM Fès": "Faculty of Sciences Dhar El Mahraz, Sidi Mohamed Ben Abdellah University, Fez",
+    "UCA Marrakech": "Cadi Ayyad University, Marrakech",
+    "FSSM Marrakech": "Faculty of Sciences Semlalia, Cadi Ayyad University, Marrakech",
+    "FS Tétouan": "Faculty of Sciences of Tetouan, Abdelmalek Essaâdi University",
+    "IS Rabat": "Scientific Institute, Mohammed V University in Rabat",
+    "FSBM Casablanca": "Faculty of Sciences Ben M'Sik, Hassan II University of Casablanca",
+    "ESEF Agadir": "Higher School of Education and Training, Ibn Zohr University, Agadir",
+    "ONCA TTA": "National Office of Agricultural Advisory Services, Tangier-Tetouan-Al Hoceima Region",
+    "ENFI Salé": "National School of Forestry Engineers, Salé",
+    "ANDZOA": "National Agency for the Development of Oasis Areas and the Argan Tree",
+    "ONSSA Bouznika": "National Food Safety Office, Bouznika",
+    "INRA Rabat": "National Institute of Agricultural Research, Regional Centre of Rabat",
+    "INRA Tanger": "National Institute of Agricultural Research, Regional Centre of Tangier",
+    "INRA Meknès": "National Institute of Agricultural Research, Regional Centre of Meknes",
+    "INRA Marrakech": "National Institute of Agricultural Research, Regional Centre of Marrakech",
+    "HCP": "High Commission for Planning",
+    "CNESTEN": "National Centre for Energy, Nuclear Sciences and Techniques",
+    "FMP Kénitra": "Faculty of Medicine and Pharmacy, Ibn Tofail University, Kenitra",
+    "FS El Jadida": "Faculty of Sciences, Chouaib Doukkali University, El Jadida",
+    "Univ. Nouadhibou, Mauritania": "Vice-President of the University of Nouadhibou, Mauritania"
+  },
+  "_committeeHelp": "Honorary committee, congress chairs (chairs: 'tag' = label shown on the card), then the scientific and organizing committees (paged carousels). The first scientific committee members fill the first page of the carousel. Each member: { \"name\": \"Name\", \"affil\": \"Abbreviation\", \"role\": \"Role\", \"photo\": \"assets/photo.jpg\" }; 'affil', 'role' and 'photo' are optional.",
+  "committee": {
+    "honor": [
+      {
+        "name": "Pr. Mohamed Ebn Touhami",
+        "role": "President of Ibn Tofail University"
+      }
+    ],
+    "chairs": [
+      {
+        "tag": "General Chair",
+        "name": "Pr. Houda El Yacoubi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "tag": "Co-Chair",
+        "name": "Pr. Atmane Rochdi",
+        "role": "Director of the RN2D Laboratory",
+        "affil": "FS Kénitra"
+      },
+      {
+        "tag": "Co-Chair",
+        "name": "Pr. Lalla Aicha Lrhorfi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "tag": "Organizing Committee",
+        "name": "Asmaa El Yamani",
+        "affil": "FS Kénitra",
+        "role": "Chair of the Organizing Committee"
+      }
+    ],
+    "scientific": [
+      {
+        "name": "Pr. Youssef Aboussaleh",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Anis Moumen",
+        "affil": "ENSA Kénitra"
+      },
+      {
+        "name": "Pr. Najia Saidi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Salaheddine Samri",
+        "affil": "EST Kénitra"
+      },
+      {
+        "name": "Pr. Mohammed Zarid",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Elmahjoub Aouane",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Raifa Bakali",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Driss Belghyti",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Oumaima Benharbit",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Aicha Benmohammadi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Jamal Chao",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Hassan Echerfaoui",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Khadija El Kharrim",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Bouabid El Mansouri",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Houda El Yacoubi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Omar Elrhouat",
+        "affil": "ESEF Kénitra"
+      },
+      {
+        "name": "Pr. Lamia Er-Raoui",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Zineb Guessous",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Souad Haida",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Oussama Hassani",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Driss Hmouni",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Souad Khal-Layoun",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Malika Kili",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Naoual Leqraa",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Lalla Aicha Lrhorfi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Abdelaziz Mridekh",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Mohammed Ouhssine",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Jamila Riyahi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Atmane Rochdi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Najoua Sekkat",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Youness Taboz",
+        "affil": "FMP Kénitra"
+      },
+      {
+        "name": "Pr. Abdellah Zinedine",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Asmaa El Yamani",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Aziz Aziz",
+        "affil": "URCA, France"
+      },
+      {
+        "name": "Pr. Simon Barnabé",
+        "affil": "UQTR, Canada"
+      },
+      {
+        "name": "Pr. Thi Thanh Ha Pham",
+        "affil": "UQTR, Canada"
+      },
+      {
+        "name": "Pr. Gianfranco Romanazzi",
+        "affil": "UNIVPM, Italy"
+      },
+      {
+        "name": "Pr. Ahmedou Mohamed Vadel Salihi",
+        "affil": "Univ. Nouadhibou, Mauritania"
+      },
+      {
+        "name": "Dr. Ouafa Abba",
+        "affil": "ONCA TTA"
+      },
+      {
+        "name": "Pr. Abdelghani Aboukhalaf",
+        "affil": "UCD El Jadida"
+      },
+      {
+        "name": "Dr. Mohammed Abourouh",
+        "affil": "Expert"
+      },
+      {
+        "name": "Dr. Noureddine Amenzou",
+        "affil": "CNESTEN"
+      },
+      {
+        "name": "Pr. Moez Amri",
+        "affil": "UM6P Benguerir"
+      },
+      {
+        "name": "Dr. Sara Attaoui",
+        "affil": "DRA Kénitra"
+      },
+      {
+        "name": "Dr. Mohammed Bachar",
+        "affil": "ANDZOA"
+      },
+      {
+        "name": "Pr. Ouafae Benkhnigue",
+        "affil": "IS Rabat"
+      },
+      {
+        "name": "Pr. Zineb Benziane Ouaritini",
+        "affil": "FSDM Fès"
+      },
+      {
+        "name": "Pr. Noureddine Chaachouay",
+        "affil": "ESEF Berrechid"
+      },
+      {
+        "name": "Pr. Milouda Chebabe",
+        "affil": "ISSS Settat"
+      },
+      {
+        "name": "Pr. Ghoulam Cherki",
+        "affil": "UCA Marrakech"
+      },
+      {
+        "name": "Dr. Hasnae Choukri",
+        "affil": "UM6P Benguerir"
+      },
+      {
+        "name": "Pr. Ghizlane Echchegadda",
+        "affil": "ENA Meknès"
+      },
+      {
+        "name": "Pr. Fadma El Abdellaoui",
+        "affil": "CRMEF Rabat"
+      },
+      {
+        "name": "Pr. Hanan El Aou-Ouad",
+        "affil": "FSBM Casablanca"
+      },
+      {
+        "name": "Pr. Salama El Fatehi",
+        "affil": "FP Larache"
+      },
+      {
+        "name": "Pr. Tomader Errabii",
+        "affil": "FS Tétouan"
+      },
+      {
+        "name": "Dr. Nourreddine Essafi",
+        "affil": "Expert"
+      },
+      {
+        "name": "Pr. Mohamed Faize",
+        "affil": "FS El Jadida"
+      },
+      {
+        "name": "Pr. Chamsdoha Gadhi",
+        "affil": "FSSM Marrakech"
+      },
+      {
+        "name": "Dr. Matike Ganoudi",
+        "affil": "INRA Rabat"
+      },
+      {
+        "name": "Dr. Khaoula Habbadi",
+        "affil": "INRA Meknès"
+      },
+      {
+        "name": "Pr. Mohammed Haimed",
+        "affil": "CRMEF Rabat"
+      },
+      {
+        "name": "Pr. Ahmed Hajib",
+        "affil": "ESEF Agadir"
+      },
+      {
+        "name": "Dr. Ahlam Hamim",
+        "affil": "INRA Tanger"
+      },
+      {
+        "name": "Pr. Youssef Haouazine",
+        "affil": "CRMEF Rabat"
+      },
+      {
+        "name": "Dr. Hasnaa Harrak",
+        "affil": "INRA Marrakech"
+      },
+      {
+        "name": "Dr. Ismail Hilal",
+        "affil": "CNESTEN"
+      },
+      {
+        "name": "Dr. Amal Hmimou",
+        "affil": "HCP"
+      },
+      {
+        "name": "Pr. Younes Hmimsa",
+        "affil": "FP Larache"
+      },
+      {
+        "name": "Dr. Meftah Kadmiri",
+        "affil": "UM6P Benguerir"
+      },
+      {
+        "name": "Dr. Achraf Mabrouk",
+        "affil": "ENFI Salé"
+      },
+      {
+        "name": "Pr. Latifa Mechhoury",
+        "affil": "ISSS Settat"
+      },
+      {
+        "name": "Dr. Reda Meziani",
+        "affil": "INRA Rabat"
+      },
+      {
+        "name": "Abdelkrim Oukhchi",
+        "affil": "Expert"
+      },
+      {
+        "name": "Dr. Touriya Sagouti",
+        "affil": "ONSSA Bouznika"
+      },
+      {
+        "name": "Pr. Karima Samir",
+        "affil": "FSBM Casablanca"
+      },
+      {
+        "name": "Pr. Noamane Taarji",
+        "affil": "UM6P Benguerir"
+      }
+    ],
+    "organizing": [
+      {
+        "name": "Pr. Houda El Yacoubi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Lalla Aicha Lrhorfi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Abdelaziz Mridekh",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Atmane Rochdi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Dr. Marouane Aouji",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Dr. Hasnae Choukri",
+        "affil": "UM6P Benguerir"
+      },
+      {
+        "name": "Dr. Sara Echcheddadi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Dr. Fatine Mouhssine",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Dr. Imane Ouallal",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Dr. Moussa Ouhaddach",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Dr. Sanae Nadour",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Dr. Nicerine Ourgha",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Soukaina Ait Haddou",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Nouzha Baki Senhaji",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Islam Benhssine",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Yasmine Bouzidi Drissi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Asmaa El Yamani",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Safae Elhyoui",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Abdessamad Elkaouri",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Anas Fellaki",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Hafsa Habchi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Maria Hachimi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Sara Khouidi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Imane Laherach",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Ayoub Ahmed Naimi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Rekia Qibou",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Fatima Zahra Qotbi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Sara Quiosseh",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Imad Sami",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Youssra Sassi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Mohammed Ouazkiti",
+        "affil": "FS Kénitra"
+      }
+    ]
+  },
+  "sponsors": [
+    "Ibn Tofail University",
+    "INRA Morocco",
+    "Hassan II Institute of Agronomy and Veterinary Medicine",
+    "INRAE France",
+    "Mohammed VI Polytechnic University"
+  ],
+  "programme": {
+    "statusNote": "Download the congress flyer",
+    "flyers": [
+      {
+        "label": "Flyer (FR)",
+        "url": "assets/flyer_fr.pdf"
+      },
+      {
+        "label": "Flyer (EN)",
+        "url": "assets/flyer_en.pdf"
+      }
+    ]
+  },
+  "registration": {
+    "pageUrl": "inscription.html",
+    "statusNote": "Find the fees, payment methods and everything you need to take part in ICNAEE 2027."
+  },
+  "contactEmail": "icnaee27@uit.ac.ma",
+  "_contactPhonesHelp": "Secretariat phone numbers, e.g. [\"+212 6 00 00 00 00\"]. Leave the list empty to hide the line.",
+  "contactPhones": [],
+  "submission": {
+    "email": "icnaee27@uit.ac.ma",
+    "guidelines": [
+      "Abstract of 250 to 300 words, in French or English",
+      "Structure: Background / Methods / Results / Conclusion",
+      "Oral or poster presentation",
+      "Original, unpublished work only"
+    ],
+    "templateAvailable": true,
+    "templateUrl": "assets/Modele-Resume-ICNAEE-2027.docx"
+  },
+  "_workshopPending": "To be placed later (location not decided yet): workshop “AI-assisted bibliometric analysis: using VOSviewer and Claude.ai”, led by Pr. Anis Moumen.",
+  "_uiHelp": "Fixed interface text (menus, headings, buttons, footer, registration page). Each key matches a data-i18n attribute in index.html or inscription.html. The French version is in site.config.json, with the same keys.",
+  "_lang": "en",
+  "ui": {
+    "about.label": "About the event",
+    "about.title": "About <em>ICNAEE 2027</em>",
+    "axes.axe": "Track",
+    "axes.label": "Topics",
+    "axes.next": "Next track",
+    "axes.prev": "Previous track",
+    "axes.themes": "Key topics",
+    "axes.title": "Topics &amp; <em>tracks</em>",
+    "band.motto": "Together for sustainable resources and a resilient future",
+    "banner.close": "Close",
+    "cd.days": "Days",
+    "cd.hours": "Hours",
+    "cd.mins": "Minutes",
+    "cd.secs": "Seconds",
+    "cfa.contact": "Contact",
+    "cfa.dates": "Key dates",
+    "cfa.deadlinePrefix": "Deadline: ",
+    "cfa.guidelines": "Submission guidelines",
+    "cfa.intro": "We invite researchers, academics and practitioners to submit abstracts for oral or poster presentation. Share your work with an international audience at the heart of agro-bio-energy innovation.",
+    "cfa.label": "Submissions",
+    "cfa.submit": "Submit your abstract",
+    "cfa.template": "Download the abstract/paper template",
+    "cfa.title": "Call for <em>abstracts</em>",
+    "com.chairs": "Congress chairs",
+    "com.honor": "Honorary committee",
+    "com.label": "Organization",
+    "com.org": "Organizing committee",
+    "com.orgNext": "Next members — organizing committee",
+    "com.orgPrev": "Previous members — organizing committee",
+    "com.sci": "Scientific committee",
+    "com.sciNext": "Next members — scientific committee",
+    "com.sciPrev": "Previous members — scientific committee",
+    "com.title": "Committees",
+    "footer.address": "Ibn Tofail University, Faculty of Sciences<br>University Campus, 14000 Kenitra, Morocco",
+    "footer.contact": "Contact",
+    "footer.contactLink": "Contact",
+    "footer.copy": "© ICNAEE 2027 — Ibn Tofail University",
+    "footer.follow": "Follow us",
+    "footer.privacy": "Privacy policy",
+    "footer.secretariat": "Congress secretariat",
+    "footer.terms": "Terms of use",
+    "hero.more": "Learn more",
+    "hero.scroll": "Scroll",
+    "hero.submit": "Submit an abstract",
+    "ins.btn": "Go to the registration page",
+    "ins.label": "Take part",
+    "ins.title": "Registration",
+    "logo.lab": "RN2D Laboratory — Natural Resources & Sustainable Development",
+    "logo.uit": "Ibn Tofail University",
+    "logo.um6p": "Mohammed VI Polytechnic University (UM6P)",
+    "mail.copied": "Address copied",
+    "mail.copy": "Copy e-mail address",
+    "mail.copyFailed": "Copy failed",
+    "mail.copyShort": "Copy address",
+    "mail.write": "Write an e-mail",
+    "nav.about": "About",
+    "nav.axes": "Tracks",
+    "nav.axesLong": "Topics & tracks",
+    "nav.cfa": "Submission",
+    "nav.committee": "Committees",
+    "nav.home": "Home",
+    "nav.inscription": "Registration",
+    "nav.programme": "Programme",
+    "nav.speakers": "Speakers",
+    "nav.venue": "Venue",
+    "obj.intro": "The ICNAEE 2027 scientific programme is built around the following core objectives:",
+    "obj.label": "Scientific objectives",
+    "page.title": "ICNAEE 2027 — Ibn Tofail University",
+    "prog.label": "Schedule",
+    "prog.title": "Programme",
+    "quote.close": "”",
+    "quote.open": "“",
+    "reg.addr": "Address: <strong>icnaee27@uit.ac.ma</strong>",
+    "reg.back": "Back to home",
+    "reg.bank": "Bank",
+    "reg.beneficiary": "Beneficiary",
+    "reg.beneficiaryVal": "ICNAEE 2027 — Ibn Tofail University",
+    "reg.cash": "Cash",
+    "reg.cashVal": "Accepted on site on the day",
+    "reg.cat1": "PhD students & students",
+    "reg.cat2": "Faculty & researchers",
+    "reg.cat3": "Accompanying persons",
+    "reg.copied": "Copied",
+    "reg.copy": "Copy",
+    "reg.copyAria": "Copy e-mail address",
+    "reg.deadline": "Deadline",
+    "reg.deadlineVal": "March 15, 2027",
+    "reg.eyebrow": "Take part",
+    "reg.failed": "Failed",
+    "reg.h1": "Registration <em>ICNAEE 2027</em>",
+    "reg.how": "How to register",
+    "reg.incCoffee": "Coffee breaks and lunches",
+    "reg.incCoffeeGala": "Coffee breaks, lunches and gala dinner",
+    "reg.incGala": "Gala dinner",
+    "reg.incProceedings": "Congress proceedings",
+    "reg.incSessions": "Access to sessions and workshops",
+    "reg.intl1": "€100 for international participants",
+    "reg.intl2": "€180 for international participants",
+    "reg.intl3": "€60 for international participants",
+    "reg.intro": "Choose your registration category, pay your participation fees and join the scientific community of the Nexus between AgroBiosciences, Energy and Environment on April 7–8, 2027 in Kenitra.",
+    "reg.mailBtn": "Register by e-mail",
+    "reg.mailto": "mailto:icnaee27@uit.ac.ma?subject=ICNAEE%202027%20Registration",
+    "reg.pageTitle": "Registration — ICNAEE 2027",
+    "reg.pay": "Payment methods",
+    "reg.ready": "Ready to register?",
+    "reg.send": "Send us your name, affiliation, registration category and proof of payment.",
+    "reg.step1": "1. Abstract",
+    "reg.step1v": "Submit your abstract",
+    "reg.step2": "2. Payment",
+    "reg.step2v": "Bank transfer or cash",
+    "reg.step3": "3. Confirmation",
+    "reg.step3v": "Send proof of payment by e-mail",
+    "spk.label": "Speakers",
+    "spk.title": "<em>Keynote speakers</em>",
+    "sponsors.label": "Partners & institutions",
+    "venue.address": "<strong style=\"display:block;color:var(--text-dark);margin-bottom:2px\">University Theatre</strong>Ibn Tofail University<br>University Campus, 14000 Kenitra, Morocco",
+    "venue.desc": "The congress takes place at the University Theatre on the Ibn Tofail University campus in Kenitra. It is a hybrid event: participants can attend on site or follow the sessions online.",
+    "venue.directions": "Kenitra is about 30 minutes by train from Rabat and under 90 minutes from Casablanca.",
+    "venue.f1l": "Format",
+    "venue.f1v": "Hybrid: on site & online",
+    "venue.f2l": "Access",
+    "venue.f2v": "Ibn Tofail campus, Kenitra",
+    "venue.f3l": "From Rabat",
+    "venue.f3v": "~30 min by train",
+    "venue.f4l": "From Casablanca",
+    "venue.f4v": "<90 min by train",
+    "venue.label": "Venue",
+    "venue.mapTitle": "Map — University Theatre, Ibn Tofail University, Kenitra",
+    "venue.title": "Congress <em>venue</em>"
+  }
+}
