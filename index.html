@@ -214,7 +214,10 @@
        The UIT file is a square with wide white margins, so it is cropped to its artwork. */
     .hero-logos {
       --logo-h: clamp(64px, min(7.6vw, 11.5vh), 110px);
-      display: flex; align-items: center; gap: clamp(12px, 1.4vw, 20px); margin: 0 0 clamp(16px, 3vh, 30px);
+      display: flex; align-items: center; justify-content: center; gap: clamp(12px, 1.4vw, 20px); margin: 0 0 clamp(16px, 3vh, 30px);
+      /* Nudged right of centre. A relative offset, not a transform: a transform would isolate the row
+         and break the logos' multiply blend over the photo. */
+      position: relative; left: clamp(32px, 7vw, 130px);
     }
     /* The fade runs on each logo, not the row: an animated opacity on the row would isolate it
        and the multiply blend would no longer reach the photo, leaving white boxes. */
@@ -412,11 +415,44 @@
        PROGRAMME
     ══════════════════════════════════ */
     #programme { background: var(--bg-alt); padding: 76px 48px; }
-    .programme-inner { max-width: 820px; margin: 0 auto; text-align: center; }
+    .programme-inner { max-width: 980px; margin: 0 auto; text-align: center; }
     .programme-inner .section-label { justify-content: center; }
-    .programme-card { margin-top: 30px; background: var(--bg); border: 1.5px solid var(--teal-pale); border-radius: 20px; padding: 46px 36px; }
-    .programme-note { font-size: 0.92rem; line-height: 1.75; color: var(--text-mid); max-width: 560px; margin: 0 auto 28px; }
-    .programme-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .programme-split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 30px; }
+    .programme-card { background: var(--bg); border: 1.5px solid var(--teal-pale); border-radius: 20px; padding: 40px 32px 36px; display: flex; flex-direction: column; align-items: center; }
+    .programme-icon { width: 58px; height: 58px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: var(--bg-alt); color: var(--teal-dark); border: 1px solid var(--teal-pale); margin-bottom: 18px; }
+    .programme-card + .programme-card .programme-icon { background: var(--gold-pale); color: var(--gold); border-color: #fde68a; }
+    .programme-card-title { font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; color: var(--text-dark); margin-bottom: 10px; }
+    .programme-note { font-size: 0.92rem; line-height: 1.7; color: var(--text-mid); max-width: 360px; margin: 0 auto 24px; flex: 1; }
+    .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; pointer-events: none; box-shadow: none; }
+
+    /* ══════════════════════════════════
+       WORKSHOP
+    ══════════════════════════════════ */
+    #workshop { background: var(--bg-alt); padding: 76px 48px; }
+    .workshop-inner { max-width: 980px; margin: 0 auto; }
+    .workshop-card {
+      display: grid; grid-template-columns: 220px 1fr; align-items: center; gap: 36px;
+      background: var(--bg); border: 1.5px solid var(--teal-pale); border-radius: 22px;
+      padding: 36px 40px; box-shadow: 0 2px 14px rgba(8,51,68,0.07); position: relative; overflow: hidden;
+    }
+    .workshop-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--teal), var(--gold-light)); }
+    .workshop-host { text-align: center; }
+    .workshop-host .speaker-avatar { width: 92px; height: 92px; font-size: 1.8rem; margin-bottom: 14px; background: linear-gradient(135deg, var(--teal), var(--teal-dark)); }
+    .workshop-host-by { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-soft); margin-bottom: 4px; }
+    .workshop-tag { display: inline-block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--earth); background: var(--gold-pale); border-radius: 20px; padding: 5px 12px; margin-bottom: 14px; }
+    .workshop-title { font-family: var(--font-display); font-style: italic; font-size: clamp(1.25rem, 2.2vw, 1.65rem); font-weight: 500; line-height: 1.35; color: var(--text-dark); margin-bottom: 18px; }
+    .workshop-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+    .workshop-tool { font-size: 0.76rem; font-weight: 600; color: var(--teal-dark); background: var(--bg-alt); border: 1px solid var(--teal-pale); border-radius: 20px; padding: 6px 14px; }
+
+    /* ══════════════════════════════════
+       PARTNERS
+    ══════════════════════════════════ */
+    #partners { background: var(--bg); padding: 48px 48px; }
+    .partners-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+    .partners-logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px 64px; margin-top: 26px; }
+    .partner-logo { display: block; mix-blend-mode: multiply; }
+    .partner-logo-uit { height: 96px; aspect-ratio: 2.25 / 1; object-fit: cover; object-position: 50% 40%; }
+    .partner-logo-um6p { height: 64px; width: auto; }
 
     /* ══════════════════════════════════
        SPEAKERS
@@ -585,18 +621,6 @@
     .cta-strip-inner::before, .cta-strip-inner::after { content: ''; flex: 1; max-width: 120px; height: 1px; background: rgba(255,255,255,0.25); }
     .cta-strip-motto { font-family: var(--font-display); font-style: italic; font-size: 1.05rem; font-weight: 300; color: rgba(255,255,255,0.85); text-align: center; }
 
-    /* ── SPONSORS ── */
-    #sponsors { background: var(--bg); padding: 48px 48px; }
-    .sponsors-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
-    .sponsors-logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 28px; margin-top: 26px; }
-    .sponsor-item {
-      font-family: var(--font-display); font-size: 0.98rem; font-weight: 600;
-      color: var(--text-soft); letter-spacing: 0.03em;
-      padding: 9px 22px; border: 1.5px solid var(--green-pale); border-radius: 8px;
-      transition: color 0.2s, border-color 0.2s, background 0.2s;
-    }
-    .sponsor-item:hover { color: var(--green-deep); border-color: var(--green-mid); background: var(--green-wash); }
-
     /* ══════════════════════════════════
        INSCRIPTION
     ══════════════════════════════════ */
@@ -635,7 +659,7 @@
     footer::before { content: ''; position: absolute; top: -80px; right: -60px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(8,145,178,0.06), transparent 70%); pointer-events: none; }
     footer::after { content: ''; position: absolute; bottom: -60px; left: -40px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(14,116,144,0.07), transparent 70%); pointer-events: none; }
     .footer-inner { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; }
-    .footer-top { display: grid; grid-template-columns: 1.1fr 1.6fr 0.6fr; gap: 56px; padding-bottom: 44px; border-bottom: 1px solid var(--green-pale); margin-bottom: 28px; }
+    .footer-top { display: grid; grid-template-columns: 1.1fr 1.6fr; gap: 56px; padding-bottom: 44px; border-bottom: 1px solid var(--green-pale); margin-bottom: 28px; }
     .footer-brand-title { font-family: var(--font-display); font-size: 1.9rem; font-weight: 300; color: var(--text-dark); line-height: 1.2; margin-bottom: 10px; }
     .footer-brand-title em { font-style: italic; color: var(--green-mid); }
     .footer-tagline { font-family: var(--font-display); font-style: italic; font-size: 0.9rem; color: var(--text-soft); margin-bottom: 24px; }
@@ -645,15 +669,8 @@
     .footer-contact-item .name { font-size: 0.78rem; color: var(--text-soft); margin-bottom: 3px; }
     .footer-contact-item a { font-size: 0.75rem; color: var(--green-deep); transition: color 0.2s; }
     .footer-contact-item a:hover { color: var(--teal); }
-    .footer-social { display: flex; gap: 10px; margin-top: 6px; }
-    .social-link { width: 38px; height: 38px; background: var(--white); border: 1px solid var(--green-pale); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-soft); transition: background 0.2s, border-color 0.2s, color 0.2s; }
-    .social-link:hover { background: var(--green-mid); border-color: var(--green-mid); color: var(--white); }
     .footer-contact-row { display: flex; align-items: center; gap: 22px; }
-    .footer-logos { display: flex; flex-direction: column; align-items: center; gap: 12px; flex-shrink: 0; width: 150px; }
-    .footer-logo { display: block; mix-blend-mode: multiply; }
-    .footer-logo-uit { width: 150px; aspect-ratio: 2.25 / 1; object-fit: cover; object-position: 50% 40%; }
-    .footer-logo-um6p { width: 104px; height: auto; }
-    .footer-contact-list { padding-left: 22px; border-left: 1px solid var(--green-pale); min-width: 0; }
+    .footer-contact-list { min-width: 0; }
     .footer-contact-item .mail-chip { margin-top: 4px; }
     .footer-phone { display: block; font-size: 0.78rem; color: var(--green-deep); margin-top: 8px; }
     .footer-phone:hover { color: var(--teal); }
@@ -706,8 +723,7 @@
       .timeline-dot { flex-shrink: 0; }
       .cfa-header { grid-template-columns: 1fr; gap: 26px; }
       .venue-inner { grid-template-columns: 1fr; gap: 36px; }
-      .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
-      .footer-top > div:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+      .footer-top { grid-template-columns: 1fr; gap: 36px; }
       .stats-strip { grid-template-columns: repeat(2,1fr); }
       .stats-strip .stat-item:nth-child(2) { border-right: none; }
       .stats-strip .stat-item:nth-child(3) { border-top: 1px solid var(--teal-pale); }
@@ -718,7 +734,14 @@
       .about-inner { grid-template-columns: 1fr; gap: 44px; }
     }
     @media (max-width: 768px) {
-      #about, #call-for-authors, #speakers, #venue, #axes, #programme, #inscription { padding-left: 20px; padding-right: 20px; }
+      #about, #call-for-authors, #speakers, #venue, #axes, #programme, #workshop, #partners, #inscription { padding-left: 20px; padding-right: 20px; }
+      .programme-split { grid-template-columns: 1fr; gap: 18px; }
+      .hero-logos { left: 0; }
+      .workshop-card { grid-template-columns: 1fr; gap: 22px; padding: 30px 22px; text-align: center; }
+      .workshop-tools { justify-content: center; }
+      .partners-logos { gap: 24px 40px; }
+      .partner-logo-uit { height: 76px; }
+      .partner-logo-um6p { height: 52px; }
       #speakers { padding-top: 52px; padding-bottom: 52px; }
       #home { background-position: 12% center; padding-right: 20px; }
       .hero-content { width: 100%; }
@@ -734,9 +757,7 @@
       .speakers-grid { --cols: 2; }
       .footer-top { grid-template-columns: 1fr; gap: 28px; }
       .footer-contact-row { flex-direction: column; align-items: flex-start; gap: 14px; }
-      .footer-contact-list { padding-left: 0; border-left: none; }
       .cta-strip { padding: 16px 20px; }
-      #sponsors { padding: 36px 20px; }
       .announcement-banner { padding: 10px 42px 10px 18px; }
       .axes-stage { flex-wrap: wrap; justify-content: center; gap: 18px; }
       .axes-flipcard { flex: 0 0 100%; order: -1; }
@@ -765,6 +786,7 @@
     <li><a href="#call-for-authors" data-section="call-for-authors" data-i18n="nav.cfa">Soumission</a></li>
     <li><a href="#programme"        data-section="programme" data-i18n="nav.programme">Programme</a></li>
     <li><a href="#speakers"         data-section="speakers" data-i18n="nav.speakers">Conférenciers</a></li>
+    <li><a href="#workshop"         data-section="workshop" data-i18n="nav.workshop">Atelier</a></li>
     <li><a href="#committee"        data-section="committee" data-i18n="nav.committee">Comités</a></li>
     <li><a href="#inscription"      data-section="inscription" data-i18n="nav.inscription">Inscription</a></li>
     <li><a href="#venue"            data-section="venue" data-i18n="nav.venue">Lieu</a></li>
@@ -785,6 +807,7 @@
   <a href="#call-for-authors" data-i18n="nav.cfa">Soumission</a>
   <a href="#programme" data-i18n="nav.programme">Programme</a>
   <a href="#speakers" data-i18n="nav.speakers">Conférenciers</a>
+  <a href="#workshop" data-i18n="nav.workshop">Atelier</a>
   <a href="#committee" data-i18n="nav.committee">Comités</a>
   <a href="#inscription" data-i18n="nav.inscription">Inscription</a>
   <a href="#venue" data-i18n="nav.venue">Lieu</a>
@@ -998,16 +1021,23 @@
   <div class="programme-inner">
     <div class="section-label reveal" data-i18n="prog.label">Déroulement</div>
     <h2 class="section-title reveal stagger-1" data-i18n="prog.title">Programme</h2>
-    <div class="programme-card reveal stagger-2">
-      <p class="programme-note" id="programme-note">Télécharger l'affiche du congrès</p>
-      <div class="programme-actions" id="programme-actions">
-        <a href="assets/flyer_fr.pdf" class="btn btn-primary" download>
+    <div class="programme-split">
+      <div class="programme-card reveal stagger-2">
+        <div class="programme-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 18h6"/></svg></div>
+        <h3 class="programme-card-title" data-i18n="prog.pdfTitle">Programme détaillé</h3>
+        <p class="programme-note" id="programme-note" data-i18n="prog.pdfNote">Le programme sera publié prochainement.</p>
+        <a class="btn btn-primary" id="programme-pdf-btn" aria-disabled="true">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12-4-4m4 4 4-4M3 21h18"/></svg>
-          Affiche (FR)
+          <span id="programme-pdf-label" data-i18n="prog.pdfSoon">Bientôt disponible</span>
         </a>
-        <a href="assets/flyer_en.pdf" class="btn btn-outline" download>
+      </div>
+      <div class="programme-card reveal stagger-3">
+        <div class="programme-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+        <h3 class="programme-card-title" data-i18n="prog.flyerTitle">Affiche du congrès</h3>
+        <p class="programme-note" data-i18n="prog.flyerNote">Téléchargez l'affiche officielle de l'ICNAEE’27.</p>
+        <a href="assets/flyer_fr.pdf" class="btn btn-primary" id="programme-flyer-btn" download>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12-4-4m4 4 4-4M3 21h18"/></svg>
-          Affiche (EN)
+          <span data-i18n="prog.flyerBtn">Télécharger l'affiche</span>
         </a>
       </div>
     </div>
@@ -1022,6 +1052,27 @@
       <h2 class="section-title reveal stagger-1" data-i18n-html="spk.title"><em>Conférenciers</em></h2>
     </div>
     <div class="speakers-grid" id="speakers-grid"></div>
+  </div>
+</section>
+
+<!-- ══ WORKSHOP ══ -->
+<section id="workshop">
+  <div class="workshop-inner">
+    <div class="section-label reveal" data-i18n="ws.label">Atelier</div>
+    <h2 class="section-title reveal stagger-1" data-i18n-html="ws.title"><em>Atelier</em> du congrès</h2>
+    <div class="workshop-card reveal stagger-2">
+      <div class="workshop-host">
+        <div class="speaker-avatar" id="workshop-avatar">AM</div>
+        <div class="workshop-host-by" data-i18n="ws.by">Animé par</div>
+        <div class="speaker-name" id="workshop-host">Pr. Anis Moumen</div>
+        <div class="speaker-affil" id="workshop-affil">ENSA Kénitra</div>
+      </div>
+      <div>
+        <span class="workshop-tag" data-i18n="ws.tag">Atelier</span>
+        <h3 class="workshop-title" id="workshop-title">L'analyse bibliométrique assistée par l'IA : utilisation de VOSviewer et Claude.ai</h3>
+        <div class="workshop-tools" id="workshop-tools"><span class="workshop-tool">VOSviewer</span><span class="workshop-tool">Claude.ai</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1066,11 +1117,14 @@
   <div class="committee-pager" id="org-pager" aria-live="polite"></div>
 </section>
 
-<!-- ══ SPONSORS ══ -->
-<section id="sponsors">
-  <div class="sponsors-inner">
+<!-- ══ PARTNERS ══ -->
+<section id="partners">
+  <div class="partners-inner">
     <div class="section-label reveal" style="justify-content:center" data-i18n="sponsors.label">Partenaires &amp; institutions</div>
-    <div class="sponsors-logos" id="sponsors-logos"></div>
+    <div class="partners-logos reveal stagger-1">
+      <img class="partner-logo partner-logo-uit" src="assets/Logos/uit_logo.webp" alt="Université Ibn Tofaïl" data-i18n-attr="alt:logo.uit" loading="lazy">
+      <img class="partner-logo partner-logo-um6p" src="assets/Logos/um6p.svg" alt="Université Mohammed VI Polytechnique (UM6P)" data-i18n-attr="alt:logo.um6p" loading="lazy">
+    </div>
   </div>
 </section>
 
@@ -1129,10 +1183,6 @@
       <div>
         <div class="footer-col-title" data-i18n="footer.contact">Contact</div>
         <div class="footer-contact-row">
-          <div class="footer-logos">
-            <img class="footer-logo footer-logo-uit" src="assets/Logos/uit_logo.webp" alt="Université Ibn Tofaïl" data-i18n-attr="alt:logo.uit">
-            <img class="footer-logo footer-logo-um6p" src="assets/Logos/um6p.svg" alt="Université Mohammed VI Polytechnique (UM6P)" data-i18n-attr="alt:logo.um6p" loading="lazy">
-          </div>
           <div class="footer-contact-list">
             <div class="footer-contact-item"><div class="name" data-i18n="footer.secretariat">Secrétariat du congrès</div>
           <div class="mail-chip" data-mail-chip>
@@ -1145,18 +1195,10 @@
           </div>
         </div>
       </div>
-      <div>
-        <div class="footer-col-title" data-i18n="footer.follow">Suivez-nous</div>
-        <div class="footer-social">
-          <a href="#" class="social-link" aria-label="Twitter/X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-          <a href="#" class="social-link" aria-label="ResearchGate"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zM9.5 16.5h-2V9.5h2v7zm-1-8a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm9 8h-2v-3.5c0-1-.4-1.5-1-1.5s-1 .5-1 1.5V16.5h-2V9.5h2v.9c.4-.6 1-1 1.9-1 1.6 0 2.1 1.1 2.1 2.8V16.5z"/></svg></a>
-          <a href="#" class="social-link" aria-label="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-        </div>
-      </div>
     </div>
     <div class="footer-bottom">
       <div class="footer-copy" data-i18n="footer.copy">© ICNAEE’27 — Université Ibn Tofail</div>
-      <div class="footer-links"><a href="#" data-i18n="footer.privacy">Politique de confidentialité</a><a href="#" data-i18n="footer.terms">Conditions d'utilisation</a><a href="mailto:icnaee27@uit.ac.ma" data-i18n="footer.contactLink">Contact</a></div>
+      <div class="footer-links"><a href="mailto:icnaee27@uit.ac.ma" data-i18n="footer.contactLink">Contact</a></div>
     </div>
   </div>
 </footer>
@@ -1422,23 +1464,27 @@
   }
 
   /* ── Programme ── */
-  if (cfg.programme) {
-    if (cfg.programme.statusNote) {
-      const n = document.getElementById('programme-note');
-      if (n) n.textContent = cfg.programme.statusNote;
-    }
-    const acts = document.getElementById('programme-actions');
-    const files = cfg.programme.flyers || [];
-    if (acts && files.length) {
-      const icon = acts.querySelector('svg').outerHTML;
-      acts.innerHTML = '';
-      files.forEach((f, i) => {
-        const a = document.createElement('a');
-        a.className = 'btn ' + (i === 0 ? 'btn-primary' : 'btn-outline');
-        a.href = f.url; a.setAttribute('download', '');
-        a.innerHTML = icon + ' ' + f.label;
-        acts.appendChild(a);
-      });
+  /* Left: programme PDF, disabled until programme.pdfUrl is set. Right: flyer in the page's language. */
+  const prog = cfg.programme || {};
+  const pdfBtn = document.getElementById('programme-pdf-btn');
+  if (pdfBtn && prog.pdfUrl) {
+    pdfBtn.href = prog.pdfUrl; pdfBtn.setAttribute('download', ''); pdfBtn.removeAttribute('aria-disabled');
+    document.getElementById('programme-pdf-label').textContent = tr('prog.pdfBtn', 'Télécharger le programme');
+    if (prog.pdfNote) document.getElementById('programme-note').textContent = prog.pdfNote;
+  }
+  const flyerBtn = document.getElementById('programme-flyer-btn');
+  if (flyerBtn) flyerBtn.href = prog.flyerUrl || (LANG === 'en' ? 'assets/flyer_en.pdf' : 'assets/flyer_fr.pdf');
+
+  /* ── Workshop ── */
+  const ws = cfg.workshop;
+  if (ws) {
+    const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
+    set('workshop-title', ws.title); set('workshop-host', ws.host); set('workshop-affil', ws.affiliation);
+    set('workshop-avatar', ws.initials || (ws.host ? initialsOf(ws.host) : ''));
+    const tools = document.getElementById('workshop-tools');
+    if (tools && Array.isArray(ws.tools)) {
+      tools.innerHTML = '';
+      ws.tools.forEach(t => { const s = document.createElement('span'); s.className = 'workshop-tool'; s.textContent = t; tools.appendChild(s); });
     }
   }
 
@@ -1690,15 +1736,6 @@
   const committee = cfg.committee || {};
   buildSlider('sci', committee.scientific || []);
   buildSlider('org', committee.organizing || []);
-
-  /* ── Sponsors ── */
-  const sponsorEl = document.getElementById('sponsors-logos');
-  (cfg.sponsors || []).forEach((s, i) => {
-    const div = document.createElement('div');
-    div.className = 'sponsor-item reveal stagger-' + (i + 1);
-    div.textContent = typeof s === 'string' ? s : (s.name || '');
-    sponsorEl.appendChild(div);
-  });
 
   /* ── Nav scrolled shadow ── */
   const nav = document.getElementById('main-nav');

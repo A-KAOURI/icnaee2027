@@ -302,50 +302,6 @@
     ],
     "scientific": [
       {
-        "name": "Pr. Youssef Aboussaleh",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Anis Moumen",
-        "affil": "ENSA Kénitra"
-      },
-      {
-        "name": "Pr. Najia Saidi",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Salaheddine Samri",
-        "affil": "EST Kénitra"
-      },
-      {
-        "name": "Pr. Mohammed Zarid",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Elmahjoub Aouane",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Raifa Bakali",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Driss Belghyti",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Oumaima Benharbit",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Aicha Benmohammadi",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Jamal Chao",
-        "affil": "FS Kénitra"
-      },
-      {
         "name": "Pr. Hassan Echerfaoui",
         "affil": "FS Kénitra"
       },
@@ -358,18 +314,6 @@
         "affil": "FS Kénitra"
       },
       {
-        "name": "Pr. Houda El Yacoubi",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Omar Elrhouat",
-        "affil": "ESEF Kénitra"
-      },
-      {
-        "name": "Pr. Lamia Er-Raoui",
-        "affil": "FS Kénitra"
-      },
-      {
         "name": "Pr. Zineb Guessous",
         "affil": "FS Kénitra"
       },
@@ -378,8 +322,144 @@
         "affil": "FS Kénitra"
       },
       {
+        "name": "Pr. Lahcen Ouahmane",
+        "affil": "UCA Safi"
+      },
+      {
+        "name": "Pr. Mohammed Ouhssine",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Hamid Ramli",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Abdellah Zinedine",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Abdelghani Aboukhalaf",
+        "affil": "UCD El Jadida"
+      },
+      {
+        "name": "Pr. Youssef Aboussaleh",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Moez Amri",
+        "affil": "UM6P Benguerir"
+      },
+      {
+        "name": "Pr. Elmahjoub Aouane",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Aziz Aziz",
+        "affil": "URCA, France"
+      },
+      {
+        "name": "Pr. Raifa Bakali",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Simon Barnabé",
+        "affil": "UQTR, Canada"
+      },
+      {
+        "name": "Pr. Driss Belghyti",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Oumaima Benharbit",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Ouafae Benkhnigue",
+        "affil": "IS Rabat"
+      },
+      {
+        "name": "Pr. Aicha Benmohammadi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Abderahim Benzakour",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Zineb Benziane Ouaritini",
+        "affil": "FSDM Fès"
+      },
+      {
+        "name": "Pr. Noureddine Chaachouay",
+        "affil": "ESEF Berrechid"
+      },
+      {
+        "name": "Pr. Jamal Chao",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Milouda Chebabe",
+        "affil": "ISSS Settat"
+      },
+      {
+        "name": "Pr. Ghoulam Cherki",
+        "affil": "UCA Marrakech"
+      },
+      {
+        "name": "Pr. Ghizlane Echchegadda",
+        "affil": "ENA Meknès"
+      },
+      {
+        "name": "Pr. Fadma El Abdellaoui",
+        "affil": "CRMEF Rabat"
+      },
+      {
+        "name": "Pr. Hanan El Aou-Ouad",
+        "affil": "FSBM Casablanca"
+      },
+      {
+        "name": "Pr. Salama El Fatehi",
+        "affil": "FP Larache"
+      },
+      {
+        "name": "Pr. Omar Elrhouat",
+        "affil": "ESEF Kénitra"
+      },
+      {
+        "name": "Pr. Houda El Yacoubi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Tomader Errabii",
+        "affil": "FS Tétouan"
+      },
+      {
+        "name": "Pr. Lamia Er-Raoui",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Mohamed Faize",
+        "affil": "FS El Jadida"
+      },
+      {
+        "name": "Pr. Mohammed Haimed",
+        "affil": "CRMEF Rabat"
+      },
+      {
+        "name": "Pr. Ahmed Hajib",
+        "affil": "ESEF Agadir"
+      },
+      {
+        "name": "Pr. Youssef Haouazine",
+        "affil": "CRMEF Rabat"
+      },
+      {
         "name": "Pr. Oussama Hassani",
         "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Younes Hmimsa",
+        "affil": "FP Larache"
       },
       {
         "name": "Pr. Driss Hmouni",
@@ -402,12 +482,20 @@
         "affil": "FS Kénitra"
       },
       {
+        "name": "Pr. Latifa Mechhoury",
+        "affil": "ISSS Settat"
+      },
+      {
+        "name": "Pr. Anis Moumen",
+        "affil": "ENSA Kénitra"
+      },
+      {
         "name": "Pr. Abdelaziz Mridekh",
         "affil": "FS Kénitra"
       },
       {
-        "name": "Pr. Mohammed Ouhssine",
-        "affil": "FS Kénitra"
+        "name": "Pr. Thi Thanh Ha Pham",
+        "affil": "UQTR, Canada"
       },
       {
         "name": "Pr. Jamila Riyahi",
@@ -418,48 +506,44 @@
         "affil": "FS Kénitra"
       },
       {
+        "name": "Pr. Gianfranco Romanazzi",
+        "affil": "UNIVPM, Italie"
+      },
+      {
+        "name": "Pr. Najia Saidi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Karima Samir",
+        "affil": "FSBM Casablanca"
+      },
+      {
+        "name": "Pr. Salaheddine Samri",
+        "affil": "EST Kénitra"
+      },
+      {
         "name": "Pr. Najoua Sekkat",
         "affil": "FS Kénitra"
+      },
+      {
+        "name": "Pr. Noamane Taarji",
+        "affil": "UM6P Benguerir"
       },
       {
         "name": "Pr. Youness Taboz",
         "affil": "FMP Kénitra"
       },
       {
-        "name": "Pr. Abdellah Zinedine",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Asmaa El Yamani",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Aziz Aziz",
-        "affil": "URCA, France"
-      },
-      {
-        "name": "Pr. Simon Barnabé",
-        "affil": "UQTR, Canada"
-      },
-      {
-        "name": "Pr. Thi Thanh Ha Pham",
-        "affil": "UQTR, Canada"
-      },
-      {
-        "name": "Pr. Gianfranco Romanazzi",
-        "affil": "UNIVPM, Italie"
-      },
-      {
         "name": "Pr. Ahmedou Mohamed Vadel Salihi",
         "affil": "Univ. Nouadhibou, Mauritanie"
       },
       {
-        "name": "Dr. Ouafa Abba",
-        "affil": "ONCA TTA"
+        "name": "Pr. Mohammed Zarid",
+        "affil": "FS Kénitra"
       },
       {
-        "name": "Pr. Abdelghani Aboukhalaf",
-        "affil": "UCD El Jadida"
+        "name": "Dr. Ouafa Abba",
+        "affil": "ONCA TTA"
       },
       {
         "name": "Dr. Mohammed Abourouh",
@@ -470,10 +554,6 @@
         "affil": "CNESTEN"
       },
       {
-        "name": "Pr. Moez Amri",
-        "affil": "UM6P Benguerir"
-      },
-      {
         "name": "Dr. Sara Attaoui",
         "affil": "DRA Kénitra"
       },
@@ -482,60 +562,12 @@
         "affil": "ANDZOA"
       },
       {
-        "name": "Pr. Ouafae Benkhnigue",
-        "affil": "IS Rabat"
-      },
-      {
-        "name": "Pr. Zineb Benziane Ouaritini",
-        "affil": "FSDM Fès"
-      },
-      {
-        "name": "Pr. Noureddine Chaachouay",
-        "affil": "ESEF Berrechid"
-      },
-      {
-        "name": "Pr. Milouda Chebabe",
-        "affil": "ISSS Settat"
-      },
-      {
-        "name": "Pr. Ghoulam Cherki",
-        "affil": "UCA Marrakech"
-      },
-      {
         "name": "Dr. Hasnae Choukri",
         "affil": "UM6P Benguerir"
       },
       {
-        "name": "Pr. Ghizlane Echchegadda",
-        "affil": "ENA Meknès"
-      },
-      {
-        "name": "Pr. Fadma El Abdellaoui",
-        "affil": "CRMEF Rabat"
-      },
-      {
-        "name": "Pr. Hanan El Aou-Ouad",
-        "affil": "FSBM Casablanca"
-      },
-      {
-        "name": "Pr. Salama El Fatehi",
-        "affil": "FP Larache"
-      },
-      {
-        "name": "Pr. Tomader Errabii",
-        "affil": "FS Tétouan"
-      },
-      {
         "name": "Dr. Nourreddine Essafi",
         "affil": "Expert"
-      },
-      {
-        "name": "Pr. Mohamed Faize",
-        "affil": "FS El Jadida"
-      },
-      {
-        "name": "Pr. Chamsdoha Gadhi",
-        "affil": "FSSM Marrakech"
       },
       {
         "name": "Dr. Matike Ganoudi",
@@ -546,20 +578,8 @@
         "affil": "INRA Meknès"
       },
       {
-        "name": "Pr. Mohammed Haimed",
-        "affil": "CRMEF Rabat"
-      },
-      {
-        "name": "Pr. Ahmed Hajib",
-        "affil": "ESEF Agadir"
-      },
-      {
         "name": "Dr. Ahlam Hamim",
         "affil": "INRA Tanger"
-      },
-      {
-        "name": "Pr. Youssef Haouazine",
-        "affil": "CRMEF Rabat"
       },
       {
         "name": "Dr. Hasnaa Harrak",
@@ -574,40 +594,24 @@
         "affil": "HCP"
       },
       {
-        "name": "Pr. Younes Hmimsa",
-        "affil": "FP Larache"
-      },
-      {
-        "name": "Dr. Meftah Kadmiri",
-        "affil": "UM6P Benguerir"
+        "name": "Dr. Rekia Kibbou",
+        "affil": "FS Kénitra"
       },
       {
         "name": "Dr. Achraf Mabrouk",
         "affil": "ENFI Salé"
       },
       {
-        "name": "Pr. Latifa Mechhoury",
-        "affil": "ISSS Settat"
-      },
-      {
-        "name": "Dr. Reda Meziani",
-        "affil": "INRA Rabat"
-      },
-      {
-        "name": "Abdelkrim Oukhchi",
-        "affil": "Expert"
-      },
-      {
         "name": "Dr. Touriya Sagouti",
         "affil": "ONSSA Bouznika"
       },
       {
-        "name": "Pr. Karima Samir",
-        "affil": "FSBM Casablanca"
+        "name": "Asmaa El Yamani",
+        "affil": "FS Kénitra"
       },
       {
-        "name": "Pr. Noamane Taarji",
-        "affil": "UM6P Benguerir"
+        "name": "Abdelkrim Oukhchi",
+        "affil": "Expert"
       }
     ],
     "organizing": [
@@ -745,16 +749,17 @@
     "Université Mohammed VI Polytechnique"
   ],
   "programme": {
-    "statusNote": "Télécharger l'affiche du congrès",
-    "flyers": [
-      {
-        "label": "Affiche (FR)",
-        "url": "assets/flyer_fr.pdf"
-      },
-      {
-        "label": "Affiche (EN)",
-        "url": "assets/flyer_en.pdf"
-      }
+    "pdfUrl": "",
+    "pdfNote": "Le programme détaillé du congrès est disponible au téléchargement.",
+    "flyerUrl": "assets/flyer_fr.pdf"
+  },
+  "workshop": {
+    "title": "L’analyse bibliométrique assistée par l’IA : utilisation de VOSviewer et Claude.ai",
+    "host": "Pr. Anis Moumen",
+    "affiliation": "ENSA Kénitra",
+    "tools": [
+      "VOSviewer",
+      "Claude.ai"
     ]
   },
   "registration": {
@@ -775,7 +780,6 @@
     "templateAvailable": true,
     "templateUrl": "assets/Modele-Resume-ICNAEE-2027.docx"
   },
-  "_workshopPending": "À placer plus tard (emplacement non décidé) : atelier « L'analyse bibliométrique assistée par l'IA : utilisation de VOSviewer et Claude.ai », animé par Pr. Anis Moumen.",
   "_uiHelp": "Textes fixes de l'interface (menus, titres, boutons, pied de page, page d'inscription). Chaque clé correspond à un attribut data-i18n de index.html ou inscription.html. La version anglaise se trouve dans site.config.en.json, avec les mêmes clés.",
   "_lang": "fr",
   "ui": {
@@ -789,9 +793,9 @@
     "axes.title": "Axes <em>thématiques</em>",
     "band.motto": "Ensemble pour des ressources durables et un avenir résilient",
     "banner.close": "Fermer",
-    "cd.label": "Le congrès débute dans",
     "cd.days": "Jours",
     "cd.hours": "Heures",
+    "cd.label": "Le congrès débute dans",
     "cd.mins": "Minutes",
     "cd.secs": "Secondes",
     "cfa.contact": "Contact",
@@ -845,10 +849,18 @@
     "nav.programme": "Programme",
     "nav.speakers": "Conférenciers",
     "nav.venue": "Lieu",
+    "nav.workshop": "Atelier",
     "obj.intro": "Le programme scientifique de l'ICNAEE’27 s'articule autour des objectifs fondamentaux suivants :",
     "obj.label": "Objectifs scientifiques",
     "page.title": "ICNAEE’27 — Université Ibn Tofail",
+    "prog.flyerBtn": "Télécharger l’affiche",
+    "prog.flyerNote": "Téléchargez l’affiche officielle de l’ICNAEE’27.",
+    "prog.flyerTitle": "Affiche du congrès",
     "prog.label": "Déroulement",
+    "prog.pdfBtn": "Télécharger le programme",
+    "prog.pdfNote": "Le programme sera publié prochainement.",
+    "prog.pdfSoon": "Bientôt disponible",
+    "prog.pdfTitle": "Programme détaillé",
     "prog.title": "Programme",
     "quote.close": " »",
     "quote.open": "« ",
@@ -857,22 +869,16 @@
     "reg.bank": "Banque",
     "reg.beneficiary": "Bénéficiaire",
     "reg.beneficiaryVal": "ICNAEE’27 — Université Ibn Tofail",
-    "reg.cash": "Espèces",
-    "reg.cashVal": "Accepté sur place le jour J",
     "reg.cat1": "Enseignants-chercheurs",
     "reg.cat2": "Doctorants marocains",
     "reg.cat3": "Professionnels ou participants internationaux",
     "reg.cat4": "Personnes accompagnantes",
-    "reg.early": "Inscription anticipée",
-    "reg.late": "Inscription tardive",
-    "reg.online": "En ligne",
-    "reg.onlineNone": "Présentiel uniquement",
-    "reg.tiersNote": "<strong>Inscription anticipée</strong> : jusqu'au 26 mars 2027 · <strong>Inscription tardive</strong> : à partir du 27 mars 2027 · <strong>Participation en ligne</strong> : 100 MAD de moins que le tarif anticipé.",
     "reg.copied": "Copiée",
     "reg.copy": "Copier",
     "reg.copyAria": "Copier l'adresse e-mail",
     "reg.deadline": "Tarif anticipé",
     "reg.deadlineVal": "Jusqu'au 26 mars 2027",
+    "reg.early": "Inscription anticipée",
     "reg.eyebrow": "Participer",
     "reg.failed": "Échec",
     "reg.h1": "Inscription <em>ICNAEE’27</em>",
@@ -881,8 +887,11 @@
     "reg.incProceedings": "Actes du congrès",
     "reg.incSessions": "Accès aux sessions et ateliers",
     "reg.intro": "Choisissez votre catégorie d'inscription, réglez vos frais de participation et rejoignez la communauté scientifique du Nexus AgroBiosciences, Énergie et Environnement les 7 et 8 avril 2027 à Kénitra.",
+    "reg.late": "Inscription tardive",
     "reg.mailBtn": "S'inscrire par e-mail",
     "reg.mailto": "mailto:icnaee27@uit.ac.ma?subject=Inscription%20ICNAEE%E2%80%9927",
+    "reg.online": "En ligne",
+    "reg.onlineNone": "Présentiel uniquement",
     "reg.pageTitle": "Inscription — ICNAEE’27",
     "reg.pay": "Moyens de paiement",
     "reg.ready": "Prêt à vous inscrire ?",
@@ -893,6 +902,7 @@
     "reg.step2v": "Virement ou espèces",
     "reg.step3": "3. Confirmation",
     "reg.step3v": "Envoi du justificatif par e-mail",
+    "reg.tiersNote": "<strong>Inscription anticipée</strong> : jusqu'au 26 mars 2027 · <strong>Inscription tardive</strong> : à partir du 27 mars 2027.",
     "spk.label": "Intervenants",
     "spk.title": "<em>Conférenciers</em>",
     "sponsors.label": "Partenaires & institutions",
@@ -909,6 +919,10 @@
     "venue.f4v": "<90 min en train",
     "venue.label": "Lieu",
     "venue.mapTitle": "Carte — Théâtre Universitaire, Université Ibn Tofail, Kénitra",
-    "venue.title": "<em>Lieu</em> du congrès"
+    "venue.title": "<em>Lieu</em> du congrès",
+    "ws.by": "Animé par",
+    "ws.label": "Atelier",
+    "ws.tag": "Atelier",
+    "ws.title": "<em>Atelier</em> du congrès"
   }
 }
