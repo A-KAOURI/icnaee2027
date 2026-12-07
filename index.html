@@ -440,9 +440,7 @@
     .workshop-host .speaker-avatar { width: 92px; height: 92px; font-size: 1.8rem; margin-bottom: 14px; background: linear-gradient(135deg, var(--teal), var(--teal-dark)); }
     .workshop-host-by { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-soft); margin-bottom: 4px; }
     .workshop-tag { display: inline-block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--earth); background: var(--gold-pale); border-radius: 20px; padding: 5px 12px; margin-bottom: 14px; }
-    .workshop-title { font-family: var(--font-display); font-style: italic; font-size: clamp(1.25rem, 2.2vw, 1.65rem); font-weight: 500; line-height: 1.35; color: var(--text-dark); margin-bottom: 18px; }
-    .workshop-tools { display: flex; flex-wrap: wrap; gap: 8px; }
-    .workshop-tool { font-size: 0.76rem; font-weight: 600; color: var(--teal-dark); background: var(--bg-alt); border: 1px solid var(--teal-pale); border-radius: 20px; padding: 6px 14px; }
+    .workshop-title { font-family: var(--font-display); font-style: italic; font-size: clamp(1.25rem, 2.2vw, 1.65rem); font-weight: 500; line-height: 1.35; color: var(--text-dark); margin-bottom: 0; }
 
     /* ══════════════════════════════════
        PARTNERS
@@ -539,6 +537,15 @@
       text-align: center; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
       color: var(--teal-dark); margin: 40px 0 20px; position: relative; z-index: 1;
     }
+    /* Sub-groups of the scientific committee: serif title between two short rules */
+    .committee-subgroup-label {
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      font-family: var(--font-display); font-style: italic; font-size: 1.15rem; font-weight: 500;
+      color: var(--text-dark); margin: 30px 0 8px; position: relative; z-index: 1; text-align: center; padding: 0 20px;
+    }
+    .committee-subgroup-label::before, .committee-subgroup-label::after { content: ''; flex: 0 0 34px; height: 1px; background: var(--teal-pale); }
+    .committee-subgroup-label { margin-top: 0; min-height: 1.6em; transition: opacity 0.22s, transform 0.22s; }
+    .committee-subgroup-label.switching { opacity: 0; transform: translateY(-4px); }
 
     .honor-grid { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; padding: 0 48px; position: relative; z-index: 1; margin-bottom: 12px; }
     .honor-card { width: 190px; text-align: center; background: var(--bg); border-radius: 18px; padding: 26px 16px 20px; border: 1px solid var(--green-pale); box-shadow: 0 2px 14px rgba(8,51,68,0.08); transition: transform 0.25s, box-shadow 0.25s; }
@@ -742,7 +749,6 @@
       .programme-split { grid-template-columns: 1fr; gap: 18px; }
       .hero-logos { left: 0; }
       .workshop-card { grid-template-columns: 1fr; gap: 22px; padding: 30px 22px; text-align: center; }
-      .workshop-tools { justify-content: center; }
       .partners-logos { gap: 24px 40px; }
       .partner-logo-uit { height: 76px; }
       .partner-logo-um6p { height: 70px; }
@@ -1074,7 +1080,6 @@
       <div>
         <span class="workshop-tag" data-i18n="ws.tag">Atelier</span>
         <h3 class="workshop-title" id="workshop-title">L'analyse bibliométrique assistée par l'IA : utilisation de VOSviewer et Claude.ai</h3>
-        <div class="workshop-tools" id="workshop-tools"><span class="workshop-tool">VOSviewer</span><span class="workshop-tool">Claude.ai</span></div>
       </div>
     </div>
   </div>
@@ -1101,6 +1106,8 @@
   <div class="honor-grid" id="chair-grid"></div>
 
   <div class="committee-group-label reveal" data-i18n="com.sci">Comité scientifique</div>
+  <!-- One carousel; pages are cut per group (Ibn Tofail / international / other national) and this subtitle follows the page shown -->
+  <h3 class="committee-subgroup-label reveal" id="sci-subgroup" aria-live="polite"></h3>
   <div class="committee-slider">
     <button type="button" class="committee-nav" id="sci-prev" aria-label="Membres précédents — comité scientifique" data-i18n-attr="aria-label:com.sciPrev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
     <div class="carousel-wrapper" id="sci-wrapper">
@@ -1493,11 +1500,6 @@
     const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
     set('workshop-title', ws.title); set('workshop-host', ws.host); set('workshop-affil', ws.affiliation);
     set('workshop-avatar', ws.initials || (ws.host ? initialsOf(ws.host) : ''));
-    const tools = document.getElementById('workshop-tools');
-    if (tools && Array.isArray(ws.tools)) {
-      tools.innerHTML = '';
-      ws.tools.forEach(t => { const s = document.createElement('span'); s.className = 'workshop-tool'; s.textContent = t; tools.appendChild(s); });
-    }
   }
 
   /* ── Inscription ── */
@@ -1676,55 +1678,90 @@
   /* ── Committee: scientific & organizing — paged sliders.
         Each arrow click moves by one full "page" (every card currently visible),
         wrapping around at both ends; a swipe on touch screens does the same. ── */
-  function buildSlider(key, members) {
+  /* groups: [{ label, members }]. Pages are cut per group, so a page only ever holds one
+     group's people; labelEl (optional) shows the label of the page on screen. */
+  function buildSlider(key, groups, labelEl) {
     const wrap  = document.getElementById(key + '-wrapper');
     const track = document.getElementById(key + '-track');
     const prev  = document.getElementById(key + '-prev');
     const next  = document.getElementById(key + '-next');
     const pager = document.getElementById(key + '-pager');
-    if (!wrap || !track || !members.length) return;
+    groups = groups.filter(g => g.members && g.members.length);
+    if (!wrap || !track || !groups.length) return;
 
-    members.forEach((m, idx) => {
+    /* global index of each member, so avatar colours stay stable across re-layouts */
+    let n = 0;
+    groups.forEach(g => { g.start = n; n += g.members.length; });
+
+    function makeCard(m, idx) {
       const div = document.createElement('div');
       div.className = 'committee-card';
-      const name = memberName(m);
-      const photo = memberPhoto(m);
-      const color = colorOf(idx);
+      const name = memberName(m), photo = memberPhoto(m), color = colorOf(idx);
       div.innerHTML =
         `<div class="committee-avatar" style="background:${avatarBg(photo, color)}">${avatarInnerHTML(name, photo, color)}</div>` +
         `<div class="committee-name">${name}</div>` +
         affilHTML(memberAffil(m));
-      track.appendChild(div);
-    });
+      return div;
+    }
 
-    let GAP = 28;
-    let perPage = 1, pages = 1, page = 0, cardW = 150;
+    let pages = [], page = 0, viewW = 0, shownLabel = null;
 
     function layout() {
-      cardW = track.children[0].offsetWidth || 150;
-      GAP = parseFloat(getComputedStyle(track).columnGap) || 28;
-      const slider = wrap.parentElement;
-      const cs = getComputedStyle(slider);
+      /* the member at the start of the current page stays on screen after a resize */
+      const keep = pages[page] ? pages[page].first : 0;
+      track.style.gap = '';
+      track.innerHTML = '';
+      const probe = makeCard(groups[0].members[0], 0);
+      track.appendChild(probe);
+      const cardW = probe.offsetWidth || 150;
+      const GAP = parseFloat(getComputedStyle(track).columnGap) || 28;
+      const slider = wrap.parentElement, cs = getComputedStyle(slider);
       const avail = slider.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
                   - prev.offsetWidth - next.offsetWidth - 2 * (parseFloat(cs.columnGap) || 0);
-      perPage = Math.max(1, Math.min(members.length, Math.floor((avail + GAP) / (cardW + GAP))));
-      pages = Math.ceil(members.length / perPage);
+      const longest = Math.max(...groups.map(g => g.members.length));
+      const perPage = Math.max(1, Math.min(longest, Math.floor((avail + GAP) / (cardW + GAP))));
       /* the viewport fits whole cards only, so nobody is cut in half at the edges */
-      wrap.style.width = (perPage * cardW + (perPage - 1) * GAP) + 'px';
-      const hide = pages <= 1;
+      viewW = perPage * cardW + (perPage - 1) * GAP;
+      wrap.style.width = viewW + 'px';
+
+      pages = [];
+      groups.forEach((g, gi) => {
+        for (let s = 0; s < g.members.length; s += perPage)
+          pages.push({ gi, first: g.start + s, items: g.members.slice(s, s + perPage) });
+      });
+      track.innerHTML = '';
+      track.style.gap = '0px';
+      pages.forEach(p => {
+        const pg = document.createElement('div');
+        pg.className = 'committee-page';
+        pg.style.cssText = `flex:0 0 ${viewW}px;display:flex;justify-content:center;gap:${GAP}px`;
+        p.items.forEach((m, j) => pg.appendChild(makeCard(m, p.first + j)));
+        track.appendChild(pg);
+      });
+      const hide = pages.length <= 1;
       prev.style.visibility = next.style.visibility = pager.style.visibility = hide ? 'hidden' : '';
-      go(Math.min(page, pages - 1), true);
+      let target = pages.findIndex((p, i) => keep >= p.first && keep < p.first + p.items.length);
+      go(target < 0 ? 0 : target, true);
     }
+
     function go(p, instant) {
-      page = ((p % pages) + pages) % pages;
-      const step = cardW + GAP;
-      /* the last page aligns to the end so it stays full rather than half empty */
-      const maxShift = Math.max(0, members.length * step - GAP - parseFloat(wrap.style.width));
-      const shift = Math.min(page * perPage * step, maxShift);
+      page = ((p % pages.length) + pages.length) % pages.length;
       if (instant) track.style.transition = 'none';
-      track.style.transform = 'translateX(' + (-shift) + 'px)';
+      track.style.transform = 'translateX(' + (-page * viewW) + 'px)';
       if (instant) { void track.offsetWidth; track.style.transition = ''; }
-      pager.innerHTML = '<b>' + String(page + 1).padStart(2, '0') + '</b> / ' + String(pages).padStart(2, '0');
+      const g = groups[pages[page].gi];
+      /* pager counts within the current group: "02 / 05" */
+      const inGroup = pages.filter(x => x.gi === pages[page].gi);
+      const pos = inGroup.indexOf(pages[page]);
+      pager.innerHTML = '<b>' + String(pos + 1).padStart(2, '0') + '</b> / ' + String(inGroup.length).padStart(2, '0');
+      if (labelEl && g.label !== shownLabel) {
+        shownLabel = g.label;
+        if (instant) labelEl.textContent = g.label;
+        else {
+          labelEl.classList.add('switching');
+          setTimeout(() => { labelEl.textContent = g.label; labelEl.classList.remove('switching'); }, 220);
+        }
+      }
       hideTip();
     }
     prev.addEventListener('click', () => go(page - 1));
@@ -1746,8 +1783,15 @@
   }
 
   const committee = cfg.committee || {};
-  buildSlider('sci', committee.scientific || []);
-  buildSlider('org', committee.organizing || []);
+
+  /* Scientific committee: one carousel over a list of { label, members } groups; the subtitle
+     follows the page on screen. A plain list of members (older config) is one untitled group. */
+  const sciRaw = committee.scientific || [];
+  const sciGroups = sciRaw.length && sciRaw[0] && Array.isArray(sciRaw[0].members) ? sciRaw : [{ label: '', members: sciRaw }];
+  const sciLabel = document.getElementById('sci-subgroup');
+  if (!sciGroups.some(g => g.label)) sciLabel.remove();
+  buildSlider('sci', sciGroups, sciGroups.some(g => g.label) ? sciLabel : null);
+  buildSlider('org', [{ label: '', members: committee.organizing || [] }]);
 
   /* ── Nav scrolled shadow ── */
   const nav = document.getElementById('main-nav');

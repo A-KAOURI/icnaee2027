@@ -268,7 +268,7 @@
     "FS El Jadida": "Faculty of Sciences, Chouaib Doukkali University, El Jadida",
     "Univ. Nouadhibou, Mauritania": "Vice-President of the University of Nouadhibou, Mauritania"
   },
-  "_committeeHelp": "Honorary committee, congress chairs (chairs: 'tag' = label shown on the card), then the scientific and organizing committees (paged carousels). The first scientific committee members fill the first page of the carousel. Each member: { \"name\": \"Name\", \"affil\": \"Abbreviation\", \"role\": \"Role\", \"photo\": \"assets/photo.jpg\" }; 'affil', 'role' and 'photo' are optional.",
+  "_committeeHelp": "Honorary committee, congress chairs (chairs: 'tag' = label shown on the card), then the scientific and organizing committees (paged carousels). The first scientific committee members fill the first page of the carousel. Each member: { \"name\": \"Name\", \"affil\": \"Abbreviation\", \"role\": \"Role\", \"photo\": \"assets/photo.jpg\" }; 'affil', 'role' and 'photo' are optional. The scientific committee is split into groups: each group has a \"label\" (the subtitle shown) and a \"members\" list, shown in the Excel file’s order; one carousel, whose pages never mix groups, and the subtitle follows the page shown.",
   "committee": {
     "honor": [
       {
@@ -302,316 +302,331 @@
     ],
     "scientific": [
       {
-        "name": "Pr. Houda El Yacoubi",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Elmahjoub Aouane",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Raifa Bakali",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Driss Belghyti",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Oumaima Benharbit",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Aicha Benmohammadi",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Abderahim Benzakour",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Omar Elrhouat",
-        "affil": "ESEF Kénitra"
-      },
-      {
-        "name": "Pr. Zineb Guessous",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Lalla Aicha Lrhorfi",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Mohammed Ouhssine",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Jamila Riyahi",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Atmane Rochdi",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Youness Taboz",
-        "affil": "FMP Kénitra"
-      },
-      {
-        "name": "Pr. Abdellah Zinedine",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Jamal Chao",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Hassan Echerfaoui",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Khadija El Kharrim",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Bouabid El Mansouri",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Lamia Er-Raoui",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Souad Haida",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Oussama Hassani",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Driss Hmouni",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Souad Khal-Layoun",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Malika Kili",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Naoual Leqraa",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Abdelaziz Mridekh",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Najoua Sekkat",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Youssef Aboussaleh",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Anis Moumen",
-        "affil": "ENSA Kénitra"
-      },
-      {
-        "name": "Pr. Hamid Ramli",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Najia Saidi",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Salaheddine Samri",
-        "affil": "EST Kénitra"
-      },
-      {
-        "name": "Pr. Mohammed Zarid",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Dr. Rekia Kibbou",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Asmaa El Yamani",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Pr. Aziz Aziz",
-        "affil": "URCA, France"
-      },
-      {
-        "name": "Pr. Simon Barnabé",
-        "affil": "UQTR, Canada"
-      },
-      {
-        "name": "Pr. Thi Thanh Ha Pham",
-        "affil": "UQTR, Canada"
-      },
-      {
-        "name": "Pr. Gianfranco Romanazzi",
-        "affil": "UNIVPM, Italy"
-      },
-      {
-        "name": "Pr. Ahmedou Mohamed Vadel Salihi",
-        "affil": "Univ. Nouadhibou, Mauritania"
-      },
-      {
-        "name": "Pr. Abdelghani Aboukhalaf",
-        "affil": "UCD El Jadida"
-      },
-      {
-        "name": "Pr. Moez Amri",
-        "affil": "UM6P Benguerir"
-      },
-      {
-        "name": "Pr. Ouafae Benkhnigue",
-        "affil": "IS Rabat"
-      },
-      {
-        "name": "Pr. Zineb Benziane Ouaritini",
-        "affil": "FSDM Fès"
-      },
-      {
-        "name": "Pr. Noureddine Chaachouay",
-        "affil": "ESEF Berrechid"
-      },
-      {
-        "name": "Pr. Milouda Chebabe",
-        "affil": "ISSS Settat"
-      },
-      {
-        "name": "Pr. Ghoulam Cherki",
-        "affil": "UCA Marrakech"
-      },
-      {
-        "name": "Pr. Ghizlane Echchegadda",
-        "affil": "ENA Meknès"
-      },
-      {
-        "name": "Pr. Fadma El Abdellaoui",
-        "affil": "CRMEF Rabat"
-      },
-      {
-        "name": "Pr. Hanan El Aou-Ouad",
-        "affil": "FSBM Casablanca"
-      },
-      {
-        "name": "Pr. Salama El Fatehi",
-        "affil": "FP Larache"
-      },
-      {
-        "name": "Pr. Tomader Errabii",
-        "affil": "FS Tétouan"
-      },
-      {
-        "name": "Pr. Mohamed Faize",
-        "affil": "FS El Jadida"
-      },
-      {
-        "name": "Pr. Mohammed Haimed",
-        "affil": "CRMEF Rabat"
-      },
-      {
-        "name": "Pr. Ahmed Hajib",
-        "affil": "ESEF Agadir"
-      },
-      {
-        "name": "Pr. Youssef Haouazine",
-        "affil": "CRMEF Rabat"
-      },
-      {
-        "name": "Pr. Younes Hmimsa",
-        "affil": "FP Larache"
-      },
-      {
-        "name": "Pr. Latifa Mechhoury",
-        "affil": "ISSS Settat"
-      },
-      {
-        "name": "Pr. Lahcen Ouahmane",
-        "affil": "UCA Safi"
-      },
-      {
-        "name": "Pr. Karima Samir",
-        "affil": "FSBM Casablanca"
-      },
-      {
-        "name": "Pr. Noamane Taarji",
-        "affil": "UM6P Benguerir"
-      },
-      {
-        "name": "Dr. Ouafa Abba",
-        "affil": "ONCA TTA"
-      },
-      {
-        "name": "Dr. Mohammed Abourouh",
-        "affil": "Expert"
-      },
-      {
-        "name": "Dr. Noureddine Amenzou",
-        "affil": "CNESTEN"
-      },
-      {
-        "name": "Dr. Sara Attaoui",
-        "affil": "DRA Kénitra"
-      },
-      {
-        "name": "Dr. Mohammed Bachar",
-        "affil": "ANDZOA"
-      },
-      {
-        "name": "Dr. Hasnae Choukri",
-        "affil": "UM6P Benguerir"
-      },
-      {
-        "name": "Dr. Nourreddine Essafi",
-        "affil": "Expert"
-      },
-      {
-        "name": "Dr. Matike Ganoudi",
-        "affil": "INRA Rabat"
-      },
-      {
-        "name": "Dr. Khaoula Habbadi",
-        "affil": "INRA Meknès"
-      },
-      {
-        "name": "Dr. Ahlam Hamim",
-        "affil": "INRA Tanger"
-      },
-      {
-        "name": "Dr. Hasnaa Harrak",
-        "affil": "INRA Marrakech"
-      },
-      {
-        "name": "Dr. Ismail Hilal",
-        "affil": "CNESTEN"
-      },
-      {
-        "name": "Dr. Amal Hmimou",
-        "affil": "HCP"
-      },
-      {
-        "name": "Dr. Achraf Mabrouk",
-        "affil": "ENFI Salé"
-      },
-      {
-        "name": "Dr. Touriya Sagouti",
-        "affil": "ONSSA Bouznika"
-      },
-      {
-        "name": "Abdelkrim Oukhchi",
-        "affil": "Expert"
+        "label": "Ibn Tofail University",
+        "members": [
+          {
+            "name": "Pr. Houda El Yacoubi",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Elmahjoub Aouane",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Raifa Bakali",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Driss Belghyti",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Oumaima Benharbit",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Aicha Benmohammadi",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Abderahim Benzakour",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Omar Elrhouat",
+            "affil": "ESEF Kénitra"
+          },
+          {
+            "name": "Pr. Zineb Guessous",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Lalla Aicha Lrhorfi",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Mohammed Ouhssine",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Jamila Riyahi",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Atmane Rochdi",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Youness Taboz",
+            "affil": "FMP Kénitra"
+          },
+          {
+            "name": "Pr. Abdellah Zinedine",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Jamal Chao",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Hassan Echerfaoui",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Khadija El Kharrim",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Bouabid El Mansouri",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Lamia Er-Raoui",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Souad Haida",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Abdelaziz Mridekh",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Oussama Hassani",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Driss Hmouni",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Souad Khal-Layoun",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Malika Kili",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Naoual Leqraa",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Najoua Sekkat",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Youssef Aboussaleh",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Anis Moumen",
+            "affil": "ENSA Kénitra"
+          },
+          {
+            "name": "Pr. Najia Saidi",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Salaheddine Samri",
+            "affil": "EST Kénitra"
+          },
+          {
+            "name": "Pr. Mohammed Zarid",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Hamid Ramli",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Dr. Rekia Kibbou",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Asmaa El Yamani",
+            "affil": "FS Kénitra"
+          }
+        ]
+      },
+      {
+        "label": "International Members",
+        "members": [
+          {
+            "name": "Pr. Aziz Aziz",
+            "affil": "URCA, France"
+          },
+          {
+            "name": "Pr. Simon Barnabé",
+            "affil": "UQTR, Canada"
+          },
+          {
+            "name": "Pr. Thi Thanh Ha Pham",
+            "affil": "UQTR, Canada"
+          },
+          {
+            "name": "Pr. Gianfranco Romanazzi",
+            "affil": "UNIVPM, Italy"
+          },
+          {
+            "name": "Pr. Ahmedou Mohamed Vadel Salihi",
+            "affil": "Univ. Nouadhibou, Mauritania"
+          }
+        ]
+      },
+      {
+        "label": "Other National Institutions",
+        "members": [
+          {
+            "name": "Pr. Abdelghani Aboukhalaf",
+            "affil": "UCD El Jadida"
+          },
+          {
+            "name": "Pr. Moez Amri",
+            "affil": "UM6P Benguerir"
+          },
+          {
+            "name": "Pr. Ouafae Benkhnigue",
+            "affil": "IS Rabat"
+          },
+          {
+            "name": "Pr. Zineb Benziane Ouaritini",
+            "affil": "FSDM Fès"
+          },
+          {
+            "name": "Pr. Noureddine Chaachouay",
+            "affil": "ESEF Berrechid"
+          },
+          {
+            "name": "Pr. Milouda Chebabe",
+            "affil": "ISSS Settat"
+          },
+          {
+            "name": "Pr. Ghoulam Cherki",
+            "affil": "UCA Marrakech"
+          },
+          {
+            "name": "Pr. Ghizlane Echchegadda",
+            "affil": "ENA Meknès"
+          },
+          {
+            "name": "Pr. Fadma El Abdellaoui",
+            "affil": "CRMEF Rabat"
+          },
+          {
+            "name": "Pr. Hanan El Aou-Ouad",
+            "affil": "FSBM Casablanca"
+          },
+          {
+            "name": "Pr. Salama El Fatehi",
+            "affil": "FP Larache"
+          },
+          {
+            "name": "Pr. Tomader Errabii",
+            "affil": "FS Tétouan"
+          },
+          {
+            "name": "Pr. Mohamed Faize",
+            "affil": "FS El Jadida"
+          },
+          {
+            "name": "Pr. Mohammed Haimed",
+            "affil": "CRMEF Rabat"
+          },
+          {
+            "name": "Pr. Ahmed Hajib",
+            "affil": "ESEF Agadir"
+          },
+          {
+            "name": "Pr. Youssef Haouazine",
+            "affil": "CRMEF Rabat"
+          },
+          {
+            "name": "Pr. Younes Hmimsa",
+            "affil": "FP Larache"
+          },
+          {
+            "name": "Pr. Latifa Mechhoury",
+            "affil": "ISSS Settat"
+          },
+          {
+            "name": "Pr. Lahcen Ouahmane",
+            "affil": "UCA Safi"
+          },
+          {
+            "name": "Pr. Karima Samir",
+            "affil": "FSBM Casablanca"
+          },
+          {
+            "name": "Pr. Noamane Taarji",
+            "affil": "UM6P Benguerir"
+          },
+          {
+            "name": "Dr. Ouafa Abba",
+            "affil": "ONCA TTA"
+          },
+          {
+            "name": "Dr. Mohammed Abourouh",
+            "affil": "Expert"
+          },
+          {
+            "name": "Dr. Noureddine Amenzou",
+            "affil": "CNESTEN"
+          },
+          {
+            "name": "Dr. Sara Attaoui",
+            "affil": "DRA Kénitra"
+          },
+          {
+            "name": "Dr. Mohammed Bachar",
+            "affil": "ANDZOA"
+          },
+          {
+            "name": "Dr. Hasnae Choukri",
+            "affil": "UM6P Benguerir"
+          },
+          {
+            "name": "Dr. Nourreddine Essafi",
+            "affil": "Expert"
+          },
+          {
+            "name": "Dr. Matike Ganoudi",
+            "affil": "INRA Rabat"
+          },
+          {
+            "name": "Dr. Khaoula Habbadi",
+            "affil": "INRA Meknès"
+          },
+          {
+            "name": "Dr. Ahlam Hamim",
+            "affil": "INRA Tanger"
+          },
+          {
+            "name": "Dr. Hasnaa Harrak",
+            "affil": "INRA Marrakech"
+          },
+          {
+            "name": "Dr. Ismail Hilal",
+            "affil": "CNESTEN"
+          },
+          {
+            "name": "Dr. Amal Hmimou",
+            "affil": "HCP"
+          },
+          {
+            "name": "Dr. Achraf Mabrouk",
+            "affil": "ENFI Salé"
+          },
+          {
+            "name": "Dr. Touriya Sagouti",
+            "affil": "ONSSA Bouznika"
+          },
+          {
+            "name": "Abdelkrim Oukhchi",
+            "affil": "Expert"
+          }
+        ]
       }
     ],
     "organizing": [
@@ -756,11 +771,7 @@
   "workshop": {
     "title": "AI-assisted bibliometric analysis: using VOSviewer and Claude.ai",
     "host": "Pr. Anis Moumen",
-    "affiliation": "ENSA Kénitra",
-    "tools": [
-      "VOSviewer",
-      "Claude.ai"
-    ]
+    "affiliation": "ENSA Kénitra"
   },
   "registration": {
     "pageUrl": "inscription.html",
