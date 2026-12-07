@@ -305,7 +305,39 @@
         "label": "Ibn Tofail University",
         "members": [
           {
-            "name": "Pr. Houda El Yacoubi",
+            "name": "Pr. Hassan Echerfaoui",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Khadija El Kharrim",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Bouabid El Mansouri",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Zineb Guessous",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Souad Haida",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Mohammed Ouhssine",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Hamid Ramli",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Abdellah Zinedine",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Youssef Aboussaleh",
             "affil": "FS Kénitra"
           },
           {
@@ -333,63 +365,19 @@
             "affil": "FS Kénitra"
           },
           {
-            "name": "Pr. Omar Elrhouat",
-            "affil": "ESEF Kénitra"
-          },
-          {
-            "name": "Pr. Zineb Guessous",
-            "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Lalla Aicha Lrhorfi",
-            "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Mohammed Ouhssine",
-            "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Jamila Riyahi",
-            "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Atmane Rochdi",
-            "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Youness Taboz",
-            "affil": "FMP Kénitra"
-          },
-          {
-            "name": "Pr. Abdellah Zinedine",
-            "affil": "FS Kénitra"
-          },
-          {
             "name": "Pr. Jamal Chao",
             "affil": "FS Kénitra"
           },
           {
-            "name": "Pr. Hassan Echerfaoui",
-            "affil": "FS Kénitra"
+            "name": "Pr. Omar Elrhouat",
+            "affil": "ESEF Kénitra"
           },
           {
-            "name": "Pr. Khadija El Kharrim",
-            "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Bouabid El Mansouri",
+            "name": "Pr. Houda El Yacoubi",
             "affil": "FS Kénitra"
           },
           {
             "name": "Pr. Lamia Er-Raoui",
-            "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Souad Haida",
-            "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Abdelaziz Mridekh",
             "affil": "FS Kénitra"
           },
           {
@@ -413,16 +401,24 @@
             "affil": "FS Kénitra"
           },
           {
-            "name": "Pr. Najoua Sekkat",
-            "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Youssef Aboussaleh",
+            "name": "Pr. Lalla Aicha Lrhorfi",
             "affil": "FS Kénitra"
           },
           {
             "name": "Pr. Anis Moumen",
             "affil": "ENSA Kénitra"
+          },
+          {
+            "name": "Pr. Abdelaziz Mridekh",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Jamila Riyahi",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Atmane Rochdi",
+            "affil": "FS Kénitra"
           },
           {
             "name": "Pr. Najia Saidi",
@@ -433,11 +429,15 @@
             "affil": "EST Kénitra"
           },
           {
-            "name": "Pr. Mohammed Zarid",
+            "name": "Pr. Najoua Sekkat",
             "affil": "FS Kénitra"
           },
           {
-            "name": "Pr. Hamid Ramli",
+            "name": "Pr. Youness Taboz",
+            "affil": "FMP Kénitra"
+          },
+          {
+            "name": "Pr. Mohammed Zarid",
             "affil": "FS Kénitra"
           },
           {
@@ -478,6 +478,10 @@
       {
         "label": "Other National Institutions",
         "members": [
+          {
+            "name": "Pr. Lahcen Ouahmane",
+            "affil": "UCA Safi"
+          },
           {
             "name": "Pr. Abdelghani Aboukhalaf",
             "affil": "UCD El Jadida"
@@ -549,10 +553,6 @@
           {
             "name": "Pr. Latifa Mechhoury",
             "affil": "ISSS Settat"
-          },
-          {
-            "name": "Pr. Lahcen Ouahmane",
-            "affil": "UCA Safi"
           },
           {
             "name": "Pr. Karima Samir",
