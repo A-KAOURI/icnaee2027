@@ -217,7 +217,7 @@
       display: flex; align-items: center; justify-content: center; gap: clamp(12px, 1.4vw, 20px); margin: 0 0 clamp(16px, 3vh, 30px);
       /* Nudged right of centre. A relative offset, not a transform: a transform would isolate the row
          and break the logos' multiply blend over the photo. */
-      position: relative; left: clamp(8px, 2.5vw, 48px);
+      position: relative; left: calc(clamp(8px, 2.5vw, 48px) - 50px);
     }
     /* The fade runs on each logo, not the row: an animated opacity on the row would isolate it
        and the multiply blend would no longer reach the photo, leaving white boxes. */
@@ -558,7 +558,6 @@
     .committee-panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 18px; padding-bottom: 14px; margin-bottom: 8px; border-bottom: 1px solid var(--teal-pale); }
     .committee-panel-title { font-family: var(--font-display); font-style: italic; font-size: 1.2rem; font-weight: 500; color: var(--text-dark); }
     .committee-panel-title .count { font-family: var(--font-body); font-style: normal; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; color: var(--teal); background: var(--teal-wash, #ecfeff); border-radius: 20px; padding: 2px 9px; margin-left: 10px; vertical-align: 3px; }
-    .committee-panel-note { font-size: 0.74rem; color: var(--text-soft); display: inline-flex; align-items: center; gap: 7px; }
     .member-list { list-style: none; columns: 3; column-gap: 40px; column-rule: 1px solid rgba(8,145,178,0.10); }
     .member-list li {
       break-inside: avoid; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
@@ -1652,17 +1651,16 @@
 
   /* ── Committee: scientific & organizing — lists in columns.
         Members are written in reading order; CSS columns fill top to bottom, then the next column.
-        When most of a group shares one affiliation, it is stated once in the panel head
-        and only the exceptions carry a chip. ── */
+        A group with "hideAffil": true lists names only (Ibn Tofail, organizing committee). ── */
   const committee = cfg.committee || {};
 
-  function memberLI(m, common) {
+  function memberLI(m, showAffil) {
     const name = memberName(m);
     const t = name.match(/^(Pr\.|Dr\.)\s+(.*)$/);
     const affil = memberAffil(m);
     const li = document.createElement('li');
     li.innerHTML = '<span class="member-name">' + (t ? '<span class="ttl">' + t[1] + '</span>' + t[2] : name) + '</span>' +
-      (affil && affil !== common ? affilHTML(affil) : '');
+      (showAffil && affil ? affilHTML(affil) : '');
     return li;
   }
 
@@ -1670,23 +1668,16 @@
     const box = document.getElementById(containerId);
     if (!box) return;
     groups.filter(g => g.members && g.members.length).forEach(g => {
-      /* the shared affiliation, if at least 60% of the group has it */
-      const tally = {};
-      g.members.forEach(m => { const a = memberAffil(m); if (a) tally[a] = (tally[a] || 0) + 1; });
-      const top = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0];
-      const common = top && g.members.length >= 4 && tally[top] / g.members.length >= 0.6 ? top : null;
-
       const panel = document.createElement('div');
       panel.className = 'committee-panel reveal';
       const head = document.createElement('div');
       head.className = 'committee-panel-head';
       head.innerHTML =
-        (g.label ? '<div class="committee-panel-title">' + g.label + '<span class="count">' + g.members.length + '</span></div>' : '') +
-        (common ? '<div class="committee-panel-note">' + affilHTML(common) + '<span>' + (UI['com.unlessNoted'] || '') + '</span></div>' : '');
+        (g.label ? '<div class="committee-panel-title">' + g.label + '<span class="count">' + g.members.length + '</span></div>' : '');
       if (head.innerHTML) panel.appendChild(head);
       const ul = document.createElement('ul');
       ul.className = 'member-list';
-      g.members.forEach(m => ul.appendChild(memberLI(m, common)));
+      g.members.forEach(m => ul.appendChild(memberLI(m, !g.hideAffil)));
       panel.appendChild(ul);
       box.appendChild(panel);
     });
@@ -1696,7 +1687,7 @@
   const sciRaw = committee.scientific || [];
   const sciGroups = sciRaw.length && sciRaw[0] && Array.isArray(sciRaw[0].members) ? sciRaw : [{ label: '', members: sciRaw }];
   buildLists('sci-lists', sciGroups);
-  buildLists('org-lists', [{ label: '', members: committee.organizing || [] }]);
+  buildLists('org-lists', [{ label: '', members: committee.organizing || [], hideAffil: true }]);
 
   /* ── Nav scrolled shadow ── */
   const nav = document.getElementById('main-nav');

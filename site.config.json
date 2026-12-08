@@ -304,6 +304,7 @@
     "scientific": [
       {
         "label": "Université Ibn Tofail",
+        "hideAffil": true,
         "members": [
           {
             "name": "Pr. Hassan Echerfaoui",
@@ -871,7 +872,6 @@
     "com.org": "Comité d'organisation",
     "com.sci": "Comité scientifique",
     "com.title": "Comités",
-    "com.unlessNoted": "sauf mention contraire",
     "footer.address": "Université Ibn Tofail, Faculté des Sciences<br>Campus Universitaire, 14000 Kénitra, Maroc",
     "footer.contact": "Contact",
     "footer.contactLink": "Contact",
