@@ -285,7 +285,6 @@
       {
         "tag": "Co-présidence",
         "name": "Pr. Atmane Rochdi",
-        "role": "Directeur du Laboratoire RN2D",
         "affil": "FS Kénitra"
       },
       {
@@ -296,8 +295,7 @@
       {
         "tag": "Comité d'organisation",
         "name": "Asmaa El Yamani",
-        "affil": "FS Kénitra",
-        "role": "Présidente du comité d'organisation"
+        "affil": "FS Kénitra"
       }
     ],
     "scientific": [
