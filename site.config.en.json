@@ -102,7 +102,7 @@
       "label": "Congress days"
     },
     {
-      "value": "77",
+      "value": "76",
       "label": "Scientific committee members",
       "count": "scientific"
     },
@@ -167,7 +167,7 @@
         "Bioenergy & Energy Transition: biomass valorization, anaerobic digestion, next-generation biofuels and agrivoltaics.",
         "Circular Economy & Eco-design: conversion of agricultural waste and by-products into high-value inputs.",
         "Industrial Biotechnology & Bio-based Materials: green extraction processes, bio-packaging and green chemistry.",
-        "Environmental Assessment: life cycle assessment (LCA), carbon footprint and energy efficiency of food value chains."
+        "Environmental Assessment: life cycle assessment, carbon footprint and energy efficiency of food value chains."
       ],
       "accent": "gold"
     },
@@ -307,35 +307,11 @@
         "hideAffil": true,
         "members": [
           {
-            "name": "Pr. Hassan Echerfaoui",
+            "name": "Pr. Houda El Yacoubi",
             "affil": "FS Kénitra"
           },
           {
-            "name": "Pr. Khadija El Kharrim",
-            "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Bouabid El Mansouri",
-            "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Zineb Guessous",
-            "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Souad Haida",
-            "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Mohammed Ouhssine",
-            "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Hamid Ramli",
-            "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Abdellah Zinedine",
+            "name": "Pr. Atmane Rochdi",
             "affil": "FS Kénitra"
           },
           {
@@ -371,15 +347,31 @@
             "affil": "FS Kénitra"
           },
           {
+            "name": "Pr. Hassan Echerfaoui",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Khadija El Kharrim",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Bouabid El Mansouri",
+            "affil": "FS Kénitra"
+          },
+          {
             "name": "Pr. Omar Elrhouat",
             "affil": "ESEF Kénitra"
           },
           {
-            "name": "Pr. Houda El Yacoubi",
+            "name": "Pr. Lamia Er-Raoui",
             "affil": "FS Kénitra"
           },
           {
-            "name": "Pr. Lamia Er-Raoui",
+            "name": "Pr. Zineb Guessous",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Souad Haida",
             "affil": "FS Kénitra"
           },
           {
@@ -403,28 +395,16 @@
             "affil": "FS Kénitra"
           },
           {
-            "name": "Pr. Anis Moumen",
-            "affil": "ENSA Kénitra"
+            "name": "Pr. Abdelaziz Mridekh",
+            "affil": "FS Kénitra"
           },
           {
-            "name": "Pr. Abdelaziz Mridekh",
+            "name": "Pr. Mohammed Ouhssine",
             "affil": "FS Kénitra"
           },
           {
             "name": "Pr. Jamila Riyahi",
             "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Atmane Rochdi",
-            "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Najia Saidi",
-            "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Salaheddine Samri",
-            "affil": "EST Kénitra"
           },
           {
             "name": "Pr. Najoua Sekkat",
@@ -435,16 +415,28 @@
             "affil": "FMP Kénitra"
           },
           {
+            "name": "Pr. Abdellah Zinedine",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Najia Saidi",
+            "affil": "FS Kénitra"
+          },
+          {
             "name": "Pr. Mohammed Zarid",
             "affil": "FS Kénitra"
           },
           {
-            "name": "Dr. Rekia Kibbou",
+            "name": "Pr. Hamid Ramli",
             "affil": "FS Kénitra"
           },
           {
-            "name": "Asmaa El Yamani",
-            "affil": "FS Kénitra"
+            "name": "Pr. Anis Moumen",
+            "affil": "ENSA Kénitra"
+          },
+          {
+            "name": "Pr. Salaheddine Samri",
+            "affil": "EST Kénitra"
           }
         ]
       },
@@ -477,10 +469,6 @@
         "label": "Other National Institutions",
         "members": [
           {
-            "name": "Pr. Lahcen Ouahmane",
-            "affil": "UCA Safi"
-          },
-          {
             "name": "Pr. Abdelghani Aboukhalaf",
             "affil": "UCD El Jadida"
           },
@@ -493,8 +481,8 @@
             "affil": "IS Rabat"
           },
           {
-            "name": "Pr. Zineb Benziane Ouaritini",
-            "affil": "FSDM Fès"
+            "name": "Pr. Zineb Benziane Ouartini",
+            "affil": "FS Kénitra"
           },
           {
             "name": "Pr. Noureddine Chaachouay",
@@ -553,12 +541,20 @@
             "affil": "ISSS Settat"
           },
           {
+            "name": "Pr. Lahcen Ouahmane",
+            "affil": "UCA Safi"
+          },
+          {
             "name": "Pr. Karima Samir",
             "affil": "FSBM Casablanca"
           },
           {
             "name": "Pr. Noamane Taarji",
             "affil": "UM6P Benguerir"
+          },
+          {
+            "name": "Pr. Mostafa Salhi",
+            "affil": "CRMEF Kénitra"
           },
           {
             "name": "Dr. Ouafa Abba",
@@ -641,23 +637,35 @@
         "affil": "FS Kénitra"
       },
       {
+        "name": "Dr. Achraf Mabrouk",
+        "affil": "ENFI Salé"
+      },
+      {
         "name": "Dr. Hasnae Choukri",
         "affil": "UM6P Benguerir"
       },
       {
-        "name": "Dr. Imane Ouallal",
-        "affil": "FS Kénitra"
+        "name": "Dr. Hicham Lafhal",
+        "affil": "ISPITS Rabat"
+      },
+      {
+        "name": "Dr. Sanae Nadour",
+        "affil": "ISPITS Rabat"
       },
       {
         "name": "Dr. Fatine Mouhssine",
         "affil": "FS Kénitra"
       },
       {
-        "name": "Dr. Moussa Ouhaddach",
+        "name": "Dr. Imane Ouallal",
         "affil": "FS Kénitra"
       },
       {
         "name": "Dr. Sara Echcheddadi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Dr. Moussa Ouhaddach",
         "affil": "FS Kénitra"
       },
       {
@@ -669,15 +677,7 @@
         "affil": "FS Kénitra"
       },
       {
-        "name": "Dr. Achraf Mabrouk",
-        "affil": "ENFI Salé"
-      },
-      {
         "name": "Dr. Abdelkarim El Khatir",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Dr. Sanae Nadour",
         "affil": "FS Kénitra"
       },
       {
@@ -685,39 +685,19 @@
         "affil": "FS Kénitra"
       },
       {
-        "name": "Dr. Mostafa Slim",
-        "affil": "CRMEF Kénitra"
+        "name": "Abdessamad El Kaouri",
+        "affil": "FS Kénitra"
       },
       {
         "name": "Soukaina Ait Haddou",
         "affil": "FS Kénitra"
       },
       {
+        "name": "Aya Amenzou",
+        "affil": "FS Kénitra"
+      },
+      {
         "name": "Nouzha Baki Senhaji",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Anas Fellaki",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Sara Khouidi",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Sara Quiosseh",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Hafsa Habchi",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Asmae Fahma",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Abdessamad El Kaouri",
         "affil": "FS Kénitra"
       },
       {
@@ -745,11 +725,11 @@
         "affil": "FS Kénitra"
       },
       {
-        "name": "Aya Farhane",
+        "name": "Anas Fellaki",
         "affil": "FS Kénitra"
       },
       {
-        "name": "Safae Gamal",
+        "name": "Hafsa Habchi",
         "affil": "FS Kénitra"
       },
       {
@@ -761,19 +741,27 @@
         "affil": "FS Kénitra"
       },
       {
-        "name": "Abdelhafid Kattabi",
+        "name": "Sara Khouidi",
         "affil": "FS Kénitra"
       },
       {
-        "name": "Imane Laherach",
+        "name": "Imane Lharch",
         "affil": "FS Kénitra"
       },
       {
-        "name": "Ayoub Ahmed Naimi",
+        "name": "Wissal Lahrach",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Basma Missbah",
         "affil": "FS Kénitra"
       },
       {
         "name": "Fatima Zahra Qotbi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Sara Quiosseh",
         "affil": "FS Kénitra"
       },
       {
@@ -785,19 +773,27 @@
         "affil": "FS Kénitra"
       },
       {
-        "name": "Basma Missbah",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Wissal Lahrach",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Aya Amenzou",
-        "affil": "FS Kénitra"
-      },
-      {
         "name": "Souleimane Zerouaoui",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Asmae Fahma",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Ayoub Ahmed Naimi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Abdelhafid Kattabi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Aya Farhane",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Safae Gamal",
         "affil": "FS Kénitra"
       }
     ]
