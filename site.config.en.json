@@ -107,7 +107,7 @@
       "count": "scientific"
     },
     {
-      "value": "44",
+      "value": "43",
       "label": "Organizing committee members",
       "count": "organizing"
     }
@@ -633,46 +633,23 @@
         "affil": "FS Kénitra"
       },
       {
-        "name": "Pr. Lalla Aicha Lrhorfi",
-        "affil": "FS Kénitra"
-      },
-      {
         "name": "Pr. Atmane Rochdi",
         "affil": "FS Kénitra"
       },
       {
-        "name": "Dr. Marouane Aouji",
+        "name": "Asmaa El Yamani",
         "affil": "FS Kénitra"
-      },
-      {
-        "name": "Dr. Hassan Bentaleb"
       },
       {
         "name": "Dr. Hasnae Choukri",
         "affil": "UM6P Benguerir"
       },
       {
-        "name": "Dr. Sara Echcheddadi",
+        "name": "Dr. Imane Ouallal",
         "affil": "FS Kénitra"
-      },
-      {
-        "name": "Dr. Abdelkarim El Khatir",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Dr. Achraf Mabrouk",
-        "affil": "ENFI Salé"
       },
       {
         "name": "Dr. Fatine Mouhssine",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Dr. Sanae Nadour",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Dr. Imane Ouallal",
         "affil": "FS Kénitra"
       },
       {
@@ -680,7 +657,31 @@
         "affil": "FS Kénitra"
       },
       {
+        "name": "Dr. Sara Echcheddadi",
+        "affil": "FS Kénitra"
+      },
+      {
         "name": "Dr. Nicerine Ourgha",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Dr. Marouane Aouji",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Dr. Achraf Mabrouk",
+        "affil": "ENFI Salé"
+      },
+      {
+        "name": "Dr. Abdelkarim El Khatir",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Dr. Sanae Nadour",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Dr. Hassan Bentaleb",
         "affil": "FS Kénitra"
       },
       {
@@ -692,11 +693,31 @@
         "affil": "FS Kénitra"
       },
       {
-        "name": "Aya Amenzou",
+        "name": "Nouzha Baki Senhaji",
         "affil": "FS Kénitra"
       },
       {
-        "name": "Nouzha Baki Senhaji",
+        "name": "Anas Fellaki",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Sara Khouidi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Sara Quiosseh",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Hafsa Habchi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Asmae Fahma",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Abdessamad El Kaouri",
         "affil": "FS Kénitra"
       },
       {
@@ -716,15 +737,7 @@
         "affil": "FS Kénitra"
       },
       {
-        "name": "Abdessamad El Kaouri",
-        "affil": "FS Kénitra"
-      },
-      {
         "name": "Mohammed El Ouazkiti",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Asmaa El Yamani",
         "affil": "FS Kénitra"
       },
       {
@@ -732,23 +745,11 @@
         "affil": "FS Kénitra"
       },
       {
-        "name": "Asmae Fahma",
-        "affil": "FS Kénitra"
-      },
-      {
         "name": "Aya Farhane",
         "affil": "FS Kénitra"
       },
       {
-        "name": "Anas Fellaki",
-        "affil": "FS Kénitra"
-      },
-      {
         "name": "Safae Gamal",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Hafsa Habchi",
         "affil": "FS Kénitra"
       },
       {
@@ -760,22 +761,11 @@
         "affil": "FS Kénitra"
       },
       {
-        "name": "Abdelhafid Kattabi"
-      },
-      {
-        "name": "Sara Khouidi",
+        "name": "Abdelhafid Kattabi",
         "affil": "FS Kénitra"
       },
       {
         "name": "Imane Laherach",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Wissal Lahrach",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Basma Missbah",
         "affil": "FS Kénitra"
       },
       {
@@ -787,15 +777,23 @@
         "affil": "FS Kénitra"
       },
       {
-        "name": "Sara Quiosseh",
-        "affil": "FS Kénitra"
-      },
-      {
         "name": "Imad Sami",
         "affil": "FS Kénitra"
       },
       {
         "name": "Youssra Sassi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Basma Missbah",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Wissal Lahrach",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Aya Amenzou",
         "affil": "FS Kénitra"
       },
       {
