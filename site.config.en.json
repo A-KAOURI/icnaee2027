@@ -786,7 +786,7 @@
       "Abstract of 250 to 300 words, in French or English",
       "Structure: Background / Methods / Results / Conclusion",
       "Oral or poster presentation",
-      "Original, unpublished work only"
+      "Original, unpublished work"
     ],
     "templateAvailable": true,
     "templateUrl": "assets/Modele-Resume-ICNAEE-2027.docx"
@@ -813,7 +813,7 @@
     "cfa.dates": "Key dates",
     "cfa.deadlinePrefix": "Deadline: ",
     "cfa.guidelines": "Submission guidelines",
-    "cfa.intro": "We invite researchers, academics and practitioners to submit abstracts for oral or poster presentation. Share your work with an international audience at the heart of agro-bio-energy innovation.",
+    "cfa.intro": "We invite researchers, academics and practitioners to submit abstracts for oral or poster presentation.",
     "cfa.label": "Submissions",
     "cfa.submit": "Submit your abstract",
     "cfa.template": "Download the abstract/paper template",

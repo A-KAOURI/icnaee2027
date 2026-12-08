@@ -786,7 +786,7 @@
       "Résumé de 250 à 300 mots, en français ou en anglais",
       "Structure : Contexte / Méthodes / Résultats / Conclusion",
       "Présentation orale ou poster",
-      "Travaux originaux et non publiés uniquement"
+      "Travaux originaux et non publiés"
     ],
     "templateAvailable": true,
     "templateUrl": "assets/Modele-Resume-ICNAEE-2027.docx"
@@ -813,7 +813,7 @@
     "cfa.dates": "Dates clés",
     "cfa.deadlinePrefix": "Date limite : ",
     "cfa.guidelines": "Modalités de soumission",
-    "cfa.intro": "Nous invitons chercheurs, universitaires et praticiens à soumettre leurs résumés pour une présentation orale ou par affiche. Partagez vos travaux avec une audience internationale au cœur de l'innovation agro-bio-énergétique.",
+    "cfa.intro": "Nous invitons chercheurs, universitaires et praticiens à soumettre leurs résumés pour une présentation orale ou par affiche.",
     "cfa.label": "Soumissions",
     "cfa.submit": "Soumettre votre résumé",
     "cfa.template": "Télécharger le modèle de résumé/article",
@@ -897,7 +897,7 @@
     "reg.incCoffee": "Pauses-café et déjeuners",
     "reg.incProceedings": "Actes du congrès",
     "reg.incSessions": "Accès aux sessions et ateliers",
-    "reg.intro": "Choisissez votre catégorie d'inscription, réglez vos frais de participation et rejoignez la communauté scientifique du Nexus AgroBiosciences, Énergie et Environnement les 7 et 8 avril 2027 à Kénitra.",
+    "reg.intro": "Choisissez votre catégorie d'inscription, réglez vos frais de participation et rejoignez la communauté scientifique du Nexus AgroBiosciences, Énergie et Environnement<br>7 et 8 avril 2027 à Kénitra.",
     "reg.late": "Inscription tardive",
     "reg.mailBtn": "S'inscrire par e-mail",
     "reg.mailto": "mailto:icnaee27@uit.ac.ma?subject=Inscription%20ICNAEE%E2%80%9927",

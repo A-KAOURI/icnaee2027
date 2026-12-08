@@ -448,6 +448,9 @@
     #partners { background: var(--bg); padding: 48px 48px; }
     .partners-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
     .partners-logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px 64px; margin-top: 26px; }
+    /* host university alone on the first row, partners on the row below */
+    .partners-host { display: flex; justify-content: center; margin-top: 26px; }
+    .partners-host + .partners-logos { margin-top: 32px; }
     .partner-logo { display: block; mix-blend-mode: multiply; }
     .partner-logo-uit { height: 96px; aspect-ratio: 2.25 / 1; object-fit: cover; object-position: 50% 40%; }
     .partner-logo-um6p { height: 88px; width: auto; }
@@ -984,7 +987,7 @@
         <div class="section-label reveal" data-i18n="cfa.label">Soumissions</div>
         <h2 class="section-title reveal stagger-1" data-i18n-html="cfa.title">Appel à <em>communications</em></h2>
         <p class="cfa-intro reveal stagger-2" data-i18n="cfa.intro">
-          Nous invitons chercheurs, universitaires et praticiens à soumettre leurs résumés pour une présentation orale ou par affiche. Partagez vos travaux avec une audience internationale au cœur de l'innovation agro-bio-énergétique.
+          Nous invitons chercheurs, universitaires et praticiens à soumettre leurs résumés pour une présentation orale ou par affiche.
         </p>
         <div class="deadline-pill reveal stagger-3" id="deadline-pill">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
@@ -1009,7 +1012,7 @@
           <li>Résumé de 250 à 300 mots, en français ou en anglais</li>
           <li>Structure : Contexte / Méthodes / Résultats / Conclusion</li>
           <li>Présentation orale ou poster</li>
-          <li>Travaux originaux et non publiés uniquement</li>
+          <li>Travaux originaux et non publiés</li>
         </ul>
         <a class="template-note" id="template-note" data-i18n="cfa.template" href="assets/Modele-Resume-ICNAEE-2027.docx">Télécharger le modèle de résumé/article</a>
       </div>
@@ -1132,8 +1135,12 @@
 <section id="partners">
   <div class="partners-inner">
     <div class="section-label reveal" style="justify-content:center" data-i18n="sponsors.label">Partenaires &amp; institutions</div>
-    <div class="partners-logos reveal stagger-1">
+    <div class="partners-host reveal stagger-1">
       <img class="partner-logo partner-logo-uit" src="assets/Logos/uit_logo.webp" alt="Université Ibn Tofaïl" data-i18n-attr="alt:logo.uit" loading="lazy">
+    </div>
+    <div class="partners-logos reveal stagger-2">
+      <img class="partner-logo partner-logo-um6p" src="assets/Logos/um6p.svg" alt="Université Mohammed VI Polytechnique (UM6P)" data-i18n-attr="alt:logo.um6p" loading="lazy">
+      <!-- placeholder: duplicate of the UM6P logo until the other partner logos arrive -->
       <img class="partner-logo partner-logo-um6p" src="assets/Logos/um6p.svg" alt="Université Mohammed VI Polytechnique (UM6P)" data-i18n-attr="alt:logo.um6p" loading="lazy">
     </div>
   </div>
