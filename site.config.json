@@ -103,11 +103,13 @@
     },
     {
       "value": "77",
-      "label": "Membres du comité scientifique"
+      "label": "Membres du comité scientifique",
+      "count": "scientific"
     },
     {
-      "value": "31",
-      "label": "Membres du comité d'organisation"
+      "value": "44",
+      "label": "Membres du comité d'organisation",
+      "count": "organizing"
     }
   ],
   "objectives": [
@@ -138,7 +140,7 @@
       "themes": [
         "AgroPhysiologie & Écophysiologie : adaptation des plantes et des cultures aux stress abiotiques (sécheresse, salinité, stress thermiques).",
         "AgroBiotechnologies & Amélioration : cultures in vitro, biotechnologies vertes et édition génomique pour la résilience végétale.",
-        "Écologie des sols & Microbiomes : pédologie, biodiversité édaphique, interactions sol-plante-atmosphère et cycles biogéochimiques (C, N, P).",
+        "Écologie des sols & Microbiomes : pédologie, biodiversité édaphique, interactions sol-plante-atmosphère et cycles biogéochimiques.",
         "Gestion des Écosystèmes & Agroécologie : solutions fondées sur la nature, services écosystémiques et conservation de la biodiversité."
       ],
       "accent": "verdant"
@@ -266,7 +268,8 @@
     "CNESTEN": "Centre National de l'Énergie, des Sciences et des Techniques Nucléaires",
     "FMP Kénitra": "Faculté de Médecine et de Pharmacie, Université Ibn Tofail, Kénitra",
     "FS El Jadida": "Faculté des Sciences, Université Chouaïb Doukkali, El Jadida",
-    "Univ. Nouadhibou, Mauritanie": "Vice-président de l'Université de Nouadhibou, Mauritanie"
+    "Univ. Nouadhibou, Mauritanie": "Vice-président de l'Université de Nouadhibou, Mauritanie",
+    "CRMEF Kénitra": "Centre Régional des Métiers de l'Éducation et de la Formation, Kénitra"
   },
   "_committeeHelp": "Comité d'honneur, présidence du congrès (chairs : 'tag' = intitulé affiché sur la carte), puis comité scientifique et comité d'organisation (carrousels paginés). Les premiers membres du comité scientifique s'affichent sur la première page du carrousel. Chaque membre : { \"name\": \"Nom\", \"affil\": \"Sigle\", \"role\": \"Fonction\", \"photo\": \"assets/photo.jpg\" } ; 'affil', 'role' et 'photo' sont facultatifs. Le comité scientifique est découpé en groupes : chaque groupe a un « label » (sous-titre affiché) et une liste « members », affichée dans l’ordre du fichier Excel ; un seul carrousel, dont les pages ne mélangent jamais les groupes, et le sous-titre suit la page affichée.",
   "committee": {
@@ -392,10 +395,6 @@
           },
           {
             "name": "Pr. Malika Kili",
-            "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Naoual Leqraa",
             "affil": "FS Kénitra"
           },
           {
@@ -637,16 +636,15 @@
         "affil": "FS Kénitra"
       },
       {
-        "name": "Pr. Abdelaziz Mridekh",
-        "affil": "FS Kénitra"
-      },
-      {
         "name": "Pr. Atmane Rochdi",
         "affil": "FS Kénitra"
       },
       {
         "name": "Dr. Marouane Aouji",
         "affil": "FS Kénitra"
+      },
+      {
+        "name": "Dr. Hassan Bentaleb"
       },
       {
         "name": "Dr. Hasnae Choukri",
@@ -657,7 +655,19 @@
         "affil": "FS Kénitra"
       },
       {
+        "name": "Dr. Abdelkarim El Khatir",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Dr. Achraf Mabrouk",
+        "affil": "ENFI Salé"
+      },
+      {
         "name": "Dr. Fatine Mouhssine",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Dr. Sanae Nadour",
         "affil": "FS Kénitra"
       },
       {
@@ -669,15 +679,19 @@
         "affil": "FS Kénitra"
       },
       {
-        "name": "Dr. Sanae Nadour",
-        "affil": "FS Kénitra"
-      },
-      {
         "name": "Dr. Nicerine Ourgha",
         "affil": "FS Kénitra"
       },
       {
+        "name": "Dr. Mostafa Slim",
+        "affil": "CRMEF Kénitra"
+      },
+      {
         "name": "Soukaina Ait Haddou",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Aya Amenzou",
         "affil": "FS Kénitra"
       },
       {
@@ -693,7 +707,7 @@
         "affil": "FS Kénitra"
       },
       {
-        "name": "Asmaa El Yamani",
+        "name": "Chaimae Elbetioui",
         "affil": "FS Kénitra"
       },
       {
@@ -701,11 +715,35 @@
         "affil": "FS Kénitra"
       },
       {
-        "name": "Abdessamad Elkaouri",
+        "name": "Abdessamad El Kaouri",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Mohammed El Ouazkiti",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Asmaa El Yamani",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Nour El Houda Fahid",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Asmae Fahma",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Aya Farhane",
         "affil": "FS Kénitra"
       },
       {
         "name": "Anas Fellaki",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Safae Gamal",
         "affil": "FS Kénitra"
       },
       {
@@ -717,6 +755,13 @@
         "affil": "FS Kénitra"
       },
       {
+        "name": "Imane Karkach",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Abdelhafid Kattabi"
+      },
+      {
         "name": "Sara Khouidi",
         "affil": "FS Kénitra"
       },
@@ -725,11 +770,15 @@
         "affil": "FS Kénitra"
       },
       {
-        "name": "Ayoub Ahmed Naimi",
+        "name": "Wissal Lahrach",
         "affil": "FS Kénitra"
       },
       {
-        "name": "Rekia Qibou",
+        "name": "Basma Missbah",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Ayoub Ahmed Naimi",
         "affil": "FS Kénitra"
       },
       {
@@ -749,7 +798,7 @@
         "affil": "FS Kénitra"
       },
       {
-        "name": "Mohammed Ouazkiti",
+        "name": "Souleimane Zerouaoui",
         "affil": "FS Kénitra"
       }
     ]
@@ -787,7 +836,7 @@
       "Travaux originaux et non publiés"
     ],
     "templateAvailable": true,
-    "templateUrl": "assets/Modele-Resume-ICNAEE-2027.docx"
+    "templateUrl": "assets/ICNAEE27%20Abstract%20template.docx"
   },
   "_uiHelp": "Textes fixes de l'interface (menus, titres, boutons, pied de page, page d'inscription). Chaque clé correspond à un attribut data-i18n de index.html ou inscription.html. La version anglaise se trouve dans site.config.en.json, avec les mêmes clés.",
   "_lang": "fr",
@@ -820,12 +869,9 @@
     "com.honor": "Comité d'honneur",
     "com.label": "Organisation",
     "com.org": "Comité d'organisation",
-    "com.orgNext": "Membres suivants — comité d'organisation",
-    "com.orgPrev": "Membres précédents — comité d'organisation",
     "com.sci": "Comité scientifique",
-    "com.sciNext": "Membres suivants — comité scientifique",
-    "com.sciPrev": "Membres précédents — comité scientifique",
     "com.title": "Comités",
+    "com.unlessNoted": "sauf mention contraire",
     "footer.address": "Université Ibn Tofail, Faculté des Sciences<br>Campus Universitaire, 14000 Kénitra, Maroc",
     "footer.contact": "Contact",
     "footer.contactLink": "Contact",
@@ -891,10 +937,8 @@
     "reg.eyebrow": "Participer",
     "reg.failed": "Échec",
     "reg.h1": "Inscription <em>ICNAEE’27</em>",
+    "reg.inPerson": "Présentiel",
     "reg.how": "Comment s'inscrire",
-    "reg.incCoffee": "Pauses-café et déjeuners",
-    "reg.incProceedings": "Actes du congrès",
-    "reg.incSessions": "Accès aux sessions et ateliers",
     "reg.intro": "Choisissez votre catégorie d'inscription, réglez vos frais de participation et rejoignez la communauté scientifique du Nexus AgroBiosciences, Énergie et Environnement<br>7 et 8 avril 2027 à Kénitra.",
     "reg.late": "Inscription tardive",
     "reg.mailBtn": "S'inscrire par e-mail",

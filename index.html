@@ -217,15 +217,14 @@
       display: flex; align-items: center; justify-content: center; gap: clamp(12px, 1.4vw, 20px); margin: 0 0 clamp(16px, 3vh, 30px);
       /* Nudged right of centre. A relative offset, not a transform: a transform would isolate the row
          and break the logos' multiply blend over the photo. */
-      position: relative; left: clamp(32px, 7vw, 130px);
+      position: relative; left: clamp(8px, 2.5vw, 48px);
     }
     /* The fade runs on each logo, not the row: an animated opacity on the row would isolate it
        and the multiply blend would no longer reach the photo, leaving white boxes. */
-    .hero-logo, .hero-logos-sep { opacity: 0; animation: fadeUp 0.9s 0.1s var(--ease-out-expo) forwards; }
+    .hero-logo { opacity: 0; animation: fadeUp 0.9s 0.1s var(--ease-out-expo) forwards; }
     .hero-logo { display: block; height: var(--logo-h); mix-blend-mode: multiply; }
     .hero-logo-uit { aspect-ratio: 2.25 / 1; object-fit: cover; object-position: 50% 40%; }
     .hero-logo-lab { aspect-ratio: 1; object-fit: contain; }
-    .hero-logos-sep { width: 1px; height: calc(var(--logo-h) * 0.7); background: var(--green-pale); }
 
 
     .hero-title {
@@ -396,7 +395,7 @@
     .guidelines-box ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
     .guidelines-box li { font-size: 0.875rem; color: var(--text-mid); line-height: 1.5; padding-left: 18px; position: relative; }
     .guidelines-box li::before { content: '—'; position: absolute; left: 0; color: var(--teal); }
-    .template-note { display: inline-block; font-size: 0.76rem; color: var(--teal-dark); font-weight: 600; padding-top: 14px; border-top: 1px solid var(--teal-pale); transition: color 0.2s; }
+    .template-note { display: inline-flex; align-items: center; gap: 8px; font-size: 0.76rem; color: var(--teal-dark); font-weight: 600; padding-top: 14px; border-top: 1px solid var(--teal-pale); transition: color 0.2s; }
     .template-note:hover { color: var(--teal); }
     .deadline-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--green-deep); color: var(--gold-light); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; padding: 8px 16px; border-radius: 30px; margin-bottom: 20px; }
 
@@ -540,15 +539,6 @@
       text-align: center; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
       color: var(--teal-dark); margin: 40px 0 20px; position: relative; z-index: 1;
     }
-    /* Sub-groups of the scientific committee: serif title between two short rules */
-    .committee-subgroup-label {
-      display: flex; align-items: center; justify-content: center; gap: 14px;
-      font-family: var(--font-display); font-style: italic; font-size: 1.15rem; font-weight: 500;
-      color: var(--text-dark); margin: 30px 0 8px; position: relative; z-index: 1; text-align: center; padding: 0 20px;
-    }
-    .committee-subgroup-label::before, .committee-subgroup-label::after { content: ''; flex: 0 0 34px; height: 1px; background: var(--teal-pale); }
-    .committee-subgroup-label { margin-top: 0; min-height: 1.6em; transition: opacity 0.22s, transform 0.22s; }
-    .committee-subgroup-label.switching { opacity: 0; transform: translateY(-4px); }
 
     .honor-grid { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; padding: 0 48px; position: relative; z-index: 1; margin-bottom: 12px; }
     .honor-card { width: 190px; text-align: center; background: var(--bg); border-radius: 18px; padding: 26px 16px 20px; border: 1px solid var(--green-pale); box-shadow: 0 2px 14px rgba(8,51,68,0.08); transition: transform 0.25s, box-shadow 0.25s; }
@@ -559,31 +549,28 @@
     .honor-card.chair-card { width: 232px; border-top: 3px solid var(--gold-light); }
     .chair-tag { display: inline-block; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.16em; line-height: 1.5; text-transform: uppercase; color: var(--earth); background: var(--gold-pale); border-radius: 20px; padding: 4px 11px; margin-bottom: 12px; }
 
-    /* Paged committee slider: arrows on the sides, each click swaps a full screen of people */
-    .committee-slider { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 0 48px; position: relative; z-index: 1; }
-    .carousel-wrapper { overflow: hidden; user-select: none; padding: 10px 0 6px; touch-action: pan-y; scrollbar-width: none; }
-    .carousel-wrapper::-webkit-scrollbar { display: none; }
-    .carousel-track { display: flex; gap: 28px; transition: transform 0.75s var(--ease-in-out); will-change: transform; }
-    .committee-nav { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--teal-pale); display: flex; align-items: center; justify-content: center; color: var(--text-dark); box-shadow: 0 2px 10px rgba(8,51,68,0.08); transition: background .2s, border-color .2s, color .2s, transform .2s; }
-    .committee-nav:hover { background: var(--teal); border-color: var(--teal); color: #fff; transform: scale(1.06); }
-    .committee-nav:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
-    .committee-pager { text-align: center; margin-top: 14px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; color: var(--text-soft); position: relative; z-index: 1; font-variant-numeric: tabular-nums; }
-    .committee-pager b { color: var(--teal-dark); font-weight: 700; }
-    .committee-card { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; width: 150px; }
-    .committee-avatar {
-      width: 78px; height: 78px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-display); font-size: 1.45rem; color: var(--white);
-      margin-bottom: 12px;
-      border: 3px solid rgba(255,255,255,0.75);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.06);
-      transition: transform 0.25s, box-shadow 0.25s;
-      overflow: hidden;
+    /* Committee lists: one panel per group, names flowing down columns */
+    .committee-lists { max-width: 1120px; margin: 0 auto; padding: 0 48px; display: flex; flex-direction: column; gap: 22px; position: relative; z-index: 1; }
+    .committee-panel {
+      background: rgba(255,255,255,0.82); border: 1px solid var(--teal-pale); border-radius: 20px;
+      padding: 26px 34px 24px; box-shadow: 0 4px 22px rgba(8,51,68,0.06);
     }
-    .committee-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-    .committee-card:hover .committee-avatar { transform: scale(1.1); box-shadow: 0 8px 28px rgba(0,0,0,0.18), 0 0 0 2px var(--teal-pale); }
-    .committee-name { font-size: 0.78rem; font-weight: 600; color: var(--text-dark); line-height: 1.3; }
-    .committee-card .affil-abbr, .honor-card .affil-abbr { margin-top: 7px; }
+    .committee-panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 18px; padding-bottom: 14px; margin-bottom: 8px; border-bottom: 1px solid var(--teal-pale); }
+    .committee-panel-title { font-family: var(--font-display); font-style: italic; font-size: 1.2rem; font-weight: 500; color: var(--text-dark); }
+    .committee-panel-title .count { font-family: var(--font-body); font-style: normal; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; color: var(--teal); background: var(--teal-wash, #ecfeff); border-radius: 20px; padding: 2px 9px; margin-left: 10px; vertical-align: 3px; }
+    .committee-panel-note { font-size: 0.74rem; color: var(--text-soft); display: inline-flex; align-items: center; gap: 7px; }
+    .member-list { list-style: none; columns: 3; column-gap: 40px; column-rule: 1px solid rgba(8,145,178,0.10); }
+    .member-list li {
+      break-inside: avoid; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+      padding: 8px 0; font-size: 0.86rem; color: var(--text-dark); line-height: 1.35;
+    }
+    .member-list li + li { border-top: 1px dashed rgba(8,145,178,0.14); }
+    .member-name { font-weight: 600; }
+    .member-name .ttl { font-weight: 500; color: var(--text-soft); margin-right: 3px; }
+    .member-list .affil-abbr { font-size: 0.6rem; padding: 2px 8px; }
+    .honor-card .affil-abbr { margin-top: 7px; }
+    @media (max-width: 960px) { .member-list { columns: 2; } }
+    @media (max-width: 560px) { .member-list { columns: 1; } }
 
     /* ── Affiliation chips + styled hover box ── */
     .affil-abbr {
@@ -760,10 +747,8 @@
       #committee { padding-left: 0; padding-right: 0; }
       .committee-header { padding: 0 20px 8px; }
       .honor-grid { padding: 0 20px; }
-      .committee-slider { padding: 0 10px; gap: 8px; }
-      .committee-nav { width: 38px; height: 38px; }
-      .carousel-track { gap: 14px; }
-      .committee-card { width: 124px; }
+      .committee-lists { padding: 0 16px; }
+      .committee-panel { padding: 20px 20px 18px; }
       .speakers-grid { --cols: 2; }
       .footer-top { grid-template-columns: 1fr; gap: 28px; }
       .footer-contact-row { flex-direction: column; align-items: flex-start; gap: 14px; }
@@ -859,9 +844,8 @@
 
   <div class="hero-content">
     <div class="hero-logos">
-      <img class="hero-logo hero-logo-lab" src="assets/Logos/Lab_RN2D.webp" alt="Laboratoire RN2D — Ressources Naturelles &amp; Développement Durable" data-i18n-attr="alt:logo.lab">
-      <span class="hero-logos-sep" aria-hidden="true"></span>
       <img class="hero-logo hero-logo-uit" src="assets/Logos/uit_logo.webp" alt="Université Ibn Tofaïl" data-i18n-attr="alt:logo.uit">
+      <img class="hero-logo hero-logo-lab" src="assets/Logos/Lab_RN2D.webp" alt="Laboratoire RN2D — Ressources Naturelles &amp; Développement Durable" data-i18n-attr="alt:logo.lab">
     </div>
     <h1 class="hero-title">ICNAEE<em>’27</em></h1>
     <p class="hero-fullname" id="hero-fullname">Congrès International sur le Nexus AgroBiosciences, Énergie et Environnement</p>
@@ -918,8 +902,8 @@
   <div class="stats-strip reveal">
     <div class="stat-item"><span class="stat-num" id="stat-val-0">4</span><span class="stat-label" id="stat-lbl-0">Axes thématiques</span></div>
     <div class="stat-item"><span class="stat-num" id="stat-val-1">2</span><span class="stat-label" id="stat-lbl-1">Jours de congrès</span></div>
-    <div class="stat-item"><span class="stat-num" id="stat-val-2">71</span><span class="stat-label" id="stat-lbl-2">Comité scientifique</span></div>
-    <div class="stat-item"><span class="stat-num" id="stat-val-3">24</span><span class="stat-label" id="stat-lbl-3">Comité d'organisation</span></div>
+    <div class="stat-item"><span class="stat-num" id="stat-val-2">77</span><span class="stat-label" id="stat-lbl-2">Comité scientifique</span></div>
+    <div class="stat-item"><span class="stat-num" id="stat-val-3">44</span><span class="stat-label" id="stat-lbl-3">Comité d'organisation</span></div>
   </div>
   <div class="about-inner">
     <div>
@@ -1011,7 +995,7 @@
           <li>Présentation orale ou poster</li>
           <li>Travaux originaux et non publiés</li>
         </ul>
-        <a class="template-note" id="template-note" data-i18n="cfa.template" href="assets/Modele-Resume-ICNAEE-2027.docx">Télécharger le modèle de résumé/article</a>
+        <a class="template-note" id="template-note" href="assets/ICNAEE27%20Abstract%20template.docx" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="cfa.template">Télécharger le modèle de résumé/article</span></a>
       </div>
     </div>
     <div class="timeline-wrapper">
@@ -1106,26 +1090,11 @@
   <div class="honor-grid" id="chair-grid"></div>
 
   <div class="committee-group-label reveal" data-i18n="com.sci">Comité scientifique</div>
-  <!-- One carousel; pages are cut per group (Ibn Tofail / international / other national) and this subtitle follows the page shown -->
-  <h3 class="committee-subgroup-label reveal" id="sci-subgroup" aria-live="polite"></h3>
-  <div class="committee-slider">
-    <button type="button" class="committee-nav" id="sci-prev" aria-label="Membres précédents — comité scientifique" data-i18n-attr="aria-label:com.sciPrev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
-    <div class="carousel-wrapper" id="sci-wrapper">
-      <div class="carousel-track" id="sci-track"></div>
-    </div>
-    <button type="button" class="committee-nav" id="sci-next" aria-label="Membres suivants — comité scientifique" data-i18n-attr="aria-label:com.sciNext"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
-  </div>
-  <div class="committee-pager" id="sci-pager" aria-live="polite"></div>
+  <!-- One panel per group (Ibn Tofail / international / other national), names in columns -->
+  <div class="committee-lists" id="sci-lists"></div>
 
   <div class="committee-group-label reveal" data-i18n="com.org">Comité d'organisation</div>
-  <div class="committee-slider">
-    <button type="button" class="committee-nav" id="org-prev" aria-label="Membres précédents — comité d'organisation" data-i18n-attr="aria-label:com.orgPrev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
-    <div class="carousel-wrapper" id="org-wrapper">
-      <div class="carousel-track" id="org-track"></div>
-    </div>
-    <button type="button" class="committee-nav" id="org-next" aria-label="Membres suivants — comité d'organisation" data-i18n-attr="aria-label:com.orgNext"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
-  </div>
-  <div class="committee-pager" id="org-pager" aria-live="polite"></div>
+  <div class="committee-lists" id="org-lists"></div>
 </section>
 
 <!-- ══ PARTNERS ══ -->
@@ -1451,7 +1420,12 @@
     cfg.stats.forEach((s, i) => {
       const v = document.getElementById('stat-val-' + i);
       const l = document.getElementById('stat-lbl-' + i);
-      if (v) v.textContent = s.value;
+      /* committee counts follow the member lists, so they stay right when members change */
+      const com = cfg.committee || {};
+      let val = s.value;
+      if (s.count === 'scientific') val = (com.scientific || []).reduce((n, g) => n + (Array.isArray(g.members) ? g.members.length : 1), 0);
+      else if (s.count === 'organizing') val = (com.organizing || []).length;
+      if (v) v.textContent = val;
       if (l) l.textContent = s.label;
     });
   }
@@ -1676,123 +1650,53 @@
   if (chairs.length) chairs.forEach((m, i) => chairGrid.appendChild(honorCard(m, i + 1, 'chair-card', m.tag)));
   else { chairGrid.previousElementSibling.remove(); chairGrid.remove(); }
 
-  /* ── Committee: scientific & organizing — paged sliders.
-        Each arrow click moves by one full "page" (every card currently visible),
-        wrapping around at both ends; a swipe on touch screens does the same. ── */
-  /* groups: [{ label, members }]. Pages are cut per group, so a page only ever holds one
-     group's people; labelEl (optional) shows the label of the page on screen. */
-  function buildSlider(key, groups, labelEl) {
-    const wrap  = document.getElementById(key + '-wrapper');
-    const track = document.getElementById(key + '-track');
-    const prev  = document.getElementById(key + '-prev');
-    const next  = document.getElementById(key + '-next');
-    const pager = document.getElementById(key + '-pager');
-    groups = groups.filter(g => g.members && g.members.length);
-    if (!wrap || !track || !groups.length) return;
-
-    /* global index of each member, so avatar colours stay stable across re-layouts */
-    let n = 0;
-    groups.forEach(g => { g.start = n; n += g.members.length; });
-
-    function makeCard(m, idx) {
-      const div = document.createElement('div');
-      div.className = 'committee-card';
-      const name = memberName(m), photo = memberPhoto(m), color = colorOf(idx);
-      div.innerHTML =
-        `<div class="committee-avatar" style="background:${avatarBg(photo, color)}">${avatarInnerHTML(name, photo, color)}</div>` +
-        `<div class="committee-name">${name}</div>` +
-        affilHTML(memberAffil(m));
-      return div;
-    }
-
-    let pages = [], page = 0, viewW = 0, shownLabel = null;
-
-    function layout() {
-      /* the member at the start of the current page stays on screen after a resize */
-      const keep = pages[page] ? pages[page].first : 0;
-      track.style.gap = '';
-      track.innerHTML = '';
-      const probe = makeCard(groups[0].members[0], 0);
-      track.appendChild(probe);
-      const cardW = probe.offsetWidth || 150;
-      const GAP = parseFloat(getComputedStyle(track).columnGap) || 28;
-      const slider = wrap.parentElement, cs = getComputedStyle(slider);
-      const avail = slider.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
-                  - prev.offsetWidth - next.offsetWidth - 2 * (parseFloat(cs.columnGap) || 0);
-      const longest = Math.max(...groups.map(g => g.members.length));
-      const perPage = Math.max(1, Math.min(longest, Math.floor((avail + GAP) / (cardW + GAP))));
-      /* the viewport fits whole cards only, so nobody is cut in half at the edges */
-      viewW = perPage * cardW + (perPage - 1) * GAP;
-      wrap.style.width = viewW + 'px';
-
-      pages = [];
-      groups.forEach((g, gi) => {
-        for (let s = 0; s < g.members.length; s += perPage)
-          pages.push({ gi, first: g.start + s, items: g.members.slice(s, s + perPage) });
-      });
-      track.innerHTML = '';
-      track.style.gap = '0px';
-      pages.forEach(p => {
-        const pg = document.createElement('div');
-        pg.className = 'committee-page';
-        pg.style.cssText = `flex:0 0 ${viewW}px;display:flex;justify-content:center;gap:${GAP}px`;
-        p.items.forEach((m, j) => pg.appendChild(makeCard(m, p.first + j)));
-        track.appendChild(pg);
-      });
-      const hide = pages.length <= 1;
-      prev.style.visibility = next.style.visibility = pager.style.visibility = hide ? 'hidden' : '';
-      let target = pages.findIndex((p, i) => keep >= p.first && keep < p.first + p.items.length);
-      go(target < 0 ? 0 : target, true);
-    }
-
-    function go(p, instant) {
-      page = ((p % pages.length) + pages.length) % pages.length;
-      if (instant) track.style.transition = 'none';
-      track.style.transform = 'translateX(' + (-page * viewW) + 'px)';
-      if (instant) { void track.offsetWidth; track.style.transition = ''; }
-      const g = groups[pages[page].gi];
-      /* pager counts within the current group: "02 / 05" */
-      const inGroup = pages.filter(x => x.gi === pages[page].gi);
-      const pos = inGroup.indexOf(pages[page]);
-      pager.innerHTML = '<b>' + String(pos + 1).padStart(2, '0') + '</b> / ' + String(inGroup.length).padStart(2, '0');
-      if (labelEl && g.label !== shownLabel) {
-        shownLabel = g.label;
-        if (instant) labelEl.textContent = g.label;
-        else {
-          labelEl.classList.add('switching');
-          setTimeout(() => { labelEl.textContent = g.label; labelEl.classList.remove('switching'); }, 220);
-        }
-      }
-      hideTip();
-    }
-    prev.addEventListener('click', () => go(page - 1));
-    next.addEventListener('click', () => go(page + 1));
-
-    let sx = null, sy = 0;
-    wrap.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-    wrap.addEventListener('touchend', e => {
-      if (sx === null) return;
-      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-      sx = null;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(page + (dx < 0 ? 1 : -1));
-    }, { passive: true });
-
-    let rt;
-    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
-    layout();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-  }
-
+  /* ── Committee: scientific & organizing — lists in columns.
+        Members are written in reading order; CSS columns fill top to bottom, then the next column.
+        When most of a group shares one affiliation, it is stated once in the panel head
+        and only the exceptions carry a chip. ── */
   const committee = cfg.committee || {};
 
-  /* Scientific committee: one carousel over a list of { label, members } groups; the subtitle
-     follows the page on screen. A plain list of members (older config) is one untitled group. */
+  function memberLI(m, common) {
+    const name = memberName(m);
+    const t = name.match(/^(Pr\.|Dr\.)\s+(.*)$/);
+    const affil = memberAffil(m);
+    const li = document.createElement('li');
+    li.innerHTML = '<span class="member-name">' + (t ? '<span class="ttl">' + t[1] + '</span>' + t[2] : name) + '</span>' +
+      (affil && affil !== common ? affilHTML(affil) : '');
+    return li;
+  }
+
+  function buildLists(containerId, groups) {
+    const box = document.getElementById(containerId);
+    if (!box) return;
+    groups.filter(g => g.members && g.members.length).forEach(g => {
+      /* the shared affiliation, if at least 60% of the group has it */
+      const tally = {};
+      g.members.forEach(m => { const a = memberAffil(m); if (a) tally[a] = (tally[a] || 0) + 1; });
+      const top = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0];
+      const common = top && g.members.length >= 4 && tally[top] / g.members.length >= 0.6 ? top : null;
+
+      const panel = document.createElement('div');
+      panel.className = 'committee-panel reveal';
+      const head = document.createElement('div');
+      head.className = 'committee-panel-head';
+      head.innerHTML =
+        (g.label ? '<div class="committee-panel-title">' + g.label + '<span class="count">' + g.members.length + '</span></div>' : '') +
+        (common ? '<div class="committee-panel-note">' + affilHTML(common) + '<span>' + (UI['com.unlessNoted'] || '') + '</span></div>' : '');
+      if (head.innerHTML) panel.appendChild(head);
+      const ul = document.createElement('ul');
+      ul.className = 'member-list';
+      g.members.forEach(m => ul.appendChild(memberLI(m, common)));
+      panel.appendChild(ul);
+      box.appendChild(panel);
+    });
+  }
+
+  /* A plain list of members (older config) is one untitled group. */
   const sciRaw = committee.scientific || [];
   const sciGroups = sciRaw.length && sciRaw[0] && Array.isArray(sciRaw[0].members) ? sciRaw : [{ label: '', members: sciRaw }];
-  const sciLabel = document.getElementById('sci-subgroup');
-  if (!sciGroups.some(g => g.label)) sciLabel.remove();
-  buildSlider('sci', sciGroups, sciGroups.some(g => g.label) ? sciLabel : null);
-  buildSlider('org', [{ label: '', members: committee.organizing || [] }]);
+  buildLists('sci-lists', sciGroups);
+  buildLists('org-lists', [{ label: '', members: committee.organizing || [] }]);
 
   /* ── Nav scrolled shadow ── */
   const nav = document.getElementById('main-nav');
