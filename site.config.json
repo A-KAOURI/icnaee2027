@@ -2,7 +2,7 @@
   "_help": "Modifiez ce fichier pour mettre à jour le contenu du site. Aucune connaissance HTML requise.",
   "event": {
     "name": "ICNAEE’27",
-    "fullName": "Congrès International sur le Nexus AgroBiosciences, Énergie et Environnement",
+    "fullName": "Congrès International sur le Nexus AgroBiosciences, Energie et Environnement",
     "tagline": "Gestion intégrée et durable des ressources naturelles",
     "displayDates": "7 et 8 avril 2027",
     "startDate": "2027-04-07",
@@ -18,7 +18,7 @@
     ]
   },
   "about": {
-    "description": "Le Congrès International sur le Nexus AgroBiosciences, Énergie et Environnement (ICNAEE’27) est une plateforme scientifique internationale et transdisciplinaire dédiée aux échanges de connaissances et à l'avancement de la recherche au service du développement durable. Il fédère des expertises pluridisciplinaires autour de champs scientifiques complémentaires et vise à renforcer les collaborations interdisciplinaires, à encourager les partenariats académiques et socio-économiques, et à promouvoir le développement de solutions innovantes et durables face aux grands défis contemporains, notamment la sécurité alimentaire, la valorisation durable des ressources naturelles, la préservation de la biodiversité, la transition énergétique et la résilience des écosystèmes."
+    "description": "Le Congrès International sur le Nexus AgroBiosciences, Energie et Environnement (ICNAEE’27) est une plateforme scientifique internationale et transdisciplinaire dédiée aux échanges de connaissances et à l'avancement de la recherche au service du développement durable. Il fédère des expertises pluridisciplinaires autour de champs scientifiques complémentaires et vise à renforcer les collaborations interdisciplinaires, à encourager les partenariats académiques et socio-économiques, et à promouvoir le développement de solutions innovantes et durables face aux grands défis contemporains, notamment la sécurité alimentaire, la valorisation durable des ressources naturelles, la préservation de la biodiversité, la transition énergétique et la résilience des écosystèmes."
   },
   "_phaseHelp": "Définissez 'phase' sur l'une des valeurs suivantes : pre-submission | submission-open | under-review | registration | live | concluded",
   "phase": "submission-open",
@@ -185,7 +185,7 @@
       "accent": "teal"
     }
   ],
-  "_speakersHelp": "Ordre identique au flyer. Ajoutez 'photo' avec un chemin comme 'assets/ma-photo.jpg' pour afficher une vraie photo à la place des initiales. Laissez vide ('') pour revenir aux initiales.",
+  "_speakersHelp": "Ordre identique au flyer. Ajoutez 'photo' avec un chemin comme 'assets/Photos/web/nom.webp' pour afficher une vraie photo à la place des initiales. Laissez vide ('') pour revenir aux initiales.",
   "speakers": [
     {
       "name": "Pr. Aziz Aziz",
@@ -196,7 +196,7 @@
         "#1a9644",
         "#0d5c2e"
       ],
-      "photo": ""
+      "photo": "assets/Photos/web/aziz-aziz.webp"
     },
     {
       "name": "Pr. Moez Amri",
@@ -207,7 +207,7 @@
         "#d97706",
         "#92400e"
       ],
-      "photo": ""
+      "photo": "assets/Photos/web/moez-amri.webp"
     },
     {
       "name": "Pr. Abdelaziz Mridekh",
@@ -218,7 +218,7 @@
         "#0e7490",
         "#059669"
       ],
-      "photo": ""
+      "photo": "assets/Photos/web/abdelaziz-mridekh.webp"
     },
     {
       "name": "Pr. Noamane Taarji",
@@ -229,7 +229,7 @@
         "#0891b2",
         "#083344"
       ],
-      "photo": ""
+      "photo": "assets/Photos/web/noamane-taarji.webp"
     }
   ],
   "_affiliationsHelp": "Glossaire des sigles. Chaque membre indique 'affil' avec l'un de ces sigles : le sigle s'affiche sous le nom et l'intitulé complet apparaît au survol. Un texte absent du glossaire s'affiche tel quel, sans info-bulle.",
@@ -805,15 +805,18 @@
     "INRAE France",
     "Université Mohammed VI Polytechnique"
   ],
+  "_programmeHelp": "Programme : mettez 'pdfAvailable' à true pour activer le bouton de téléchargement (fichier : 'pdfUrl'). À false, le bouton affiche « Bientôt disponible ».",
   "programme": {
-    "pdfUrl": "",
+    "pdfAvailable": false,
+    "pdfUrl": "assets/Downloadables/programme.pdf",
     "pdfNote": "Le programme détaillé du congrès est disponible au téléchargement.",
-    "flyerUrl": "assets/flyer_fr.pdf"
+    "flyerUrl": "assets/Downloadables/flyer_fr.pdf"
   },
   "workshop": {
     "title": "L’analyse bibliométrique assistée par l’IA : utilisation de VOSviewer et Claude.ai",
     "host": "Pr. Anis Moumen",
-    "affiliation": "ENSA Kénitra"
+    "affiliation": "ENSA Kénitra",
+    "photo": "assets/Photos/web/anis-moumen.webp"
   },
   "registration": {
     "pageUrl": "inscription.html",
@@ -831,7 +834,7 @@
       "Travaux originaux et non publiés"
     ],
     "templateAvailable": true,
-    "templateUrl": "assets/ICNAEE27%20Abstract%20template.docx"
+    "templateUrl": "assets/Downloadables/ICNAEE27%20Abstract%20template.docx"
   },
   "_uiHelp": "Textes fixes de l'interface (menus, titres, boutons, pied de page, page d'inscription). Chaque clé correspond à un attribut data-i18n de index.html ou inscription.html. La version anglaise se trouve dans site.config.en.json, avec les mêmes clés.",
   "_lang": "fr",
@@ -934,7 +937,7 @@
     "reg.h1": "Inscription <em>ICNAEE’27</em>",
     "reg.inPerson": "Présentiel",
     "reg.how": "Comment s'inscrire",
-    "reg.intro": "Choisissez votre catégorie d'inscription, réglez vos frais de participation et rejoignez la communauté scientifique du Nexus AgroBiosciences, Énergie et Environnement<br>7 et 8 avril 2027 à Kénitra.",
+    "reg.intro": "Choisissez votre catégorie d'inscription, réglez vos frais de participation et rejoignez la communauté scientifique du Nexus AgroBiosciences, Energie et Environnement<br>7 et 8 avril 2027 à Kénitra.",
     "reg.late": "Inscription tardive",
     "reg.mailBtn": "S'inscrire par e-mail",
     "reg.mailto": "mailto:icnaee27@uit.ac.ma?subject=Inscription%20ICNAEE%E2%80%9927",

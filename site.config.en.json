@@ -2,7 +2,7 @@
   "_help": "English version of the site content. Edit this file to update the English text; site.config.json holds the French version with the same structure.",
   "event": {
     "name": "ICNAEE’27",
-    "fullName": "International Congress on the Nexus between AgroBiosciences, Energy and Environment",
+    "fullName": "International Congress on the Nexus AgroBiosciences, Energy and Environment",
     "tagline": "Integrated and sustainable natural resources management",
     "displayDates": "April 7–8, 2027",
     "startDate": "2027-04-07",
@@ -18,7 +18,7 @@
     ]
   },
   "about": {
-    "description": "The International Congress on the Nexus between AgroBiosciences, Energy and Environment (ICNAEE’27) is an international, transdisciplinary scientific platform dedicated to the exchange of knowledge and the advancement of research in support of sustainable development. It brings together multidisciplinary expertise across complementary scientific fields, and aims to strengthen interdisciplinary collaboration, foster academic and socio-economic partnerships, and promote the development of innovative, sustainable solutions to major contemporary challenges, including food security, sustainable valorization of natural resources, biodiversity conservation, the energy transition, and ecosystem resilience."
+    "description": "The International Congress on the Nexus AgroBiosciences, Energy and Environment (ICNAEE’27) is an international, transdisciplinary scientific platform dedicated to the exchange of knowledge and the advancement of research in support of sustainable development. It brings together multidisciplinary expertise across complementary scientific fields, and aims to strengthen interdisciplinary collaboration, foster academic and socio-economic partnerships, and promote the development of innovative, sustainable solutions to major contemporary challenges, including food security, sustainable valorization of natural resources, biodiversity conservation, the energy transition, and ecosystem resilience."
   },
   "_phaseHelp": "Set 'phase' to one of: pre-submission | submission-open | under-review | registration | live | concluded",
   "phase": "submission-open",
@@ -65,7 +65,7 @@
   "_bannerHelp": "Set visible to true/false to show or hide the announcement banner.",
   "banner": {
     "visible": false,
-    "message": "Submit your abstract now for ICNAEE’27.",
+    "message": "Deadline has been postponed to xx month 2027",
     "linkText": "Learn more",
     "linkUrl": "#inscription"
   },
@@ -185,7 +185,7 @@
       "accent": "teal"
     }
   ],
-  "_speakersHelp": "Same order as the flyer. Add 'photo' with a path such as 'assets/my-photo.jpg' to show a real photo instead of initials; leave it empty ('') to show initials.",
+  "_speakersHelp": "Same order as the flyer. Add 'photo' with a path such as 'assets/Photos/web/name.webp' to show a real photo instead of initials; leave it empty ('') to show initials.",
   "speakers": [
     {
       "name": "Pr. Aziz Aziz",
@@ -196,7 +196,7 @@
         "#1a9644",
         "#0d5c2e"
       ],
-      "photo": ""
+      "photo": "assets/Photos/web/aziz-aziz.webp"
     },
     {
       "name": "Pr. Moez Amri",
@@ -207,7 +207,7 @@
         "#d97706",
         "#92400e"
       ],
-      "photo": ""
+      "photo": "assets/Photos/web/moez-amri.webp"
     },
     {
       "name": "Pr. Abdelaziz Mridekh",
@@ -218,7 +218,7 @@
         "#0e7490",
         "#059669"
       ],
-      "photo": ""
+      "photo": "assets/Photos/web/abdelaziz-mridekh.webp"
     },
     {
       "name": "Pr. Noamane Taarji",
@@ -229,7 +229,7 @@
         "#0891b2",
         "#083344"
       ],
-      "photo": ""
+      "photo": "assets/Photos/web/noamane-taarji.webp"
     }
   ],
   "_affiliationsHelp": "Glossary of abbreviations. Each member's 'affil' uses one of these: the abbreviation is shown under the name and the full name appears on hover. Text that is not in the glossary is shown as is, with no tooltip.",
@@ -805,15 +805,18 @@
     "INRAE France",
     "Mohammed VI Polytechnic University"
   ],
+  "_programmeHelp": "Programme: set 'pdfAvailable' to true to enable the download button (file: 'pdfUrl'). While false, the button shows “Coming soon”.",
   "programme": {
-    "pdfUrl": "",
+    "pdfAvailable": false,
+    "pdfUrl": "assets/Downloadables/programme.pdf",
     "pdfNote": "The detailed congress programme is available for download.",
-    "flyerUrl": "assets/flyer_en.pdf"
+    "flyerUrl": "assets/Downloadables/flyer_en.pdf"
   },
   "workshop": {
     "title": "AI-assisted bibliometric analysis: using VOSviewer and Claude.ai",
     "host": "Pr. Anis Moumen",
-    "affiliation": "ENSA Kénitra"
+    "affiliation": "ENSA Kénitra",
+    "photo": "assets/Photos/web/anis-moumen.webp"
   },
   "registration": {
     "pageUrl": "inscription.html",
@@ -831,7 +834,7 @@
       "Original, unpublished work"
     ],
     "templateAvailable": true,
-    "templateUrl": "assets/ICNAEE27%20Abstract%20template.docx"
+    "templateUrl": "assets/Downloadables/ICNAEE27%20Abstract%20template.docx"
   },
   "_uiHelp": "Fixed interface text (menus, headings, buttons, footer, registration page). Each key matches a data-i18n attribute in index.html or inscription.html. The French version is in site.config.json, with the same keys.",
   "_lang": "en",
@@ -934,7 +937,7 @@
     "reg.h1": "Registration <em>ICNAEE’27</em>",
     "reg.inPerson": "In person",
     "reg.how": "How to register",
-    "reg.intro": "Choose your registration category, pay your participation fees and join the scientific community of the Nexus between AgroBiosciences, Energy and Environment on April 7–8, 2027 in Kenitra.",
+    "reg.intro": "Choose your registration category, pay your participation fees and join the scientific community of the Nexus AgroBiosciences, Energy and Environment<br>April 7–8, 2027 in Kenitra.",
     "reg.late": "Late registration",
     "reg.mailBtn": "Register by e-mail",
     "reg.mailto": "mailto:icnaee27@uit.ac.ma?subject=ICNAEE%E2%80%9927%20Registration",

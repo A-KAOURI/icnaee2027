@@ -864,7 +864,7 @@
       </div>
       <h1 class="hero-title">ICNAEE<em>’27</em></h1>
     </div>
-    <p class="hero-fullname" id="hero-fullname">Congrès International sur le Nexus AgroBiosciences, Énergie et Environnement</p>
+    <p class="hero-fullname" id="hero-fullname">Congrès International sur le Nexus AgroBiosciences, Energie et Environnement</p>
     <p class="hero-tagline" id="hero-tagline">« Gestion intégrée et durable des ressources naturelles »</p>
     <div class="hero-meta">
       <span class="hero-meta-item">
@@ -926,7 +926,7 @@
       <div class="section-label reveal" data-i18n="about.label">À propos de l'événement</div>
       <h2 class="section-title reveal stagger-1" data-i18n-html="about.title">À propos de l'<em>ICNAEE’27</em></h2>
       <p class="about-text reveal stagger-2" id="about-p1">
-        Le Congrès International sur le Nexus AgroBiosciences, Énergie et Environnement (ICNAEE’27) est une plateforme scientifique internationale et transdisciplinaire dédiée aux échanges de connaissances et à l'avancement de la recherche au service du développement durable. Il fédère des expertises pluridisciplinaires autour de champs scientifiques complémentaires et vise à renforcer les collaborations interdisciplinaires, à encourager les partenariats académiques et socio-économiques, et à promouvoir le développement de solutions innovantes et durables face aux grands défis contemporains, notamment la sécurité alimentaire, la valorisation durable des ressources naturelles, la préservation de la biodiversité, la transition énergétique et la résilience des écosystèmes.
+        Le Congrès International sur le Nexus AgroBiosciences, Energie et Environnement (ICNAEE’27) est une plateforme scientifique internationale et transdisciplinaire dédiée aux échanges de connaissances et à l'avancement de la recherche au service du développement durable. Il fédère des expertises pluridisciplinaires autour de champs scientifiques complémentaires et vise à renforcer les collaborations interdisciplinaires, à encourager les partenariats académiques et socio-économiques, et à promouvoir le développement de solutions innovantes et durables face aux grands défis contemporains, notamment la sécurité alimentaire, la valorisation durable des ressources naturelles, la préservation de la biodiversité, la transition énergétique et la résilience des écosystèmes.
       </p>
     </div>
     <div>
@@ -1011,7 +1011,7 @@
           <li>Présentation orale ou poster</li>
           <li>Travaux originaux et non publiés</li>
         </ul>
-        <a class="template-note" id="template-note" href="assets/ICNAEE27%20Abstract%20template.docx" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="cfa.template">Télécharger le modèle de résumé/article</span></a>
+        <a class="template-note" id="template-note" href="assets/Downloadables/ICNAEE27%20Abstract%20template.docx" download><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-i18n="cfa.template">Télécharger le modèle de résumé/article</span></a>
       </div>
     </div>
     <div class="timeline-wrapper">
@@ -1045,7 +1045,7 @@
         <div class="programme-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
         <h3 class="programme-card-title" data-i18n="prog.flyerTitle">Affiche du congrès</h3>
         <p class="programme-note" data-i18n="prog.flyerNote">Téléchargez l'affiche officielle de l'ICNAEE’27.</p>
-        <a href="assets/flyer_fr.pdf" class="btn btn-primary" id="programme-flyer-btn" download>
+        <a href="assets/Downloadables/flyer_fr.pdf" class="btn btn-primary" id="programme-flyer-btn" download>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12-4-4m4 4 4-4M3 21h18"/></svg>
           <span data-i18n="prog.flyerBtn">Télécharger l'affiche</span>
         </a>
@@ -1477,23 +1477,28 @@
   }
 
   /* ── Programme ── */
-  /* Left: programme PDF, disabled until programme.pdfUrl is set. Right: flyer in the page's language. */
+  /* Left: programme PDF, shown as "coming soon" until programme.pdfAvailable is true in the config.
+     Right: flyer in the page's language. */
   const prog = cfg.programme || {};
   const pdfBtn = document.getElementById('programme-pdf-btn');
-  if (pdfBtn && prog.pdfUrl) {
+  if (pdfBtn && prog.pdfAvailable && prog.pdfUrl) {
     pdfBtn.href = prog.pdfUrl; pdfBtn.setAttribute('download', ''); pdfBtn.removeAttribute('aria-disabled');
     document.getElementById('programme-pdf-label').textContent = tr('prog.pdfBtn', 'Télécharger le programme');
     if (prog.pdfNote) document.getElementById('programme-note').textContent = prog.pdfNote;
   }
   const flyerBtn = document.getElementById('programme-flyer-btn');
-  if (flyerBtn) flyerBtn.href = prog.flyerUrl || (LANG === 'en' ? 'assets/flyer_en.pdf' : 'assets/flyer_fr.pdf');
+  if (flyerBtn) flyerBtn.href = prog.flyerUrl || (LANG === 'en' ? 'assets/Downloadables/flyer_en.pdf' : 'assets/Downloadables/flyer_fr.pdf');
 
   /* ── Workshop ── */
   const ws = cfg.workshop;
   if (ws) {
     const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
     set('workshop-title', ws.title); set('workshop-host', ws.host); set('workshop-affil', ws.affiliation);
-    set('workshop-avatar', ws.initials || (ws.host ? initialsOf(ws.host) : ''));
+    const wsAvatar = document.getElementById('workshop-avatar');
+    if (wsAvatar && ws.photo) {
+      wsAvatar.innerHTML = '<img src="' + ws.photo + '" alt="' + escAttr(ws.host || '') + '">';
+      wsAvatar.style.background = '#e8e8e8';
+    } else set('workshop-avatar', ws.initials || (ws.host ? initialsOf(ws.host) : ''));
   }
 
   /* ── Inscription ── */
