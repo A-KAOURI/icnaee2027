@@ -155,7 +155,7 @@
   <div class="hero">
     <div class="eyebrow" data-i18n="reg.eyebrow">Participer</div>
     <h1 data-i18n-html="reg.h1">Inscription <em>ICNAEE’27</em></h1>
-    <p data-i18n-html="reg.intro">Choisissez votre catégorie d'inscription, réglez vos frais de participation et rejoignez la communauté scientifique du Nexus AgroBiosciences, Energie et Environnement<br>7 et 8 avril 2027 à Kénitra.</p>
+    <p data-i18n-html="reg.intro">Choisissez votre catégorie d'inscription, réglez vos frais de participation et rejoignez la communauté scientifique AgroBiosciences – Énergie et Environnement<br>7 et 8 avril 2027 à Kénitra.</p>
   </div>
 
   <main>
@@ -295,7 +295,7 @@
       });
       var UI = {};
       try {
-        var r = await fetch(LANG === 'en' ? './site.config.en.json' : './site.config.json');
+        var r = await fetch(LANG === 'en' ? './site.config.en.json' : './site.config.fr.json');
         if (r.ok) UI = (await r.json()).ui || {};
       } catch (e) {}
       var tr = function (k, fb) { return UI[k] != null ? UI[k] : fb; };

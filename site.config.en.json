@@ -1,8 +1,8 @@
 {
-  "_help": "English version of the site content. Edit this file to update the English text; site.config.json holds the French version with the same structure.",
+  "_help": "English version of the site content. Edit this file to update the English text; site.config.fr.json holds the French version with the same structure.",
   "event": {
     "name": "ICNAEE’27",
-    "fullName": "International Congress on the Nexus AgroBiosciences, Energy and Environment",
+    "fullName": "International Congress on AgroBiosciences – Energy and Environment",
     "tagline": "Integrated and sustainable natural resources management",
     "displayDates": "April 7–8, 2027",
     "startDate": "2027-04-07",
@@ -18,7 +18,7 @@
     ]
   },
   "about": {
-    "description": "The International Congress on the Nexus AgroBiosciences, Energy and Environment (ICNAEE’27) is an international, transdisciplinary scientific platform dedicated to the exchange of knowledge and the advancement of research in support of sustainable development. It brings together multidisciplinary expertise across complementary scientific fields, and aims to strengthen interdisciplinary collaboration, foster academic and socio-economic partnerships, and promote the development of innovative, sustainable solutions to major contemporary challenges, including food security, sustainable valorization of natural resources, biodiversity conservation, the energy transition, and ecosystem resilience."
+    "description": "The International Congress on AgroBiosciences – Energy and Environment (ICNAEE’27) is an international, transdisciplinary scientific platform dedicated to the exchange of knowledge and the advancement of research in support of sustainable development. It brings together multidisciplinary expertise across complementary scientific fields, and aims to strengthen interdisciplinary collaboration, foster academic and socio-economic partnerships, and promote the development of innovative, sustainable solutions to major contemporary challenges, including food security, sustainable valorization of natural resources, biodiversity conservation, the energy transition, and ecosystem resilience."
   },
   "_phaseHelp": "Set 'phase' to one of: pre-submission | submission-open | under-review | registration | live | concluded",
   "phase": "submission-open",
@@ -296,7 +296,7 @@
         "affil": "FS Kénitra"
       },
       {
-        "tag": "Organizing Committee",
+        "tag": "Organizing Committee Chair",
         "name": "Asmaa El Yamani",
         "affil": "FS Kénitra"
       }
@@ -312,10 +312,6 @@
           },
           {
             "name": "Pr. Atmane Rochdi",
-            "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Youssef Aboussaleh",
             "affil": "FS Kénitra"
           },
           {
@@ -416,6 +412,10 @@
           },
           {
             "name": "Pr. Abdellah Zinedine",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Youssef Aboussaleh",
             "affil": "FS Kénitra"
           },
           {
@@ -836,7 +836,7 @@
     "templateAvailable": true,
     "templateUrl": "assets/Downloadables/ICNAEE27%20Abstract%20template.docx"
   },
-  "_uiHelp": "Fixed interface text (menus, headings, buttons, footer, registration page). Each key matches a data-i18n attribute in index.html or inscription.html. The French version is in site.config.json, with the same keys.",
+  "_uiHelp": "Fixed interface text (menus, headings, buttons, footer, registration page). Each key matches a data-i18n attribute in index.html or inscription.html. The French version is in site.config.fr.json, with the same keys.",
   "_lang": "en",
   "ui": {
     "about.label": "About the event",
@@ -937,7 +937,7 @@
     "reg.h1": "Registration <em>ICNAEE’27</em>",
     "reg.inPerson": "In person",
     "reg.how": "How to register",
-    "reg.intro": "Choose your registration category, pay your participation fees and join the scientific community of the Nexus AgroBiosciences, Energy and Environment<br>April 7–8, 2027 in Kenitra.",
+    "reg.intro": "Choose your registration category, pay your participation fees and join the scientific community of AgroBiosciences – Energy and Environment<br>April 7–8, 2027 in Kenitra.",
     "reg.late": "Late registration",
     "reg.mailBtn": "Register by e-mail",
     "reg.mailto": "mailto:icnaee27@uit.ac.ma?subject=ICNAEE%E2%80%9927%20Registration",

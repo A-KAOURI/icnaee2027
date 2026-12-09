@@ -2,7 +2,7 @@
   "_help": "Modifiez ce fichier pour mettre à jour le contenu du site. Aucune connaissance HTML requise.",
   "event": {
     "name": "ICNAEE’27",
-    "fullName": "Congrès International sur le Nexus AgroBiosciences, Energie et Environnement",
+    "fullName": "Congrès International sur AgroBiosciences – Énergie et Environnement",
     "tagline": "Gestion intégrée et durable des ressources naturelles",
     "displayDates": "7 et 8 avril 2027",
     "startDate": "2027-04-07",
@@ -18,7 +18,7 @@
     ]
   },
   "about": {
-    "description": "Le Congrès International sur le Nexus AgroBiosciences, Energie et Environnement (ICNAEE’27) est une plateforme scientifique internationale et transdisciplinaire dédiée aux échanges de connaissances et à l'avancement de la recherche au service du développement durable. Il fédère des expertises pluridisciplinaires autour de champs scientifiques complémentaires et vise à renforcer les collaborations interdisciplinaires, à encourager les partenariats académiques et socio-économiques, et à promouvoir le développement de solutions innovantes et durables face aux grands défis contemporains, notamment la sécurité alimentaire, la valorisation durable des ressources naturelles, la préservation de la biodiversité, la transition énergétique et la résilience des écosystèmes."
+    "description": "Le Congrès International sur AgroBiosciences – Énergie et Environnement (ICNAEE’27) est une plateforme scientifique internationale et transdisciplinaire dédiée aux échanges de connaissances et à l'avancement de la recherche au service du développement durable. Il fédère des expertises pluridisciplinaires autour de champs scientifiques complémentaires et vise à renforcer les collaborations interdisciplinaires, à encourager les partenariats académiques et socio-économiques, et à promouvoir le développement de solutions innovantes et durables face aux grands défis contemporains, notamment la sécurité alimentaire, la valorisation durable des ressources naturelles, la préservation de la biodiversité, la transition énergétique et la résilience des écosystèmes."
   },
   "_phaseHelp": "Définissez 'phase' sur l'une des valeurs suivantes : pre-submission | submission-open | under-review | registration | live | concluded",
   "phase": "submission-open",
@@ -296,7 +296,7 @@
         "affil": "FS Kénitra"
       },
       {
-        "tag": "Comité d'organisation",
+        "tag": "Présidente du comité d'organisation",
         "name": "Asmaa El Yamani",
         "affil": "FS Kénitra"
       }
@@ -312,10 +312,6 @@
           },
           {
             "name": "Pr. Atmane Rochdi",
-            "affil": "FS Kénitra"
-          },
-          {
-            "name": "Pr. Youssef Aboussaleh",
             "affil": "FS Kénitra"
           },
           {
@@ -416,6 +412,10 @@
           },
           {
             "name": "Pr. Abdellah Zinedine",
+            "affil": "FS Kénitra"
+          },
+          {
+            "name": "Pr. Youssef Aboussaleh",
             "affil": "FS Kénitra"
           },
           {
@@ -937,7 +937,7 @@
     "reg.h1": "Inscription <em>ICNAEE’27</em>",
     "reg.inPerson": "Présentiel",
     "reg.how": "Comment s'inscrire",
-    "reg.intro": "Choisissez votre catégorie d'inscription, réglez vos frais de participation et rejoignez la communauté scientifique du Nexus AgroBiosciences, Energie et Environnement<br>7 et 8 avril 2027 à Kénitra.",
+    "reg.intro": "Choisissez votre catégorie d'inscription, réglez vos frais de participation et rejoignez la communauté scientifique AgroBiosciences – Énergie et Environnement<br>7 et 8 avril 2027 à Kénitra.",
     "reg.late": "Inscription tardive",
     "reg.mailBtn": "S'inscrire par e-mail",
     "reg.mailto": "mailto:icnaee27@uit.ac.ma?subject=Inscription%20ICNAEE%E2%80%9927",
