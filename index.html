@@ -209,27 +209,42 @@
     /* Text sits in the open sky on the left of the banner; the globe fills the right */
     .hero-content { position: relative; z-index: 2; width: min(50vw, 640px); }
 
-    /* UIT + Lab RN2D logos side by side, same height.
-       Both sources have white backgrounds, multiply-blended away over the photo.
-       The UIT file is a square with wide white margins, so it is cropped to its artwork. */
+    /* Brand block, laid out like the flyer: UIT, Faculty of Science and Lab RN2D logos in one row,
+       spread across exactly the width of the ICNAEE'27 title below them.
+       Everything is sized from the title's font size, so the proportions hold at every width. */
+    .hero-brand { --title-fs: clamp(2.8rem, min(8vw, 11vh), 6rem); display: inline-block; max-width: 100%; }
     .hero-logos {
-      --logo-h: clamp(64px, min(7.6vw, 11.5vh), 110px);
-      display: flex; align-items: center; justify-content: center; gap: clamp(12px, 1.4vw, 20px); margin: 0 0 clamp(16px, 3vh, 30px);
-      /* Nudged right of centre. A relative offset, not a transform: a transform would isolate the row
-         and break the logos' multiply blend over the photo. */
-      position: relative; left: calc(clamp(8px, 2.5vw, 48px) - 50px);
+      --logo-h: calc(var(--title-fs) * 0.88);
+      --pad: calc(var(--title-fs) * 0.06);
+      /* width 0 + min-width 100%: the row takes the title's width instead of widening the block */
+      width: 0; min-width: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 0 0 clamp(14px, 2.6vh, 26px);
     }
-    /* The fade runs on each logo, not the row: an animated opacity on the row would isolate it
-       and the multiply blend would no longer reach the photo, leaving white boxes. */
-    .hero-logo { opacity: 0; animation: fadeUp 0.9s 0.1s var(--ease-out-expo) forwards; }
-    .hero-logo { display: block; height: var(--logo-h); mix-blend-mode: multiply; }
-    .hero-logo-uit { aspect-ratio: 2.25 / 1; object-fit: cover; object-position: 50% 40%; }
-    .hero-logo-lab { aspect-ratio: 1; object-fit: contain; }
+    /* The fade runs on each logo, not on the row */
+    .hero-logo { flex: none; opacity: 0; animation: fadeUp 0.9s 0.1s var(--ease-out-expo) forwards; }
+    .hero-logo:nth-child(2) { animation-delay: 0.18s; }
+    .hero-logo:nth-child(3) { animation-delay: 0.26s; }
+    /* UIT and FSK sit on white rounded cards, as on the flyer */
+    .hero-logo-card {
+      height: var(--logo-h); padding: var(--pad); box-sizing: border-box;
+      background: #fff; border-radius: calc(var(--title-fs) * 0.14);
+      box-shadow: 0 6px 22px rgba(8,51,68,0.14), 0 1px 3px rgba(8,51,68,0.08);
+    }
+    .hero-logo-card img { display: block; height: 100%; width: auto; }
+    /* the UIT file is a square with wide white margins: crop to its artwork */
+    .hero-logo-uit img { aspect-ratio: 2.25 / 1; object-fit: cover; object-position: 50% 40%; }
+    /* the lab logo is already round: a circular badge with the same shadow */
+    .hero-logo-lab {
+      display: block; height: calc(var(--logo-h) * 1.08); aspect-ratio: 1; object-fit: cover;
+      border-radius: 50%; background: #fff;
+      box-shadow: 0 6px 22px rgba(8,51,68,0.14), 0 1px 3px rgba(8,51,68,0.08);
+    }
 
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.8rem, min(8vw, 11vh), 6rem);
+      font-size: var(--title-fs, clamp(2.8rem, min(8vw, 11vh), 6rem));
       font-weight: 300; line-height: 0.95; color: var(--text-dark); letter-spacing: -0.01em;
       margin-bottom: 12px;
       opacity: 0; animation: fadeUp 1s 0.35s var(--ease-out-expo) forwards;
@@ -733,7 +748,6 @@
     @media (max-width: 768px) {
       #about, #call-for-authors, #speakers, #venue, #axes, #programme, #workshop, #partners, #inscription { padding-left: 20px; padding-right: 20px; }
       .programme-split { grid-template-columns: 1fr; gap: 18px; }
-      .hero-logos { left: 0; }
       .workshop-card { grid-template-columns: 1fr; gap: 22px; padding: 30px 22px; text-align: center; }
       .partners-logos { gap: 24px 40px; }
       .partner-logo-uit { height: 76px; }
@@ -842,11 +856,14 @@
   </svg>
 
   <div class="hero-content">
-    <div class="hero-logos">
-      <img class="hero-logo hero-logo-uit" src="assets/Logos/uit_logo.webp" alt="Université Ibn Tofaïl" data-i18n-attr="alt:logo.uit">
-      <img class="hero-logo hero-logo-lab" src="assets/Logos/Lab_RN2D.webp" alt="Laboratoire RN2D — Ressources Naturelles &amp; Développement Durable" data-i18n-attr="alt:logo.lab">
+    <div class="hero-brand">
+      <div class="hero-logos">
+        <span class="hero-logo hero-logo-card hero-logo-uit"><img src="assets/Logos/uit_logo.webp" alt="Université Ibn Tofaïl" data-i18n-attr="alt:logo.uit"></span>
+        <span class="hero-logo hero-logo-card hero-logo-fsk"><img src="assets/Logos/fsk.webp" alt="Faculté des Sciences — Université Ibn Tofaïl" data-i18n-attr="alt:logo.fsk"></span>
+        <img class="hero-logo hero-logo-lab" src="assets/Logos/Lab_RN2D.webp" alt="Laboratoire RN2D — Ressources Naturelles &amp; Développement Durable" data-i18n-attr="alt:logo.lab">
+      </div>
+      <h1 class="hero-title">ICNAEE<em>’27</em></h1>
     </div>
-    <h1 class="hero-title">ICNAEE<em>’27</em></h1>
     <p class="hero-fullname" id="hero-fullname">Congrès International sur le Nexus AgroBiosciences, Énergie et Environnement</p>
     <p class="hero-tagline" id="hero-tagline">« Gestion intégrée et durable des ressources naturelles »</p>
     <div class="hero-meta">

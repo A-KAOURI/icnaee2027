@@ -637,6 +637,30 @@
         "affil": "FS Kénitra"
       },
       {
+        "name": "Dr. Moussa Ouhaddach",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Dr. Sara Echcheddadi",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Dr. Imane Ouallal",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Dr. Fatine Mouhssine",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Dr. Nicerine Ourgha",
+        "affil": "FS Kénitra"
+      },
+      {
+        "name": "Dr. Marouane Aouji",
+        "affil": "FS Kénitra"
+      },
+      {
         "name": "Dr. Achraf Mabrouk",
         "affil": "ENFI Salé"
       },
@@ -653,39 +677,11 @@
         "affil": "ISPITS Rabat"
       },
       {
-        "name": "Dr. Fatine Mouhssine",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Dr. Imane Ouallal",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Dr. Sara Echcheddadi",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Dr. Moussa Ouhaddach",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Dr. Nicerine Ourgha",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Dr. Marouane Aouji",
-        "affil": "FS Kénitra"
-      },
-      {
         "name": "Dr. Abdelkarim El Khatir",
         "affil": "FS Kénitra"
       },
       {
         "name": "Dr. Hassan Bentaleb",
-        "affil": "FS Kénitra"
-      },
-      {
-        "name": "Abdessamad El Kaouri",
         "affil": "FS Kénitra"
       },
       {
@@ -795,6 +791,10 @@
       {
         "name": "Safae Gamal",
         "affil": "FS Kénitra"
+      },
+      {
+        "name": "Abdessamad El Kaouri",
+        "affil": "FS Kénitra"
       }
     ]
   },
@@ -880,6 +880,7 @@
     "ins.btn": "Go to the registration page",
     "ins.label": "Take part",
     "ins.title": "Registration",
+    "logo.fsk": "Faculty of Science — Ibn Tofail University",
     "logo.lab": "RN2D Laboratory — Natural Resources & Sustainable Development",
     "logo.uit": "Ibn Tofail University",
     "logo.um6p": "Mohammed VI Polytechnic University (UM6P)",
