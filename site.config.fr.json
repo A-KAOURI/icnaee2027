@@ -78,13 +78,13 @@
     },
     "notificationDate": {
       "label": "Notification d'acceptation",
-      "date": "12 mars 2027",
-      "isoDate": "2027-03-12"
+      "date": "10 mars 2027",
+      "isoDate": "2027-03-10"
     },
     "registrationDeadline": {
       "label": "Inscription à tarif réduit",
-      "date": "Jusqu'au 26 mars 2027",
-      "isoDate": "2027-03-26"
+      "date": "Jusqu'au 20 mars 2027",
+      "isoDate": "2027-03-20"
     },
     "congress": {
       "label": "Dates du congrès",
@@ -940,7 +940,7 @@
     "reg.copyAccountAria": "Copier le numéro de compte",
     "reg.copyAria": "Copier l'adresse e-mail",
     "reg.deadline": "Tarif anticipé",
-    "reg.deadlineVal": "Jusqu'au 26 mars 2027",
+    "reg.deadlineVal": "Jusqu'au 20 mars 2027",
     "reg.early": "Inscription anticipée",
     "reg.eyebrow": "Participer",
     "reg.failed": "Échec",
@@ -963,7 +963,7 @@
     "reg.step2v": "Virement ou espèces",
     "reg.step3": "3. Confirmation",
     "reg.step3v": "Envoi du justificatif par e-mail",
-    "reg.tiersNote": "<strong>Inscription anticipée</strong> : jusqu'au 26 mars 2027 · <strong>Inscription tardive</strong> : à partir du 27 mars 2027.",
+    "reg.tiersNote": "<strong>Inscription anticipée</strong> : jusqu'au 20 mars 2027 · <strong>Inscription tardive</strong> : à partir du 21 mars 2027.",
     "spk.label": "Intervenants",
     "spk.title": "<em>Conférenciers</em>",
     "sponsors.label": "Partenaires & institutions",

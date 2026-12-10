@@ -477,7 +477,7 @@
     .speakers-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
     .speakers-header { margin-bottom: 44px; }
     /* All speakers on one row on desktop (2 cols ≤1024px, 1 col ≤600px) */
-    .speakers-grid { --cols: 5; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+    .speakers-grid { --cols: 4; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
     .speakers-grid > .speaker-card { flex: 0 1 calc((100% - (var(--cols) - 1) * 20px) / var(--cols)); min-width: 0; }
 
     .speaker-card {
@@ -522,6 +522,7 @@
       box-shadow: 0 3px 14px rgba(0,0,0,0.18);
       position: relative; z-index: 1; overflow: hidden;
     }
+    .speaker-body { padding: 0 20px; }
     .speaker-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
     .speaker-name { font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; line-height: 1.3; }
     .speaker-affil { font-size: 0.72rem; color: var(--text-soft); line-height: 1.45; margin-bottom: 12px; }
@@ -723,13 +724,27 @@
     ══════════════════════════════════ */
     .about-text, .objectives-intro, .objective-text, .axe-desc, .axe-themes li,
     .cfa-intro, .guidelines-box li, .programme-note, .inscription-note,
-    .venue-description, .venue-directions span, .speaker-talk, .announcement-text {
+    .venue-description, .venue-directions span, .announcement-text {
       text-align: justify; hyphens: auto; -webkit-hyphens: auto;
     }
     /* Blocks that sit in a centered layout keep their last line centered */
-    .programme-note, .inscription-note, .speaker-talk, .announcement-text { text-align-last: center; }
+    .programme-note, .inscription-note, .announcement-text { text-align-last: center; }
     /* Talk titles are mostly English: avoid French hyphenation rules */
-    .speaker-talk { hyphens: manual; -webkit-hyphens: manual; }
+    .speaker-talk { text-align: center; text-wrap: balance; hyphens: manual; -webkit-hyphens: manual; }
+    @media (min-width: 601px) and (max-width: 1099px) { .speaker-talk { font-size: 1.04rem; } }
+    /* Wide screens: bigger cards and larger, easier-to-read talk titles */
+    @media (min-width: 1100px) {
+      .speakers-inner { max-width: 1320px; }
+      .speakers-grid { gap: 24px; }
+      .speakers-grid > .speaker-card { flex-basis: calc((100% - 3 * 24px) / 4); }
+      .speaker-card { padding-bottom: 30px; }
+      .speaker-card-top { height: 88px; margin-bottom: -46px; }
+      .speaker-body { padding: 0 26px; }
+      .speaker-avatar { width: 92px; height: 92px; }
+      .speaker-name { font-size: 1.15rem; }
+      .speaker-affil { font-size: 0.8rem; margin-bottom: 16px; }
+      .speaker-talk { font-size: 1.18rem; font-weight: 600; line-height: 1.42; padding-top: 16px; text-align: center; }
+    }
 
     /* ══════════════════════════════════
        RESPONSIVE
@@ -740,7 +755,7 @@
       .lang-switch { margin-left: auto; margin-right: 10px; }
     }
     @media (max-width: 1024px) {
-      .speakers-grid { --cols: 3; }
+      .speakers-grid { --cols: 2; max-width: 760px; margin: 0 auto; }
       .timeline { grid-template-columns: 1fr; gap: 22px; }
       .timeline::before { display: none; }
       .timeline-item { flex-direction: row; text-align: left; gap: 14px; }
@@ -1002,7 +1017,7 @@
         </p>
         <div class="deadline-pill reveal stagger-3" id="deadline-pill">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          <span id="deadline-pill-text">Date limite : 15 janvier 2027</span>
+          <span id="deadline-pill-text">Date limite : 1er mars 2027</span>
         </div>
         <a href="mailto:icnaee27@uit.ac.ma" class="btn btn-primary reveal stagger-3" id="submit-btn">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -1032,8 +1047,8 @@
       <div class="timeline-label reveal" data-i18n="cfa.dates">Dates clés</div>
       <div class="timeline">
         <div class="timeline-item reveal stagger-1"><div class="timeline-dot">01</div><div><div class="timeline-date" id="tdate-0">1er mars 2027</div><div class="timeline-event" id="tevent-0">Date limite de soumission</div></div></div>
-        <div class="timeline-item reveal stagger-2"><div class="timeline-dot">02</div><div><div class="timeline-date" id="tdate-1">12 mars 2027</div><div class="timeline-event" id="tevent-1">Notification d'acceptation</div></div></div>
-        <div class="timeline-item reveal stagger-3"><div class="timeline-dot">03</div><div><div class="timeline-date" id="tdate-2">Jusqu'au 26 mars 2027</div><div class="timeline-event" id="tevent-2">Inscription à tarif réduit</div></div></div>
+        <div class="timeline-item reveal stagger-2"><div class="timeline-dot">02</div><div><div class="timeline-date" id="tdate-1">10 mars 2027</div><div class="timeline-event" id="tevent-1">Notification d'acceptation</div></div></div>
+        <div class="timeline-item reveal stagger-3"><div class="timeline-dot">03</div><div><div class="timeline-date" id="tdate-2">Jusqu'au 20 mars 2027</div><div class="timeline-event" id="tevent-2">Inscription à tarif réduit</div></div></div>
         <div class="timeline-item reveal stagger-4"><div class="timeline-dot">★</div><div><div class="timeline-date" id="tdate-3">7–8 avril 2027</div><div class="timeline-event" id="tevent-3">Dates du congrès</div></div></div>
       </div>
     </div>
@@ -1591,7 +1606,7 @@
     card.className = 'speaker-card reveal stagger-' + (i + 1);
     card.innerHTML =
       `<div class="speaker-card-top" style="background:linear-gradient(135deg,${c1},${c2});--streak-a:${glow(c1, 0.55, 0.6)};--streak-b:${glow(c1, 0.3, 0.5)};--streak-c:${glow(c2, 0.65, 0.5)}"></div>` +
-      `<div style="padding:0 20px 0">` +
+      `<div class="speaker-body">` +
         `<div class="speaker-avatar" style="background:${avatarBg}">${avatarInner}</div>` +
         `<div class="speaker-name">${s.name}</div>` +
         `<div class="speaker-affil">${s.title || ''}<br>${affilHTML(s.affiliation)}</div>` +

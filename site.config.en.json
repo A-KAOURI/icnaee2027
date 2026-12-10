@@ -78,13 +78,13 @@
     },
     "notificationDate": {
       "label": "Acceptance notification",
-      "date": "March 12, 2027",
-      "isoDate": "2027-03-12"
+      "date": "March 10, 2027",
+      "isoDate": "2027-03-10"
     },
     "registrationDeadline": {
       "label": "Early bird registration",
-      "date": "Until March 26, 2027",
-      "isoDate": "2027-03-26"
+      "date": "Until March 20, 2027",
+      "isoDate": "2027-03-20"
     },
     "congress": {
       "label": "Congress dates",
@@ -940,7 +940,7 @@
     "reg.copyAccountAria": "Copy the account number",
     "reg.copyAria": "Copy e-mail address",
     "reg.deadline": "Early fee",
-    "reg.deadlineVal": "Until March 26, 2027",
+    "reg.deadlineVal": "Until March 20, 2027",
     "reg.early": "Early registration",
     "reg.eyebrow": "Take part",
     "reg.failed": "Failed",
@@ -963,7 +963,7 @@
     "reg.step2v": "Bank transfer or cash",
     "reg.step3": "3. Confirmation",
     "reg.step3v": "Send proof of payment by e-mail",
-    "reg.tiersNote": "<strong>Early registration</strong>: until March 26, 2027 · <strong>Late registration</strong>: from March 27, 2027.",
+    "reg.tiersNote": "<strong>Early registration</strong>: until March 20, 2027 · <strong>Late registration</strong>: from March 21, 2027.",
     "spk.label": "Speakers",
     "spk.title": "<em>Keynote speakers</em>",
     "sponsors.label": "Partners & institutions",
