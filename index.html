@@ -468,6 +468,7 @@
     .partner-logo { display: block; mix-blend-mode: multiply; }
     .partner-logo-uit { height: 96px; aspect-ratio: 2.25 / 1; object-fit: cover; object-position: 50% 40%; }
     .partner-logo-um6p { height: 88px; width: auto; }
+    .partner-logo-urca { height: 84px; width: auto; }
 
     /* ══════════════════════════════════
        SPEAKERS
@@ -563,6 +564,18 @@
     .honor-role { font-size: 0.74rem; color: var(--text-soft); line-height: 1.45; margin-top: 6px; }
     .honor-card.chair-card { width: 232px; border-top: 3px solid var(--gold-light); }
     .chair-tag { display: inline-block; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.16em; line-height: 1.5; text-transform: uppercase; color: var(--earth); background: var(--gold-pale); border-radius: 20px; padding: 4px 11px; margin-bottom: 12px; }
+    /* Large screens: chair tags on one line ("Organizing Committee Chair" included). Cards keep one
+       fixed width so they line up; a tag that still does not fit (the long French one) gets .wrap
+       from fitChairTags() and wraps inside its card. */
+    @media (min-width: 1100px) {
+      #chair-grid .chair-card { width: 240px; padding-left: 16px; padding-right: 16px; }
+      #chair-grid .chair-tag { white-space: nowrap; letter-spacing: 0.12em; }
+      #chair-grid .chair-tag.wrap { white-space: normal; }
+    }
+    /* Five chairs fit on one row from ~1400px; below that, rows of 3 + 2 rather than 4 + 1 */
+    @media (min-width: 1100px) and (max-width: 1399px) {
+      #chair-grid { max-width: 880px; margin-left: auto; margin-right: auto; }
+    }
 
     /* Committee lists: one panel per group, names flowing down columns */
     .committee-lists { max-width: 1120px; margin: 0 auto; padding: 0 48px; display: flex; flex-direction: column; gap: 22px; position: relative; z-index: 1; }
@@ -752,6 +765,7 @@
       .partners-logos { gap: 24px 40px; }
       .partner-logo-uit { height: 76px; }
       .partner-logo-um6p { height: 70px; }
+      .partner-logo-urca { height: 66px; }
       #speakers { padding-top: 52px; padding-bottom: 52px; }
       #home { background-position: 12% center; padding-right: 20px; }
       .hero-content { width: 100%; }
@@ -1122,8 +1136,7 @@
     </div>
     <div class="partners-logos reveal stagger-2">
       <img class="partner-logo partner-logo-um6p" src="assets/Logos/um6p.svg" alt="Université Mohammed VI Polytechnique (UM6P)" data-i18n-attr="alt:logo.um6p" loading="lazy">
-      <!-- placeholder: duplicate of the UM6P logo until the other partner logos arrive -->
-      <img class="partner-logo partner-logo-um6p" src="assets/Logos/um6p.svg" alt="Université Mohammed VI Polytechnique (UM6P)" data-i18n-attr="alt:logo.um6p" loading="lazy">
+      <img class="partner-logo partner-logo-urca" src="assets/Logos/urca.webp" alt="Université de Reims Champagne-Ardenne (URCA)" data-i18n-attr="alt:logo.urca" loading="lazy">
     </div>
   </div>
 </section>
@@ -1670,6 +1683,20 @@
   const chairGrid = document.getElementById('chair-grid');
   if (chairs.length) chairs.forEach((m, i) => chairGrid.appendChild(honorCard(m, i + 1, 'chair-card', m.tag)));
   else { chairGrid.previousElementSibling.remove(); chairGrid.remove(); }
+  /* keep each chair tag on one line where the card is wide enough; otherwise let it wrap */
+  function fitChairTags() {
+    document.querySelectorAll('#chair-grid .chair-tag').forEach(t => {
+      t.classList.remove('wrap');
+      const card = t.parentElement, cs = getComputedStyle(card);
+      const avail = card.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (t.scrollWidth > avail + 1) t.classList.add('wrap');
+    });
+  }
+  if (chairs.length) {
+    fitChairTags();
+    let ft; window.addEventListener('resize', () => { clearTimeout(ft); ft = setTimeout(fitChairTags, 120); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitChairTags);
+  }
 
   /* ── Committee: scientific & organizing — lists in columns.
         Members are written in reading order; CSS columns fill top to bottom, then the next column.

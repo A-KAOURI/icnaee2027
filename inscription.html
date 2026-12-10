@@ -105,6 +105,17 @@
     .info-row:last-child { border-bottom: none; }
     .info-row .k { color: var(--text-soft); }
     .info-row .v { color: var(--text-dark); font-weight: 600; text-align: right; }
+    /* Payment card: AMACOPE logo beside the title; long values stacked under their label */
+    .pay-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+    .pay-head h3 { margin-bottom: 0; }
+    .pay-logo { height: 78px; width: auto; flex: none; background: #fff; border-radius: 10px; padding: 4px 6px; box-shadow: 0 2px 10px rgba(8,51,68,0.08); }
+    .info-row-stack { flex-direction: column; gap: 4px; }
+    .info-row-stack .v { text-align: left; line-height: 1.45; }
+    .account-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+    .account-no { font-size: 1.02rem; font-weight: 700; color: var(--text-dark); letter-spacing: 0.06em; font-variant-numeric: tabular-nums; user-select: all; }
+    .copy-btn.copy-btn-light { color: var(--teal-dark, var(--teal)); background: #fff; border-color: var(--teal-pale); }
+    .copy-btn.copy-btn-light:hover { background: var(--teal-wash); }
+    .copy-btn.copy-btn-light.copied { color: #fff; background: #059669; border-color: #059669; }
 
     .cta-band {
       background: linear-gradient(90deg, var(--green-deep), var(--green-mid)); border-radius: 22px;
@@ -247,11 +258,22 @@
 
     <div class="payment-section">
       <div class="info-card">
-        <h3 data-i18n="reg.pay">Moyens de paiement</h3>
-        <div class="info-row"><span class="k" data-i18n="reg.beneficiary">Bénéficiaire</span><span class="v" data-i18n="reg.beneficiaryVal">ICNAEE’27 — Université Ibn Tofail</span></div>
-        <div class="info-row"><span class="k" data-i18n="reg.bank">Banque</span><span class="v">Banque Centrale Populaire, Kénitra</span></div>
-        <div class="info-row"><span class="k">RIB</span><span class="v">230 780 0000000000012345 67</span></div>
-        <div class="info-row"><span class="k">IBAN</span><span class="v">MA64 2307 8000 0000 0000 1234 567</span></div>
+        <div class="pay-head">
+          <h3 data-i18n="reg.pay">Mode de paiement</h3>
+          <img class="pay-logo" src="assets/Logos/amacope.webp" alt="AMACOPE — Association Marocaine d’Anticorrosion et Protection de l’Environnement">
+        </div>
+        <div class="info-row info-row-stack"><span class="k" data-i18n="reg.beneficiary">Bénéficiaire</span><span class="v" data-i18n="reg.beneficiaryVal">Association Marocaine d’Anticorrosion et Protection de l’Environnement (AMACOPE)</span></div>
+        <div class="info-row"><span class="k" data-i18n="reg.bank">Banque</span><span class="v" data-i18n="reg.bankVal">BMCE Bank, Kénitra</span></div>
+        <div class="info-row info-row-stack">
+          <span class="k" data-i18n="reg.account">N° de compte</span>
+          <span class="account-line">
+            <span class="account-no" id="account-no">011 330 000 008 200 000 311 390</span>
+            <button type="button" class="copy-btn copy-btn-light" data-copy-from="account-no" data-copied-key="reg.copiedAccount" data-copied-fb="Copié" aria-label="Copier le numéro de compte" data-i18n-attr="aria-label:reg.copyAccountAria">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-i18n="reg.copy">Copier</span>
+            </button>
+          </span>
+        </div>
       </div>
       <div class="info-card">
         <h3 data-i18n="reg.how">Comment s'inscrire</h3>
@@ -272,7 +294,7 @@
       <div>
         <div class="copy-line">
           <span data-i18n-html="reg.addr">Adresse : <strong>icnaee27@uit.ac.ma</strong></span>
-          <button type="button" class="copy-btn" id="copy-mail" aria-label="Copier l'adresse e-mail" data-i18n-attr="aria-label:reg.copyAria">
+          <button type="button" class="copy-btn" id="copy-mail" data-copy="icnaee27@uit.ac.ma" data-copied-key="reg.copied" data-copied-fb="Copiée" aria-label="Copier l'adresse e-mail" data-i18n-attr="aria-label:reg.copyAria">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             <span data-i18n="reg.copy">Copier</span>
           </button>
@@ -308,25 +330,29 @@
       document.querySelectorAll('a.back-link').forEach(function (a) { a.href = 'index.html?lang=' + LANG; });
       document.documentElement.classList.remove('i18n-pending');
 
-      var btn = document.getElementById('copy-mail');
-      var label = btn.querySelector('span');
-      var mail = 'icnaee27@uit.ac.ma';
-      btn.addEventListener('click', function () {
-        function done(ok) {
-          label.textContent = ok ? tr('reg.copied', 'Copiée') : tr('reg.failed', 'Échec');
-          btn.classList.toggle('copied', ok);
-          setTimeout(function () { label.textContent = tr('reg.copy', 'Copier'); btn.classList.remove('copied'); }, 1800);
-        }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(mail).then(function () { done(true); }, fallback);
-        } else { fallback(); }
-        function fallback() {
-          var ta = document.createElement('textarea');
-          ta.value = mail; ta.style.position = 'fixed'; ta.style.opacity = '0';
-          document.body.appendChild(ta); ta.select();
-          var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
-          ta.remove(); done(ok);
-        }
+      /* Copy buttons: data-copy holds the text, or data-copy-from names the element holding it.
+         The account number is copied without its spaces, ready to paste into a banking form. */
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        var label = btn.querySelector('span');
+        btn.addEventListener('click', function () {
+          var text = btn.dataset.copy ||
+            document.getElementById(btn.dataset.copyFrom).textContent.replace(/\s+/g, '');
+          function done(ok) {
+            label.textContent = ok ? tr(btn.dataset.copiedKey, btn.dataset.copiedFb) : tr('reg.failed', 'Échec');
+            btn.classList.toggle('copied', ok);
+            setTimeout(function () { label.textContent = tr('reg.copy', 'Copier'); btn.classList.remove('copied'); }, 1800);
+          }
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+            ta.remove(); done(ok);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+          } else { fallback(); }
+        });
       });
     })();
   </script>
