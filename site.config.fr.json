@@ -269,41 +269,48 @@
     "FMP Kénitra": "Faculté de Médecine et de Pharmacie, Université Ibn Tofail, Kénitra",
     "FS El Jadida": "Faculté des Sciences, Université Chouaïb Doukkali, El Jadida",
     "Univ. Nouadhibou, Mauritanie": "Vice-président de l'Université de Nouadhibou, Mauritanie",
-    "CRMEF Kénitra": "Centre Régional des Métiers de l'Éducation et de la Formation, Kénitra"
+    "CRMEF Kénitra": "Centre Régional des Métiers de l'Éducation et de la Formation, Kénitra",
+    "FP Safi": "Faculté Polydisciplinaire de Safi, Université Cadi Ayyad"
   },
   "_committeeHelp": "Comité d'honneur, présidence du congrès (chairs : 'tag' = intitulé affiché sur la carte), puis comité scientifique et comité d'organisation (carrousels paginés). Les premiers membres du comité scientifique s'affichent sur la première page du carrousel. Chaque membre : { \"name\": \"Nom\", \"affil\": \"Sigle\", \"role\": \"Fonction\", \"photo\": \"assets/photo.jpg\" } ; 'affil', 'role' et 'photo' sont facultatifs. Le comité scientifique est découpé en groupes : chaque groupe a un « label » (sous-titre affiché) et une liste « members », affichée dans l’ordre du fichier Excel ; un seul carrousel, dont les pages ne mélangent jamais les groupes, et le sous-titre suit la page affichée.",
   "committee": {
     "honor": [
       {
         "name": "Pr. Mohamed Ebn Touhami",
-        "role": "Président de l'Université Ibn Tofail"
+        "role": "Président de l'Université Ibn Tofail",
+        "photo": "assets/Photos/web/mohamed-ebn-touhami.webp"
       }
     ],
     "chairs": [
       {
         "tag": "Présidence générale",
         "name": "Pr. Houda El Yacoubi",
-        "affil": "FS Kénitra"
+        "affil": "FS Kénitra",
+        "photo": "assets/Photos/web/houda-el-yacoubi.webp"
       },
       {
         "tag": "Co-présidence",
         "name": "Pr. Atmane Rochdi",
-        "affil": "FS Kénitra"
+        "affil": "FS Kénitra",
+        "photo": "assets/Photos/web/atmane-rochdi.webp"
       },
       {
         "tag": "Co-présidence",
         "name": "Pr. Lalla Aicha Lrhorfi",
-        "affil": "FS Kénitra"
+        "affil": "FS Kénitra",
+        "photo": "assets/Photos/web/lalla-aicha-lrhorfi.webp"
       },
       {
         "tag": "Co-présidence",
         "name": "Pr. Jamila Riyahi",
-        "affil": "FS Kénitra"
+        "affil": "FS Kénitra",
+        "photo": "assets/Photos/web/jamila-riyahi.webp"
       },
       {
         "tag": "Présidente du comité d'organisation",
         "name": "Asmaa El Yamani",
-        "affil": "FS Kénitra"
+        "affil": "FS Kénitra",
+        "photo": "assets/Photos/web/asmaa-el-yamani.webp"
       }
     ],
     "scientific": [
@@ -547,7 +554,7 @@
           },
           {
             "name": "Pr. Lahcen Ouahmane",
-            "affil": "UCA Safi"
+            "affil": "FP Safi"
           },
           {
             "name": "Pr. Karima Samir",
@@ -931,7 +938,7 @@
     "reg.beneficiary": "Bénéficiaire",
     "reg.beneficiaryVal": "Association Marocaine d’Anticorrosion et Protection de l’Environnement (AMACOPE)",
     "reg.cat1": "Enseignants-chercheurs",
-    "reg.cat2": "Doctorants marocains",
+    "reg.cat2": "Doctorants",
     "reg.cat3": "Professionnels ou participants internationaux",
     "reg.cat4": "Personnes accompagnantes",
     "reg.copied": "Copiée",
