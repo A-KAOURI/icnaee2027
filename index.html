@@ -950,7 +950,7 @@
   <div class="stats-strip reveal">
     <div class="stat-item"><span class="stat-num" id="stat-val-0">4</span><span class="stat-label" id="stat-lbl-0">Axes thématiques</span></div>
     <div class="stat-item"><span class="stat-num" id="stat-val-1">2</span><span class="stat-label" id="stat-lbl-1">Jours de congrès</span></div>
-    <div class="stat-item"><span class="stat-num" id="stat-val-2">76</span><span class="stat-label" id="stat-lbl-2">Comité scientifique</span></div>
+    <div class="stat-item"><span class="stat-num" id="stat-val-2">77</span><span class="stat-label" id="stat-lbl-2">Comité scientifique</span></div>
     <div class="stat-item"><span class="stat-num" id="stat-val-3">43</span><span class="stat-label" id="stat-lbl-3">Comité d'organisation</span></div>
   </div>
   <div class="about-inner">
@@ -1077,7 +1077,7 @@
         <div class="programme-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
         <h3 class="programme-card-title" data-i18n="prog.flyerTitle">Affiche du congrès</h3>
         <p class="programme-note" data-i18n="prog.flyerNote">Téléchargez l'affiche officielle de l'ICNAEE’27.</p>
-        <a href="assets/Downloadables/flyer_fr.pdf" class="btn btn-primary" id="programme-flyer-btn" download>
+        <a href="assets/Downloadables/ICNAEE_2027_flyer(fr).pdf" class="btn btn-primary" id="programme-flyer-btn" download>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12-4-4m4 4 4-4M3 21h18"/></svg>
           <span data-i18n="prog.flyerBtn">Télécharger l'affiche</span>
         </a>
@@ -1256,7 +1256,7 @@
   const CARD_PALETTE = ['#0891b2','#083344','#0e7490','#d97706','#6d28d9','#92400e','#06b6d4','#059669','#9d1d4f'];
 
   function stripHonorific(name) {
-    return name.replace(/^(Pr\.|Dr\.|Prof\.)\s*/i, '');
+    return name.replace(/^(Pr\.|Dr\.|Prof\.|Mr\.|M\.|Mme\.)\s*/i, '');
   }
   function initialsOf(name) {
     const clean = stripHonorific(name).trim().split(/\s+/);
@@ -1508,17 +1508,17 @@
   }
 
   /* ── Programme ── */
-  /* Left: programme PDF, shown as "coming soon" until programme.pdfAvailable is true in the config.
+  /* Left: programme PDF, shown as "coming soon" until programme.visible is true in the config.
      Right: flyer in the page's language. */
   const prog = cfg.programme || {};
   const pdfBtn = document.getElementById('programme-pdf-btn');
-  if (pdfBtn && prog.pdfAvailable && prog.pdfUrl) {
+  if (pdfBtn && (prog.visible ?? prog.pdfAvailable) && prog.pdfUrl) {
     pdfBtn.href = prog.pdfUrl; pdfBtn.setAttribute('download', ''); pdfBtn.removeAttribute('aria-disabled');
     document.getElementById('programme-pdf-label').textContent = tr('prog.pdfBtn', 'Télécharger le programme');
     if (prog.pdfNote) document.getElementById('programme-note').textContent = prog.pdfNote;
   }
   const flyerBtn = document.getElementById('programme-flyer-btn');
-  if (flyerBtn) flyerBtn.href = prog.flyerUrl || (LANG === 'en' ? 'assets/Downloadables/flyer_en.pdf' : 'assets/Downloadables/flyer_fr.pdf');
+  if (flyerBtn) flyerBtn.href = prog.flyerUrl || (LANG === 'en' ? 'assets/Downloadables/ICNAEE_2027_flyer(en).pdf' : 'assets/Downloadables/ICNAEE_2027_flyer(fr).pdf');
 
   /* ── Workshop ── */
   const ws = cfg.workshop;
@@ -1724,7 +1724,7 @@
 
   function memberLI(m, showAffil) {
     const name = memberName(m);
-    const t = name.match(/^(Pr\.|Dr\.)\s+(.*)$/);
+    const t = name.match(/^(Pr\.|Dr\.|Mr\.|M\.|Mme\.)\s+(.*)$/);
     const affil = memberAffil(m);
     const li = document.createElement('li');
     li.innerHTML = '<span class="member-name">' + (t ? '<span class="ttl">' + t[1] + '</span>' + t[2] : name) + '</span>' +

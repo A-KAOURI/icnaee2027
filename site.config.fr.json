@@ -391,6 +391,10 @@
             "affil": "FS Kénitra"
           },
           {
+            "name": "Pr. Lalla Laaziza Ichir",
+            "affil": "FS Kénitra"
+          },
+          {
             "name": "Pr. Souad Khal-Layoun",
             "affil": "FS Kénitra"
           },
@@ -629,7 +633,7 @@
             "affil": "ONSSA Bouznika"
           },
           {
-            "name": "Abdelkrim Oukhchi",
+            "name": "M. Abdelkrim Oukhchi",
             "affil": "Expert"
           }
         ]
@@ -817,12 +821,12 @@
     "INRAE France",
     "Université Mohammed VI Polytechnique"
   ],
-  "_programmeHelp": "Programme : mettez 'pdfAvailable' à true pour activer le bouton de téléchargement (fichier : 'pdfUrl'). À false, le bouton affiche « Bientôt disponible ».",
+  "_programmeHelp": "Programme : mettez 'visible' à true pour activer le bouton de téléchargement (fichier : 'pdfUrl'). À false, le bouton affiche « Bientôt disponible ».",
   "programme": {
-    "pdfAvailable": false,
-    "pdfUrl": "assets/Downloadables/programme.pdf",
+    "visible": false,
+    "pdfUrl": "assets/Downloadables/ICNAEE_2027_Programme.pdf",
     "pdfNote": "Le programme détaillé du congrès est disponible au téléchargement.",
-    "flyerUrl": "assets/Downloadables/flyer_fr.pdf"
+    "flyerUrl": "assets/Downloadables/ICNAEE_2027_flyer(fr).pdf"
   },
   "workshop": {
     "title": "L’analyse bibliométrique assistée par l’IA : utilisation de VOSviewer et Claude.ai",
