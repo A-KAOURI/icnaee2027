@@ -18,7 +18,7 @@
     ]
   },
   "about": {
-    "description": "The International Congress on AgroBiosciences – Energy and Environment (ICNAEE’27) is an international, transdisciplinary scientific platform dedicated to the exchange of knowledge and the advancement of research in support of sustainable development. It brings together multidisciplinary expertise across complementary scientific fields, and aims to strengthen interdisciplinary collaboration, foster academic and socio-economic partnerships, and promote the development of innovative, sustainable solutions to major contemporary challenges, including food security, sustainable valorization of natural resources, biodiversity conservation, the energy transition, and ecosystem resilience."
+    "description": "ICNAEE’27 is an international, interdisciplinary scientific platform devoted to the interactions among agrobiosciences, energy and the environment. It brings together researchers, practitioners and socio-economic stakeholders to share knowledge, strengthen collaboration and build academic and industrial partnerships. The congress promotes innovative and sustainable solutions to major contemporary challenges: food security, health and nutrition, the energy transition and circular economy, sustainable valorization of natural resources, biodiversity conservation, environmental risk management and ecosystem resilience."
   },
   "_phaseHelp": "Set 'phase' to one of: pre-submission | submission-open | under-review | registration | live | concluded",
   "phase": "submission-open",
