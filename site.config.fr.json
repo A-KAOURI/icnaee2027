@@ -147,8 +147,8 @@
     },
     {
       "number": "02",
-      "title": "Santé, Nutrition, Sécurité Sanitaire & Valorisation des Substances Naturelles",
-      "subtitle": "Health, Nutrition, Food Safety & Valorization of Natural Substances",
+      "title": "Santé, Nutrition, Préservation et Valorisation des Ressources Génétiques & des connaissances traditionnelles associées",
+      "subtitle": "Health, Nutrition, Conservation and Valorization of Genetic Resources & Associated Traditional Knowledge",
       "description": "Cet axe incarne le volet « Santé » du congrès. Il fait le pont entre la qualité de la ressource biologique, sa caractérisation biochimique et ses impacts sur la santé humaine et animale.",
       "themes": [
         "Qualité & Sécurité Sanitaire des Aliments : food safety, traçabilité, détection des contaminants (pesticides, mycotoxines, métaux lourds).",
@@ -185,7 +185,7 @@
       "accent": "teal"
     }
   ],
-  "_speakersHelp": "Ordre identique au flyer. Ajoutez 'photo' avec un chemin comme 'assets/Photos/web/nom.webp' pour afficher une vraie photo à la place des initiales. Laissez vide ('') pour revenir aux initiales.",
+  "_speakersHelp": "Ordre identique au flyer. Ajoutez 'photo' avec un chemin comme 'assets/Photos/web/nom.webp' pour afficher une vraie photo à la place des initiales. Laissez vide ('') pour revenir aux initiales. Sans photo, mettez 'avatar': 'grey' pour afficher un simple cercle gris.",
   "speakers": [
     {
       "name": "Pr. Aziz Aziz",
@@ -230,6 +230,17 @@
         "#083344"
       ],
       "photo": "assets/Photos/web/noamane-taarji.webp"
+    },
+    {
+      "name": "M. Reda Benhima",
+      "title": "Conférencier invité",
+      "affiliation": "PNUD, Maroc",
+      "talk": "Le Protocole de Nagoya, levier de valorisation des ressources génétiques et des connaissances traditionnelles associées : Enjeux, cadre national d'accès et de partage des avantages et perspectives pour le Maroc",
+      "color": [
+        "#e2457a",
+        "#9d1d4f"
+      ],
+      "photo": "assets/Photos/web/reda-benhima.webp"
     }
   ],
   "_affiliationsHelp": "Glossaire des sigles. Chaque membre indique 'affil' avec l'un de ces sigles : le sigle s'affiche sous le nom et l'intitulé complet apparaît au survol. Un texte absent du glossaire s'affiche tel quel, sans info-bulle.",
@@ -260,6 +271,7 @@
     "ENFI Salé": "École Nationale Forestière d'Ingénieurs, Salé",
     "ANDZOA": "Agence Nationale pour le Développement des Zones Oasiennes et de l'Arganier",
     "ONSSA Bouznika": "Office National de Sécurité Sanitaire des Produits Alimentaires, Bouznika",
+    "PNUD, Maroc": "Programme des Nations Unies pour le Développement, Maroc",
     "INRA Rabat": "Institut National de la Recherche Agronomique, Centre Régional de Rabat",
     "INRA Tanger": "Institut National de la Recherche Agronomique, Centre Régional de Tanger",
     "INRA Meknès": "Institut National de la Recherche Agronomique, Centre Régional de Meknès",

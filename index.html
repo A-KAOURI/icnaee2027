@@ -509,6 +509,7 @@
     .speaker-card:nth-child(2) .speaker-card-top::before, .speaker-card:nth-child(2) .speaker-card-top::after { animation-delay: -20s; }
     .speaker-card:nth-child(3) .speaker-card-top::before, .speaker-card:nth-child(3) .speaker-card-top::after { animation-delay: -40s; }
     .speaker-card:nth-child(4) .speaker-card-top::before, .speaker-card:nth-child(4) .speaker-card-top::after { animation-delay: -12s; }
+    .speaker-card:nth-child(5) .speaker-card-top::before, .speaker-card:nth-child(5) .speaker-card-top::after { animation-delay: -30s; }
     @keyframes streakSlide { from { background-position: 50% 50%; } to { background-position: 350% 50%; } }
     .speaker-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(8,51,68,0.18); background: var(--green-wash); }
     .speaker-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--teal), var(--green-mid)); transform: scaleX(0); transform-origin: left; transition: transform 0.32s var(--ease-out-expo); }
@@ -1604,10 +1605,12 @@
       return `rgba(${ch.join(',')},${alpha})`;
     };
     const initials = s.initials || initialsOf(s.name);
+    /* photo → picture; avatar 'grey' → plain grey circle (photo not received yet); else initials */
+    const greyAvatar = !s.photo && s.avatar === 'grey';
     const avatarInner = s.photo
       ? `<img src="${s.photo}" alt="${s.name}">`
-      : initials;
-    const avatarBg = s.photo ? '#e8e8e8' : `linear-gradient(135deg,${c1},${c2})`;
+      : (greyAvatar ? '' : initials);
+    const avatarBg = s.photo ? '#e8e8e8' : (greyAvatar ? '#d1d5db' : `linear-gradient(135deg,${c1},${c2})`);
     const card = document.createElement('div');
     card.className = 'speaker-card reveal stagger-' + (i + 1);
     card.innerHTML =

@@ -49,7 +49,7 @@ On the site, the **Download the programme** button shows "Coming soon" until you
 | `index.html` | The main page: layout and styles. Rarely needs changes |
 | `inscription.html` | The registration page: prices and bank details |
 | `assets/Downloadables/` | Files visitors download: programme, flyers, abstract template |
-| `assets/Photos/` | Speaker and chair photos. The `web/` subfolder holds the small copies the site shows |
+| `assets/Photos/web/` | Speaker and chair photos the site shows (small square `.webp` files) |
 | `assets/Logos/` | Logos: banner, partners |
 
 **Rule of thumb: every text change is made twice**, once in `site.config.fr.json` and once in `site.config.en.json`.
@@ -105,6 +105,8 @@ Speakers are in the `"speakers"` block. To add a photo:
 
 1. Put a small, square image (about 320×320 px) in `assets/Photos/web/`.
 2. Set `"photo": "assets/Photos/web/file-name.webp"` for that speaker.
+
+Until the photo arrives, set `"avatar": "grey"` (and no `photo`) to show a plain grey circle instead of initials. Once the photo is in, remove `"avatar": "grey"`.
 
 ### Replace a flyer or the abstract template
 Put the new file in `assets/Downloadables/` with exactly the same name as the old one:

@@ -147,7 +147,7 @@
     },
     {
       "number": "02",
-      "title": "Health, Nutrition, Food Safety & Valorization of Natural Substances",
+      "title": "Health, Nutrition, Conservation and Valorization of Genetic Resources & Associated Traditional Knowledge",
       "subtitle": "",
       "description": "This track embodies the “Health” dimension of the congress. It bridges the quality of biological resources, their biochemical characterization and their impact on human and animal health.",
       "themes": [
@@ -185,7 +185,7 @@
       "accent": "teal"
     }
   ],
-  "_speakersHelp": "Same order as the flyer. Add 'photo' with a path such as 'assets/Photos/web/name.webp' to show a real photo instead of initials; leave it empty ('') to show initials.",
+  "_speakersHelp": "Same order as the flyer. Add 'photo' with a path such as 'assets/Photos/web/name.webp' to show a real photo instead of initials; leave it empty ('') to show initials. With no photo, set 'avatar': 'grey' to show a plain grey circle.",
   "speakers": [
     {
       "name": "Pr. Aziz Aziz",
@@ -230,6 +230,17 @@
         "#083344"
       ],
       "photo": "assets/Photos/web/noamane-taarji.webp"
+    },
+    {
+      "name": "Mr. Reda Benhima",
+      "title": "Keynote speaker",
+      "affiliation": "UNDP, Morocco",
+      "talk": "Le Protocole de Nagoya, levier de valorisation des ressources génétiques et des connaissances traditionnelles associées : Enjeux, cadre national d'accès et de partage des avantages et perspectives pour le Maroc",
+      "color": [
+        "#e2457a",
+        "#9d1d4f"
+      ],
+      "photo": "assets/Photos/web/reda-benhima.webp"
     }
   ],
   "_affiliationsHelp": "Glossary of abbreviations. Each member's 'affil' uses one of these: the abbreviation is shown under the name and the full name appears on hover. Text that is not in the glossary is shown as is, with no tooltip.",
@@ -260,6 +271,7 @@
     "ENFI Salé": "National School of Forestry Engineers, Salé",
     "ANDZOA": "National Agency for the Development of Oasis Areas and the Argan Tree",
     "ONSSA Bouznika": "National Food Safety Office, Bouznika",
+    "UNDP, Morocco": "United Nations Development Programme, Morocco",
     "INRA Rabat": "National Institute of Agricultural Research, Regional Centre of Rabat",
     "INRA Tanger": "National Institute of Agricultural Research, Regional Centre of Tangier",
     "INRA Meknès": "National Institute of Agricultural Research, Regional Centre of Meknes",
