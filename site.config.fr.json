@@ -2,7 +2,7 @@
   "_help": "Modifiez ce fichier pour mettre à jour le contenu du site. Aucune connaissance HTML requise.",
   "event": {
     "name": "ICNAEE’27",
-    "fullName": "Congrès International sur le Nexus AgroBiosciences – Énergie et Environnement",
+    "fullName": "Congrès International sur le Nexus AgroBiosciences - Énergie et Environnement",
     "tagline": "Gestion intégrée et durable des ressources naturelles",
     "displayDates": "7 et 8 avril 2027",
     "startDate": "2027-04-07",
@@ -972,7 +972,7 @@
     "reg.h1": "Inscription <em>ICNAEE’27</em>",
     "reg.how": "Comment s'inscrire",
     "reg.inPerson": "Présentiel",
-    "reg.intro": "Choisissez votre catégorie d'inscription, réglez vos frais de participation et rejoignez la communauté scientifique du Nexus AgroBiosciences – Énergie et Environnement<br>7 et 8 avril 2027 à Kénitra.",
+    "reg.intro": "Choisissez votre catégorie d'inscription, réglez vos frais de participation et rejoignez la communauté scientifique du Nexus AgroBiosciences - Énergie et Environnement<br>7 et 8 avril 2027 à Kénitra.",
     "reg.late": "Inscription tardive",
     "reg.mailBtn": "S'inscrire par e-mail",
     "reg.mailto": "mailto:icnaee27@uit.ac.ma?subject=Inscription%20ICNAEE%E2%80%9927",

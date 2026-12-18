@@ -1,6 +1,6 @@
 # ICNAEE’27 website
 
-This is the website of the International Congress on the Nexus among AgroBiosciences – Energy and Environment (ICNAEE’27), held on April 7–8, 2027 at Université Ibn Tofail, Kénitra.
+This is the website of the International Congress on the Nexus among AgroBiosciences - Energy and Environment (ICNAEE’27), held on April 7–8, 2027 at Université Ibn Tofail, Kénitra.
 
 It is a static site, made only of HTML files, two text configuration files and images. It needs no database, no build step and no installation. You can host it anywhere that serves plain files.
 
