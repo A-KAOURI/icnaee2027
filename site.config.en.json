@@ -2,7 +2,7 @@
   "_help": "English version of the site content. Edit this file to update the English text; site.config.fr.json holds the French version with the same structure.",
   "event": {
     "name": "ICNAEE’27",
-    "fullName": "International Congress on AgroBiosciences – Energy and Environment",
+    "fullName": "International Congress on the Nexus among AgroBiosciences – Energy and Environment",
     "tagline": "Integrated and sustainable natural resources management",
     "displayDates": "April 7–8, 2027",
     "startDate": "2027-04-07",
@@ -822,7 +822,8 @@
       },
       {
         "name": "Abdessamad El Kaouri",
-        "affil": "FS Kénitra"
+        "affil": "FS Kénitra",
+        "tag": "Webmaster"
       }
     ]
   },
@@ -971,7 +972,7 @@
     "reg.h1": "Registration <em>ICNAEE’27</em>",
     "reg.how": "How to register",
     "reg.inPerson": "In person",
-    "reg.intro": "Choose your registration category, pay your participation fees and join the scientific community of AgroBiosciences – Energy and Environment<br>April 7–8, 2027 in Kenitra.",
+    "reg.intro": "Choose your registration category, pay your participation fees and join the scientific community of the Nexus among AgroBiosciences – Energy and Environment<br>April 7–8, 2027 in Kenitra.",
     "reg.late": "Late registration",
     "reg.mailBtn": "Register by e-mail",
     "reg.mailto": "mailto:icnaee27@uit.ac.ma?subject=ICNAEE%E2%80%9927%20Registration",
