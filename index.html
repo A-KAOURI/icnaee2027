@@ -477,7 +477,7 @@
     #speakers { background: var(--bg); padding: 80px 48px; position: relative; overflow: hidden; }
     .speakers-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
     .speakers-header { margin-bottom: 44px; }
-    /* All speakers on one row on desktop (2 cols ≤1024px, 1 col ≤600px) */
+    /* All speakers on one row from 1025px (see below); 2 cols ≤1024px, 1 col ≤600px */
     .speakers-grid { --cols: 4; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
     .speakers-grid > .speaker-card { flex: 0 1 calc((100% - (var(--cols) - 1) * 20px) / var(--cols)); min-width: 0; }
 
@@ -511,7 +511,13 @@
     .speaker-card:nth-child(4) .speaker-card-top::before, .speaker-card:nth-child(4) .speaker-card-top::after { animation-delay: -12s; }
     .speaker-card:nth-child(5) .speaker-card-top::before, .speaker-card:nth-child(5) .speaker-card-top::after { animation-delay: -30s; }
     @keyframes streakSlide { from { background-position: 50% 50%; } to { background-position: 350% 50%; } }
-    .speaker-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(8,51,68,0.18); background: var(--green-wash); }
+    .speaker-card:hover { box-shadow: 0 20px 50px rgba(8,51,68,0.18); background: var(--green-wash); }
+    /* Zoom on hover (mouse only): the card grows above its neighbours, the photo zooms inside its circle */
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .speaker-card:hover { transform: scale(1.07); z-index: 2; }
+      .speaker-avatar img { transition: transform 0.5s var(--ease-out-expo); }
+      .speaker-card:hover .speaker-avatar img { transform: scale(1.12); }
+    }
     .speaker-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--teal), var(--green-mid)); transform: scaleX(0); transform-origin: left; transition: transform 0.32s var(--ease-out-expo); }
     .speaker-card:hover::after { transform: scaleX(1); }
 
@@ -736,19 +742,20 @@
     .programme-note, .inscription-note, .announcement-text { text-align-last: center; }
     /* Talk titles are mostly English: avoid French hyphenation rules */
     .speaker-talk { text-align: center; text-wrap: balance; hyphens: manual; -webkit-hyphens: manual; }
-    @media (min-width: 601px) and (max-width: 1099px) { .speaker-talk { font-size: 1.04rem; } }
-    /* Wide screens: bigger cards and larger, easier-to-read talk titles */
-    @media (min-width: 1100px) {
-      .speakers-inner { max-width: 1320px; }
-      .speakers-grid { gap: 24px; }
-      .speakers-grid > .speaker-card { flex-basis: calc((100% - 3 * 24px) / 4); }
-      .speaker-card { padding-bottom: 30px; }
-      .speaker-card-top { height: 88px; margin-bottom: -46px; }
-      .speaker-body { padding: 0 26px; }
-      .speaker-avatar { width: 92px; height: 92px; }
-      .speaker-name { font-size: 1.15rem; }
-      .speaker-affil { font-size: 0.8rem; margin-bottom: 16px; }
-      .speaker-talk { font-size: 1.18rem; font-weight: 600; line-height: 1.42; padding-top: 16px; text-align: center; }
+    @media (min-width: 601px) and (max-width: 1024px) { .speaker-talk { font-size: 1.04rem; } }
+    /* Wide screens: every speaker on a single row, equal widths whatever their number.
+       Text sizes follow the screen width so full talk titles still fit. */
+    @media (min-width: 1025px) {
+      .speakers-inner { max-width: 1440px; }
+      .speakers-grid { flex-wrap: nowrap; gap: 18px; padding: 12px 0; }
+      .speakers-grid > .speaker-card { flex: 1 1 0; max-width: 320px; }
+      .speaker-card { padding-bottom: 26px; }
+      .speaker-card-top { height: 84px; margin-bottom: -44px; }
+      .speaker-body { padding: 0 18px; }
+      .speaker-avatar { width: 88px; height: 88px; }
+      .speaker-name { font-size: 1.08rem; }
+      .speaker-affil { font-size: 0.76rem; margin-bottom: 14px; }
+      .speaker-talk { font-size: clamp(0.95rem, 0.5rem + 0.62vw, 1.12rem); font-weight: 600; line-height: 1.42; padding-top: 14px; text-align: center; }
     }
 
     /* ══════════════════════════════════
