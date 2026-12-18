@@ -256,6 +256,7 @@
       font-weight: 500; color: var(--text-mid); max-width: 680px; margin: 0 0 10px; line-height: 1.4;
       opacity: 0; animation: fadeUp 1s 0.45s var(--ease-out-expo) forwards;
     }
+    .title-dash { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
 
     .hero-tagline {
       font-family: var(--font-display); font-size: clamp(1rem, 2vw, 1.35rem);
@@ -908,7 +909,7 @@
       </div>
       <h1 class="hero-title">ICNAEE<em>’27</em></h1>
     </div>
-    <p class="hero-fullname" id="hero-fullname">Congrès International sur le Nexus AgroBiosciences - Énergie et Environnement</p>
+    <p class="hero-fullname" id="hero-fullname">Congrès International sur le Nexus AgroBiosciences <span class="title-dash">-</span> Énergie et Environnement</p>
     <p class="hero-tagline" id="hero-tagline">« Gestion intégrée et durable des ressources naturelles »</p>
     <div class="hero-meta">
       <span class="hero-meta-item">
@@ -1410,7 +1411,9 @@
   /* ── Hero / event identity ── */
   if (cfg.event) {
     const ev = cfg.event;
-    if (ev.fullName) document.getElementById('hero-fullname').textContent = ev.fullName;
+    /* The display font draws "-" as a slanted stroke: set the title's hyphen in the body font instead */
+    if (ev.fullName) document.getElementById('hero-fullname').innerHTML =
+      escAttr(ev.fullName).replace(/ - /g, ' <span class="title-dash">-</span> ');
     if (ev.tagline) document.getElementById('hero-tagline').textContent = quote(ev.tagline);
     if (ev.displayDates) {
       document.getElementById('hero-dates').textContent = ev.displayDates;
