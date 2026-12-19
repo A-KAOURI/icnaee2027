@@ -3,7 +3,7 @@
   "event": {
     "name": "ICNAEE’27",
     "fullName": "International Congress on the Nexus AgroBiosciences - Energy and Environment",
-    "tagline": "Integrated and sustainable natural resources management",
+    "tagline": "Integrated and Sustainable Natural Resources Management",
     "displayDates": "April 7–8, 2027",
     "startDate": "2027-04-07",
     "institution": "Ibn Tofail University",
@@ -18,7 +18,7 @@
     ]
   },
   "about": {
-    "description": "ICNAEE’27 is an international, interdisciplinary scientific platform devoted to the interactions among agrobiosciences, energy and the environment. It brings together researchers, practitioners and socio-economic stakeholders to share knowledge, strengthen collaboration and build academic and industrial partnerships. The congress promotes innovative and sustainable solutions to major contemporary challenges: food security, health and nutrition, the energy transition and circular economy, sustainable valorization of natural resources, biodiversity conservation, environmental risk management and ecosystem resilience."
+    "description": "ICNAEE’27 is an international, interdisciplinary scientific platform devoted to the interactions among AgroBiosciences - Energy and Environment. It brings together researchers, practitioners and socio-economic stakeholders to share knowledge, strengthen collaboration and build academic and industrial partnerships. The congress promotes innovative and sustainable solutions to major contemporary challenges: biodiversity conservation, sustainable valorization of natural resources, environmental risk management, food security, health and nutrition, the energy transition and circular economy and ecosystem resilience."
   },
   "_phaseHelp": "Set 'phase' to one of: pre-submission | submission-open | under-review | registration | live | concluded",
   "phase": "submission-open",

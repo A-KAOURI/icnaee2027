@@ -2,7 +2,7 @@
   "_help": "Modifiez ce fichier pour mettre à jour le contenu du site. Aucune connaissance HTML requise.",
   "event": {
     "name": "ICNAEE’27",
-    "fullName": "Congrès International sur le Nexus AgroBiosciences - Énergie et Environnement",
+    "fullName": "Congrès International sur le Nexus AgroBioSciences - Énergie et Environnement",
     "tagline": "Gestion intégrée et durable des ressources naturelles",
     "displayDates": "7 et 8 avril 2027",
     "startDate": "2027-04-07",
@@ -18,7 +18,7 @@
     ]
   },
   "about": {
-    "description": "L'ICNAEE’27 est une plateforme scientifique internationale et interdisciplinaire consacrée aux interactions entre agrobiosciences, énergie et environnement. Il réunit chercheurs, praticiens et acteurs socio-économiques pour partager les connaissances, renforcer les collaborations et construire des partenariats académiques et industriels. Le congrès promeut des solutions innovantes et durables face aux grands défis contemporains : la sécurité alimentaire, la santé et la nutrition, la transition énergétique et l'économie circulaire, la valorisation durable des ressources naturelles, la conservation de la biodiversité, la gestion des risques environnementaux et la résilience des écosystèmes."
+    "description": "L'ICNAEE’27 est une plateforme scientifique internationale et interdisciplinaire consacrée aux interactions AgroBiosciences - Énergie et Environnement. Il réunit chercheurs, praticiens et acteurs socio-économiques pour partager les connaissances, renforcer les collaborations et construire des partenariats académiques et industriels. Le congrès promeut des solutions innovantes et durables face aux grands défis contemporains : la conservation de la biodiversité, la valorisation durable des ressources naturelles, la sécurité alimentaire, la santé et la nutrition, la transition énergétique et l'économie circulaire, la gestion des risques environnementaux et la résilience des écosystèmes."
   },
   "_phaseHelp": "Définissez 'phase' sur l'une des valeurs suivantes : pre-submission | submission-open | under-review | registration | live | concluded",
   "phase": "submission-open",
@@ -823,7 +823,7 @@
       {
         "name": "Abdessamad El Kaouri",
         "affil": "FS Kénitra",
-        "tag": "Webmestre"
+        "tag": "Webmaster"
       }
     ]
   },
