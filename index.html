@@ -232,8 +232,6 @@
       box-shadow: 0 6px 22px rgba(8,51,68,0.14), 0 1px 3px rgba(8,51,68,0.08);
     }
     .hero-logo-card img { display: block; height: 100%; width: auto; }
-    /* the UIT file is a square with wide white margins: crop to its artwork */
-    .hero-logo-uit img { aspect-ratio: 2.25 / 1; object-fit: cover; object-position: 50% 40%; }
     /* the lab logo is already round: a circular badge with the same shadow */
     .hero-logo-lab {
       display: block; height: calc(var(--logo-h) * 1.08); aspect-ratio: 1; object-fit: cover;
@@ -467,7 +465,7 @@
     .partners-host { display: flex; justify-content: center; margin-top: 26px; }
     .partners-host + .partners-logos { margin-top: 32px; }
     .partner-logo { display: block; mix-blend-mode: multiply; }
-    .partner-logo-uit { height: 96px; aspect-ratio: 2.25 / 1; object-fit: cover; object-position: 50% 40%; }
+    .partner-logo-uit { height: 96px; width: auto; }
     .partner-logo-um6p { height: 88px; width: auto; }
     .partner-logo-urca { height: 84px; width: auto; }
     .partner-logo-amacope { height: 84px; width: auto; }
