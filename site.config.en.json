@@ -261,6 +261,7 @@
     "ENA Meknès": "National School of Agriculture of Meknes",
     "FP Larache": "Multidisciplinary Faculty of Larache, Abdelmalek Essaâdi University",
     "FSDM Fès": "Faculty of Sciences Dhar El Mahraz, Sidi Mohamed Ben Abdellah University, Fez",
+    "FS USMB": "Faculty of Sciences Dhar El Mahraz, Sidi Mohamed Ben Abdellah University, Fez",
     "UCA Marrakech": "Cadi Ayyad University, Marrakech",
     "FSSM Marrakech": "Faculty of Sciences Semlalia, Cadi Ayyad University, Marrakech",
     "FS Tétouan": "Faculty of Sciences of Tetouan, Abdelmalek Essaâdi University",
@@ -510,7 +511,7 @@
           },
           {
             "name": "Pr. Zineb Benziane Ouartini",
-            "affil": "FS Kénitra"
+            "affil": "FS USMB"
           },
           {
             "name": "Pr. Noureddine Chaachouay",
