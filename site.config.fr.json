@@ -4,7 +4,7 @@
     "name": "ICNAEE’27",
     "fullName": "Congrès International sur le Nexus AgroBioSciences - Énergie et Environnement",
     "tagline": "Gestion intégrée et durable des ressources naturelles",
-    "displayDates": "7 et 8 avril 2027",
+    "displayDates": "7, 8 et 9 avril 2027",
     "startDate": "2027-04-07",
     "institution": "Université Ibn Tofail",
     "faculty": "Faculté des Sciences",
@@ -88,7 +88,7 @@
     },
     "congress": {
       "label": "Dates du congrès",
-      "date": "7–8 avril 2027",
+      "date": "7–9 avril 2027",
       "isoDate": "2027-04-07"
     }
   },
@@ -98,11 +98,11 @@
       "label": "Axes thématiques"
     },
     {
-      "value": "2",
+      "value": "3",
       "label": "Jours de congrès"
     },
     {
-      "value": "76",
+      "value": "78",
       "label": "Membres du comité scientifique",
       "count": "scientific"
     },
@@ -282,7 +282,7 @@
     "FMP Kénitra": "Faculté de Médecine et de Pharmacie, Université Ibn Tofail, Kénitra",
     "FS El Jadida": "Faculté des Sciences, Université Chouaïb Doukkali, El Jadida",
     "Univ. Nouadhibou, Mauritanie": "Vice-président de l'Université de Nouadhibou, Mauritanie",
-    "CRMEF Kénitra": "Centre Régional des Métiers de l'Éducation et de la Formation, Kénitra",
+    "CRMEF": "Centre Régional des Métiers de l'Éducation et de la Formation, Région Tanger-Tétouan-Al Hoceïma",
     "FP Safi": "Faculté Polydisciplinaire de Safi, Université Cadi Ayyad"
   },
   "_committeeHelp": "Comité d'honneur, présidence du congrès (chairs : 'tag' = intitulé affiché sur la carte), puis comité scientifique et comité d'organisation (carrousels paginés). Les premiers membres du comité scientifique s'affichent sur la première page du carrousel. Chaque membre : { \"name\": \"Nom\", \"affil\": \"Sigle\", \"role\": \"Fonction\", \"photo\": \"assets/photo.jpg\" } ; 'affil', 'role' et 'photo' sont facultatifs. Le comité scientifique est découpé en groupes : chaque groupe a un « label » (sous-titre affiché) et une liste « members », affichée dans l’ordre du fichier Excel ; un seul carrousel, dont les pages ne mélangent jamais les groupes, et le sous-titre suit la page affichée.",
@@ -542,6 +542,10 @@
             "affil": "FP Larache"
           },
           {
+            "name": "Pr. Ahmed Elmokhtari",
+            "affil": "FSBM Casablanca"
+          },
+          {
             "name": "Pr. Tomader Errabii",
             "affil": "FS Tétouan"
           },
@@ -583,7 +587,7 @@
           },
           {
             "name": "Pr. Mostafa Salhi",
-            "affil": "CRMEF Kénitra"
+            "affil": "CRMEF"
           },
           {
             "name": "Dr. Ouafa Abba",
@@ -889,6 +893,7 @@
     "cfa.deadlinePrefix": "Date limite : ",
     "cfa.guidelines": "Modalités de soumission",
     "cfa.intro": "Nous invitons chercheurs, universitaires et praticiens à soumettre leurs résumés pour une présentation orale ou par affiche.",
+    "cfa.note": "Dans votre e-mail de soumission, précisez le type de présentation (orale/poster) et l'axe thématique (1 à 4).<br>La décision finale sur l'acceptation et le type de présentation revient au Comité scientifique après évaluation.",
     "cfa.label": "Soumissions",
     "cfa.submit": "Soumettre votre résumé",
     "cfa.template": "Télécharger le modèle de résumé/article",
@@ -956,9 +961,9 @@
     "reg.bankVal": "BMCE Bank, Kénitra",
     "reg.beneficiary": "Bénéficiaire",
     "reg.beneficiaryVal": "Association Marocaine d’Anticorrosion et Protection de l’Environnement (AMACOPE)",
-    "reg.cat1": "Enseignants-chercheurs",
+    "reg.cat1": "Professeur/\u200bChercheur",
     "reg.cat2": "Doctorants",
-    "reg.cat3": "Professionnels ou participants internationaux",
+    "reg.cat3": "Professionnel/\u200bIndustriel",
     "reg.cat4": "Personnes accompagnantes",
     "reg.copied": "Copiée",
     "reg.copiedAccount": "Copié",
@@ -973,7 +978,7 @@
     "reg.h1": "Inscription <em>ICNAEE’27</em>",
     "reg.how": "Comment s'inscrire",
     "reg.inPerson": "Présentiel",
-    "reg.intro": "Choisissez votre catégorie d'inscription, réglez vos frais de participation et rejoignez la communauté scientifique du Nexus AgroBiosciences - Énergie et Environnement<br>7 et 8 avril 2027 à Kénitra.",
+    "reg.intro": "Choisissez votre catégorie d'inscription, réglez vos frais de participation et rejoignez la communauté scientifique du Nexus AgroBiosciences - Énergie et Environnement<br>7, 8 et 9 avril 2027 à Kénitra.",
     "reg.late": "Inscription tardive",
     "reg.mailBtn": "S'inscrire par e-mail",
     "reg.mailto": "mailto:icnaee27@uit.ac.ma?subject=Inscription%20ICNAEE%E2%80%9927",
