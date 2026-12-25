@@ -126,29 +126,25 @@ These are written directly in `inscription.html`:
 The beneficiary and bank name are page labels. They are under `reg.beneficiaryVal` and `reg.bankVal` in the `"ui"` block of both configuration files.
 
 ### Social media links
-The footer of the main page shows three icons: X (Twitter), ResearchGate and LinkedIn. **They currently point nowhere** (`href="#"`). Fill them in once the congress accounts exist.
+The footer of the main page shows two icons, Instagram and Facebook, linked to the congress accounts.
 
 The links are written directly in `index.html`, not in the configuration files, so you change them only once for both languages. Search for `footer-social`. Each icon is one line:
 
 ```html
-<a href="#" class="social-link" aria-label="LinkedIn"><svg ...>...</svg></a>
+<a href="https://www.instagram.com/icnaee27_internationalcongress" target="_blank" rel="noopener" class="social-link" aria-label="Instagram"><svg ...>...</svg></a>
 ```
 
-**To set a link:** replace `#` with the full address of the page, starting with `https://`. Add `target="_blank" rel="noopener"` so the page opens in a new tab:
-
-```html
-<a href="https://www.linkedin.com/company/icnaee27" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn"><svg ...>...</svg></a>
-```
+**To change a link:** replace the address in `href` with the full address of the new page, starting with `https://`. Keep `target="_blank" rel="noopener"`, which opens the page in a new tab.
 
 Leave the `<svg ...>...</svg>` part, which draws the icon, unchanged.
 
 **To remove an icon you won't use:** delete its whole line, from `<a` to `</a>`. Don't leave an icon that points to `#`: visitors click it and nothing happens.
 
-**To add another network**, such as Facebook, Instagram or YouTube:
+**To add another network**, such as LinkedIn or YouTube:
 
 1. Copy an existing line and paste it below the others.
 2. Change `href` to the new address and `aria-label` to the network's name. Screen readers read the `aria-label` aloud.
-3. Replace the `<svg ...>...</svg>` part with that network's icon. Free icons are available at <https://simpleicons.org>: search for the network, click **SVG** to copy the code, then add `width="15" height="15" fill="currentColor"` inside its opening `<svg` tag so it matches the other icons.
+3. Replace the `<svg ...>...</svg>` part with that network's icon. Free icons are available at <https://simpleicons.org>: search for the network, click **SVG** to copy the code, then add `width="16" height="16" fill="currentColor"` inside its opening `<svg` tag so it matches the other icons.
 
 ### Any other fixed text (menus, buttons, headings)
 It is in the `"ui"` block of both configuration files. In the HTML, each text element carries a `data-i18n="key"` attribute that names its entry in `"ui"`.
